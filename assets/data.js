@@ -19,8 +19,8 @@ window.PORTFOLIO_DATA = {
     email: "anuj23012004@gmail.com",
     github: "https://github.com/kingsprayer",
     githubLabel: "github.com/kingsprayer",
-    linkedin: "https://www.linkedin.com/in/anuj-sharma-7419562537",
-    linkedinLabel: "linkedin.com/in/anuj-sharma-7419562537",
+    linkedin: "https://www.linkedin.com/in/anuj-sharma-722270290",
+    linkedinLabel: "linkedin.com/in/anuj-sharma-722270290",
     livePlatformUrl: "https://saadaa-b2b-catalog.netlify.app",
     livePlatformLabel: "saadaa-b2b-catalog.netlify.app",
     availability: "Jaipur, India · B.Tech CSE '26 · Full-Stack & Automation"

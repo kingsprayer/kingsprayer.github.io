@@ -2,7 +2,7 @@
 **Full-Stack & AI Automation Engineer**
 
 Jaipur, Rajasthan · +91 8302787915 · [anuj23012004@gmail.com](mailto:anuj23012004@gmail.com)
-GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-7419562537](https://www.linkedin.com/in/anuj-sharma-7419562537) · Live App: [saadaa-b2b-catalog.netlify.app](https://saadaa-b2b-catalog.netlify.app)
+GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · Live App: [saadaa-b2b-catalog.netlify.app](https://saadaa-b2b-catalog.netlify.app)
 
 ---
 
