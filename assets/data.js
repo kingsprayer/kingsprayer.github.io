@@ -123,12 +123,12 @@ window.PORTFOLIO_DATA = {
       stackPill: "React • TypeScript • IndexedDB • GraphQL",
       status: "Verified Pipeline · 5-Gate GraphQL",
       liveUrl: null,
-      screenshot: "assets/screenshots/unified-content-vault.webp",
-      screenshotUrlBar: "content-vault.app/studio?module=dam",
+      screenshot: "assets/screenshots/unified-content-vault.webp?v=20261228-8",
+      screenshotUrlBar: "content-vault.app/catalog",
       screenshotBadge: "5-GATE GRAPHQL",
       screenshotBadgeTone: "crimson",
       screenshotCaption:
-        "3-column Unified DAM workspace showing SKU channels, colourway filters, 15-slot PDP index with ΔE colour badges, Context Inspector, and 15-slot Lister trigger.",
+        "Unified Content Vault & Asset Catalog indexing multi-SKU collections, approval progress gates, fabric specifications, colour swatches, and verified GraphQL listing readiness.",
       summary:
         "Unified Digital Asset Vault indexing 1,000+ WebP assets in a SHA-256 provenance ledger with a 5-gate serverless Admin GraphQL publisher enforcing deterministic read-back proof.",
       highlights: [
@@ -244,10 +244,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Media & Vision",
       rolePill: "CV & Media",
       stackPill: "Python • Flask • OpenCV • Faster-Whisper • FFmpeg",
-      screenshot: "assets/screenshots/clipsort-ai-video-studio.webp",
+      screenshot: "assets/screenshots/clipsort-ai-video-studio.webp?v=20261228-8",
       screenshotUrlBar: "localhost:5005 · ClipSort AI",
       screenshotCaption:
-        "ClipSort multimodal workstation categorizing raw shoot footage into 6 edit bins (Hooks, A-Rolls, B-Rolls, CTA, Endscreens, Outtakes) with FCPXML and lossless ZIP export.",
+        "ClipSort multimodal workstation categorizing raw footage into 6 edit bins (Hooks, A-Rolls, B-Rolls, CTA, Endscreens, Outtakes) using OpenCV scene telemetry, Faster-Whisper waveforms, and lossless FFmpeg export.",
       summary:
         "Local multimodal Flask workstation that classifies raw shoot footage into 6 structured edit bins (Hooks, A-Roll, B-Roll, CTA, Endscreens, Outtakes) with lossless FFmpeg stream-copy export.",
       highlights: [
@@ -268,10 +268,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Media & Vision",
       rolePill: "Media Systems",
       stackPill: "Python • Swift • Demucs • Praat • Edge-TTS • Resolve",
-      screenshot: "assets/screenshots/multilingual-neural-video-dubbing.webp",
+      screenshot: "assets/screenshots/multilingual-neural-video-dubbing.webp?v=20261228-8",
       screenshotUrlBar: "swift-indic-renderer · 9 Languages",
       screenshotCaption:
-        "Actual Swift CoreGraphics broadcast overlay frames rendered across Tamil, Bengali, Telugu, and Gujarati alongside Demucs stem isolation, Praat F0 pitch lock, and Edge-TTS dubbing.",
+        "Swift CoreGraphics Indic broadcast overlay plates rendered across Tamil, Bengali, Telugu, and Gujarati paired with Demucs stem isolation, Praat F0 pitch-lock curves, and Edge-TTS regional voices.",
       summary:
         "Pan-India video localization pipeline combining Demucs stem isolation, Praat pitch/loudness calibration, Edge-TTS regional voices, native Swift CoreGraphics Indic overlays, and DaVinci Resolve scripting.",
       highlights: [

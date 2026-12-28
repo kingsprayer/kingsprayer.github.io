@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/portfolio.css?v=20261228-7" />
+  <link rel="stylesheet" href="assets/portfolio.css?v=20261228-8" />
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
@@ -80,6 +80,7 @@
         <div class="hero-crimson-glow"></div>
         <div class="hero-grid-mesh"></div>
         <div class="hero-cursor-glow" id="hero-cursor-glow"></div>
+        <div class="hero-ripple-layer" id="hero-ripple-layer"></div>
       </div>
 
       <div class="container hero-grid">
@@ -185,8 +186,9 @@
         </div>
 
         <div class="experience-layout">
-          <div class="experience-portrait-card reveal">
+          <div class="experience-portrait-card reveal" id="experience-portrait-card" data-spotlight>
             <div class="exp-card-mesh" aria-hidden="true"></div>
+            <div class="exp-ripple-layer" id="exp-ripple-layer" aria-hidden="true"></div>
             <img
               src="assets/anuj-experience-cutout.png"
               alt="Anuj Sharma editorial portrait"
@@ -225,7 +227,7 @@
     <!-- ================= BOTTOM CTA BANNER ================= -->
     <section class="section cta-section" id="contact">
       <div class="container">
-        <div class="cta-banner reveal">
+        <div class="cta-banner reveal" data-spotlight>
           <h2 class="cta-title">Let&rsquo;s build something scalable.</h2>
           <p class="cta-subtitle">Drop your email &mdash; I reply within one business day.</p>
 
@@ -363,7 +365,7 @@
 
   <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="assets/data.js?v=20261228-7"></script>
-  <script src="assets/portfolio.js?v=20261228-7"></script>
+  <script src="assets/data.js?v=20261228-8"></script>
+  <script src="assets/portfolio.js?v=20261228-8"></script>
 </body>
 </html>

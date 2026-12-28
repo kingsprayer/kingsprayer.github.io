@@ -27,9 +27,13 @@ exp_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-experience-cutout.png").
 shots_dir = ROOT / "assets" / "screenshots"
 if shots_dir.is_dir():
     for shot in sorted(shots_dir.glob("*.webp")):
-        rel = f"assets/screenshots/{shot.name}"
+        rel = re.escape(f"assets/screenshots/{shot.name}")
         b64 = base64.b64encode(shot.read_bytes()).decode("ascii")
-        data_js = data_js.replace(f'"{rel}"', f'"data:image/webp;base64,{b64}"')
+        data_js = re.sub(
+            rf'"{rel}(?:\?[^"]*)?"',
+            lambda _, b=b64: f'"data:image/webp;base64,{b}"',
+            data_js,
+        )
 
 # Inline CSS (supports optional ?v=... cache-busting query string)
 out = re.sub(

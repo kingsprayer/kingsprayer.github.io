@@ -20,6 +20,18 @@
     </svg>
   `;
 
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = $("#site-toast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3000);
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -33,8 +45,21 @@
   }
 
   /* ========================================================================
-     1. HERO COPY & KINETIC INFINITE TECH MARQUEE STRIP
+     1. HERO COPY & INTERACTIVE KINETIC TECH MARQUEE STRIP
      ======================================================================== */
+  const TECH_PROJECT_MAP = {
+    TypeScript: "B2B Wholesale Portal, Unified Content Vault & Content Workflow Platform",
+    "Next.js": "Content Workflow & Asset Platform (30+ tables, 199 Vitest tests)",
+    React: "B2B Wholesale Portal (React 19), Unified Content Vault & Workflow Platform",
+    "Node.js": "B2B Vercel Serverless API, Colour Calibrator MCP & Daily ERP KPI ETL",
+    PostgreSQL: "Neon PostgreSQL B2B Portal & Supabase Advisory-Locked Workflow Platform",
+    FastAPI: "Autonomous Hotel Operations Engine, Local AI Photo Studio & Marketing Intel",
+    GraphQL: "Unified Content Vault 5-Gate Verified Shopify Admin GraphQL Publisher",
+    PyTorch: "Local AI Photo Studio (Apple Silicon MPS, SDXL, ControlNet, SAM 2.1)",
+    Docker: "Human-in-the-Loop AI Auto-Reply Bot & containerized automation services",
+    Vercel: "Live B2B Wholesale Portal Serverless API & 5 scheduled Cron workflows"
+  };
+
   function renderHeroAndStrip() {
     const subtitleEl = $("#hero-subtitle");
     if (subtitleEl) subtitleEl.textContent = DATA.profile.subtitle;
@@ -58,10 +83,10 @@
     const itemsHtml = DATA.techStrip
       .map(
         (t) => `
-          <span class="tech-logo">
+          <button type="button" class="tech-logo" data-tech="${escapeHtml(t.name)}" title="Click to see projects using ${escapeHtml(t.name)}">
             ${icons[t.kind] || ""}
             <span>${escapeHtml(t.name)}</span>
-          </span>
+          </button>
         `
       )
       .join("");
@@ -72,6 +97,17 @@
         <div class="tech-marquee-group" aria-hidden="true">${itemsHtml}</div>
       </div>
     `;
+
+    stripEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tech-logo");
+      if (!btn) return;
+      const tech = btn.dataset.tech;
+      $$(".tech-logo", stripEl).forEach((el) => el.classList.remove("is-clicked"));
+      btn.classList.add("is-clicked");
+      setTimeout(() => btn.classList.remove("is-clicked"), 950);
+      const detail = TECH_PROJECT_MAP[tech] || "Used across featured production systems";
+      showToast(`${tech} — ${detail}`);
+    });
   }
 
   /* ========================================================================
@@ -224,20 +260,20 @@
   }
 
   /* ========================================================================
-     4. RENDER ASYMMETRIC BENTO GRID ("WHY PARTNER WITH ME") — ALIVE SVGS
+     4. RENDER ASYMMETRIC BENTO GRID ("WHY PARTNER WITH ME") — INTERACTIVE SVGS
      ======================================================================== */
   function buildHalftoneGlobeSvg() {
     return `
       <svg class="bento-svg bento-svg-globe" viewBox="0 0 480 245" fill="none" aria-hidden="true">
         <defs>
           <radialGradient id="globeGlow" cx="50%" cy="86%" r="68%">
-            <stop offset="0%" stop-color="#df583b" stop-opacity="0.46"/>
-            <stop offset="65%" stop-color="#a53724" stop-opacity="0.12"/>
+            <stop offset="0%" stop-color="#df583b" stop-opacity="0.48"/>
+            <stop offset="65%" stop-color="#a53724" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#141416" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#df583b" stop-opacity="0"/>
-            <stop offset="48%" stop-color="#ff8a62" stop-opacity="0.95"/>
+            <stop offset="48%" stop-color="#ff8a62" stop-opacity="0.98"/>
             <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
           </linearGradient>
           <filter id="orbBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -245,13 +281,19 @@
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        <ellipse class="globe-aura" cx="240" cy="220" rx="206" ry="158" fill="url(#globeGlow)"/>
-        <path class="globe-orbit-path" id="globe-orbit-path" d="M48 242 A194 194 0 0 1 404 106" stroke="url(#arcGrad)" stroke-width="1.75" stroke-dasharray="10 6"/>
-        <circle cx="240" cy="228" r="181" stroke="rgba(223, 88, 59, 0.28)" stroke-width="1"/>
-        <g id="globe-dots-layer"></g>
-        <g id="globe-pings-layer"></g>
-        <circle id="globe-sat-halo" cx="240" cy="48" r="9" fill="#ff7a52" opacity="0.28"/>
-        <circle id="globe-sat-dot" cx="240" cy="48" r="3.4" fill="#ffd2c2" filter="url(#orbBlur)"/>
+        <g id="globe-camera" transform="translate(240 228) scale(1) translate(-240 -228)">
+          <ellipse class="globe-aura" cx="240" cy="220" rx="206" ry="158" fill="url(#globeGlow)"/>
+          <path class="globe-orbit-path" id="globe-orbit-path" d="M48 242 A194 194 0 0 1 404 106" stroke="url(#arcGrad)" stroke-width="1.8" stroke-dasharray="10 6"/>
+          <circle cx="240" cy="228" r="181" stroke="rgba(223, 88, 59, 0.28)" stroke-width="1"/>
+          <g id="globe-dots-layer"></g>
+          <g id="globe-pings-layer"></g>
+          <circle id="globe-sat-halo" cx="240" cy="48" r="9" fill="#ff7a52" opacity="0.28"/>
+          <circle id="globe-sat-dot" cx="240" cy="48" r="3.6" fill="#ffd2c2" filter="url(#orbBlur)"/>
+        </g>
+        <g id="globe-status" transform="translate(306, 14)" opacity="0.92">
+          <rect width="160" height="22" rx="7" fill="rgba(20,16,17,0.9)" stroke="rgba(255,138,102,0.36)" stroke-width="1"/>
+          <text id="globe-status-text" x="80" y="14.5" fill="#ffc4b3" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">HOVER ZOOM · CLICK PING</text>
+        </g>
       </svg>
     `;
   }
@@ -259,13 +301,13 @@
   function buildBentoGraphic(kind) {
     if (kind === "code-beam") {
       const nodes = [
-        { id: "TS", x: 234, y: 62 },
-        { id: "PG", x: 284, y: 62 },
-        { id: "PY", x: 334, y: 62 },
-        { id: "JS", x: 234, y: 112 },
-        { id: "AI", x: 284, y: 112 },
-        { id: "GQL", x: 334, y: 112 },
-        { id: "N", x: 384, y: 86 }
+        { id: "TS", x: 234, y: 62, check: "TS · STRICT OK" },
+        { id: "PG", x: 284, y: 62, check: "PG · ACID LOCK" },
+        { id: "PY", x: 334, y: 62, check: "PY · 19/19 PASS" },
+        { id: "JS", x: 234, y: 112, check: "JS · ES2025 OK" },
+        { id: "AI", x: 284, y: 112, check: "AI · GUARDED" },
+        { id: "GQL", x: 334, y: 112, check: "GQL · 5-GATE" },
+        { id: "N", x: 384, y: 86, check: "NODE · ZERO-DEP" }
       ];
       return `
         <svg class="bento-svg bento-svg-codebeam" viewBox="0 0 460 210" fill="none" aria-hidden="true">
@@ -275,8 +317,12 @@
               <stop offset="50%" stop-color="#ff7a57" stop-opacity="0.98"/>
               <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
             </linearGradient>
+            <linearGradient id="beamRayGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff9978" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ff7a57" stop-opacity="0.1"/>
+            </linearGradient>
             <radialGradient id="beamMist" cx="38%" cy="50%" r="58%">
-              <stop offset="0%" stop-color="#df583b" stop-opacity="0.38"/>
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0.4"/>
               <stop offset="55%" stop-color="#a53724" stop-opacity="0.14"/>
               <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
             </radialGradient>
@@ -286,15 +332,18 @@
             </filter>
           </defs>
           <ellipse class="beam-mist-aura" id="beam-mist-aura" cx="206" cy="105" rx="96" ry="76" fill="url(#beamMist)"/>
-          <g class="code-card-group">
-            <rect x="82" y="52" width="80" height="106" rx="16" fill="#18181b" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-            <path class="code-glyph" d="M111 95l-13 10 13 10m14-24l-8 28m16-24l13 10-13 10" stroke="rgba(255,255,255,0.82)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="code-card-group" id="beam-code-card">
+            <rect x="82" y="52" width="80" height="106" rx="16" fill="#18181b" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+            <path class="code-glyph" d="M111 95l-13 10 13 10m14-24l-8 28m16-24l13 10-13 10" stroke="rgba(255,255,255,0.84)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             <rect class="code-cursor" x="115" y="132" width="14" height="2.4" rx="1.2" fill="#ff7a57"/>
           </g>
-          <!-- Scanning vertical laser + moving focal energy orb -->
-          <line x1="165" y1="16" x2="165" y2="194" stroke="url(#laserLine)" stroke-width="2.2"/>
-          <circle id="laser-orb-halo" cx="165" cy="105" r="14" fill="#ff6f4c" opacity="0.22"/>
-          <circle id="laser-orb" cx="165" cy="105" r="3.4" fill="#ffccb8" filter="url(#beamGlow)"/>
+          <!-- Interactive ray from laser to hovered/clicked node -->
+          <line id="beam-target-ray" x1="165" y1="105" x2="254" y2="82" stroke="url(#beamRayGrad)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0"/>
+          <!-- Scanning vertical laser + moving focal energy orb + click burst ring -->
+          <line id="laser-beam-line" x1="165" y1="16" x2="165" y2="194" stroke="url(#laserLine)" stroke-width="2.2"/>
+          <circle id="laser-burst-ring" cx="165" cy="105" r="8" fill="none" stroke="#6ee7b7" stroke-width="1.8" opacity="0"/>
+          <circle id="laser-orb-halo" cx="165" cy="105" r="14" fill="#ff6f4c" opacity="0.24"/>
+          <circle id="laser-orb" cx="165" cy="105" r="3.6" fill="#ffccb8" filter="url(#beamGlow)"/>
           <!-- Animated particle stream -->
           <g id="beam-sparks"></g>
           <!-- Interactive tech verification tiles -->
@@ -302,13 +351,18 @@
             ${nodes
               .map(
                 (n, i) => `
-                  <g class="beam-node" data-node-idx="${i}" data-node-label="${n.id}" transform="translate(${n.x}, ${n.y})">
-                    <rect width="40" height="40" rx="9" fill="#19191d" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
-                    <text x="20" y="24" fill="rgba(255,255,255,0.42)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${n.id}</text>
+                  <g class="beam-node" data-node-idx="${i}" data-node-label="${n.id}" data-node-check="${n.check}" data-cx="${n.x + 20}" data-cy="${n.y + 20}" transform="translate(${n.x}, ${n.y})">
+                    <rect width="40" height="40" rx="9" fill="#19191d" stroke="rgba(255,255,255,0.11)" stroke-width="1.15"/>
+                    <text x="20" y="24" fill="rgba(255,255,255,0.46)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${n.id}</text>
                   </g>
                 `
               )
               .join("")}
+          </g>
+          <!-- Live interactive verification status badge -->
+          <g id="beam-status" transform="translate(274, 14)">
+            <rect id="beam-status-rect" width="166" height="22" rx="7" fill="rgba(20,16,17,0.88)" stroke="rgba(255,138,102,0.34)" stroke-width="1"/>
+            <text id="beam-status-text" x="83" y="14.5" fill="#ffc4b3" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">CLICK TO RUN CHECKS</text>
           </g>
         </svg>
       `;
@@ -320,35 +374,36 @@
           <defs>
             <linearGradient id="waveA" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#df583b" stop-opacity="0"/>
-              <stop offset="26%" stop-color="#df583b" stop-opacity="0.85"/>
+              <stop offset="26%" stop-color="#df583b" stop-opacity="0.88"/>
               <stop offset="68%" stop-color="#ff8e69" stop-opacity="1"/>
               <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#df583b" stop-opacity="0.22"/>
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0.24"/>
               <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="waveB" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#d8826e" stop-opacity="0.56"/>
+              <stop offset="50%" stop-color="#d8826e" stop-opacity="0.58"/>
               <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="vertGuide" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ff7a5c" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#ff7a5c" stop-opacity="0.55"/>
+              <stop offset="50%" stop-color="#ff7a5c" stop-opacity="0.6"/>
               <stop offset="100%" stop-color="#ff7a5c" stop-opacity="0"/>
             </linearGradient>
           </defs>
           <path id="wave-area-path" d="M10 64 L450 64 L450 120 L10 120 Z" fill="url(#waveArea)"/>
-          <line id="wave-guide" x1="305" y1="10" x2="305" y2="114" stroke="url(#vertGuide)" stroke-width="1.2"/>
+          <line id="wave-guide" x1="305" y1="10" x2="305" y2="114" stroke="url(#vertGuide)" stroke-width="1.3"/>
           <path id="wave-path-b" d="M10 56 C72 98, 120 26, 178 68 C236 106, 260 32, 305 56 C352 80, 392 32, 450 64" stroke="url(#waveB)" stroke-width="1.35"/>
-          <path id="wave-path-a" d="M10 66 C65 26, 98 102, 154 62 C210 22, 248 92, 305 56 C355 24, 396 86, 450 58" stroke="url(#waveA)" stroke-width="2.25"/>
+          <path id="wave-path-a" d="M10 66 C65 26, 98 102, 154 62 C210 22, 248 92, 305 56 C355 24, 396 86, 450 58" stroke="url(#waveA)" stroke-width="2.35"/>
+          <circle id="wave-shock" cx="305" cy="56" r="10" fill="none" stroke="#ffd2c2" stroke-width="1.8" opacity="0"/>
           <circle id="wave-ring" class="wave-pulse-ring" cx="305" cy="56" r="14" fill="none" stroke="#ff7a5c" stroke-width="1.2" opacity="0.45"/>
-          <circle id="wave-glow" cx="305" cy="56" r="13" fill="#df583b" opacity="0.24"/>
-          <circle id="wave-dot" cx="305" cy="56" r="4.8" fill="#ff734e"/>
-          <g id="wave-readout" transform="translate(262, 16)">
-            <rect width="88" height="20" rx="6" fill="rgba(20,16,17,0.86)" stroke="rgba(255,138,102,0.38)" stroke-width="1"/>
-            <text id="wave-readout-text" x="44" y="13.5" fill="#ffc4b3" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">p99 · 14ms</text>
+          <circle id="wave-glow" cx="305" cy="56" r="14" fill="#df583b" opacity="0.26"/>
+          <circle id="wave-dot" cx="305" cy="56" r="5" fill="#ff734e"/>
+          <g id="wave-readout" transform="translate(248, 8)">
+            <rect width="114" height="21" rx="6" fill="rgba(20,16,17,0.88)" stroke="rgba(255,138,102,0.42)" stroke-width="1"/>
+            <text id="wave-readout-text" x="57" y="14" fill="#ffc4b3" font-family="JetBrains Mono, monospace" font-size="9.4" text-anchor="middle">p99 · 14ms</text>
           </g>
         </svg>
       `;
@@ -372,11 +427,11 @@
               <stop offset="100%" stop-color="rgba(255,255,255,0.015)"/>
             </linearGradient>
             <linearGradient id="colActive" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="rgba(255,120,86,0.44)"/>
-              <stop offset="100%" stop-color="rgba(217,86,56,0.03)"/>
+              <stop offset="0%" stop-color="rgba(255,120,86,0.5)"/>
+              <stop offset="100%" stop-color="rgba(217,86,56,0.04)"/>
             </linearGradient>
             <radialGradient id="chipGlow" cx="50%" cy="28%" r="58%">
-              <stop offset="0%" stop-color="#df583b" stop-opacity="0.54"/>
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0.56"/>
               <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
             </radialGradient>
           </defs>
@@ -386,19 +441,24 @@
               .map(
                 (c, i) => `
                   <g class="server-col" data-col="${i}">
-                    <rect x="${c.x}" y="44" width="${c.w}" height="82" rx="6" fill="url(#colFade)" stroke="rgba(255,255,255,0.07)"/>
+                    <rect class="server-col-bg" x="${c.x}" y="44" width="${c.w}" height="82" rx="6" fill="url(#colFade)" stroke="rgba(255,255,255,0.07)"/>
                     <rect class="server-col-fill" x="${c.x + 2}" y="86" width="${c.w - 4}" height="38" rx="4" fill="url(#colActive)"/>
-                    <rect class="server-col-cap" x="${c.x + 6}" y="84" width="${c.w - 12}" height="2.4" rx="1.2" fill="#ff8463" opacity="0.82"/>
-                    <circle class="server-packet" cx="${c.x + c.w / 2}" cy="84" r="2.2" fill="#ffad94" opacity="0"/>
+                    <rect class="server-col-cap" x="${c.x + 6}" y="84" width="${c.w - 12}" height="2.6" rx="1.3" fill="#ff8463" opacity="0.85"/>
+                    <circle class="server-packet" cx="${c.x + c.w / 2}" cy="84" r="2.4" fill="#ffad94" opacity="0"/>
                   </g>
                 `
               )
               .join("")}
           </g>
+          <circle id="chip-burst-ring" cx="230" cy="37" r="20" fill="none" stroke="#ff9d82" stroke-width="1.8" opacity="0"/>
           <g class="server-chip-icon" id="server-chip-icon">
             <rect x="207" y="14" width="46" height="46" rx="11" fill="#181313" stroke="#eb6b47" stroke-width="1.6"/>
-            <rect class="chip-core-pulse" x="226" y="34" width="8" height="6" rx="1.5" fill="rgba(255,122,87,0.35)"/>
+            <rect class="chip-core-pulse" x="226" y="34" width="8" height="6" rx="1.5" fill="rgba(255,122,87,0.4)"/>
             <path d="M222 30h16v14h-16zM226 34h8v6h-8zM226 26v4m8-4v4m-8 14v4m8-4v4m-12-10h-4m20 0h4" stroke="#ff9d82" stroke-width="1.45" stroke-linecap="round"/>
+          </g>
+          <g id="servers-status" transform="translate(274, 12)">
+            <rect id="servers-status-rect" width="166" height="22" rx="7" fill="rgba(20,16,17,0.88)" stroke="rgba(255,138,102,0.34)" stroke-width="1"/>
+            <text id="servers-status-text" x="83" y="14.5" fill="#ffc4b3" font-family="JetBrains Mono, monospace" font-size="9.2" text-anchor="middle">CLICK TO AUTO-SCALE</text>
           </g>
         </svg>
       `;
@@ -414,7 +474,7 @@
     grid.innerHTML = DATA.principles
       .map(
         (card) => `
-          <article class="bento-card is-${card.size} reveal" data-visual="${card.visual}" data-spotlight>
+          <article class="bento-card is-${card.size} reveal" data-visual="${card.visual}" data-spotlight tabindex="0">
             <div class="bento-visual">
               ${buildBentoGraphic(card.visual)}
             </div>
@@ -429,14 +489,25 @@
   }
 
   /* ========================================================================
-     5. LIVING & INTERACTIVE GRAPHICS ENGINE (60FPS RAF + POINTER TRACKING)
+     5. LIVING & INTERACTIVE GRAPHICS ENGINE (HOVER + CLICK + 60FPS RAF)
      ======================================================================== */
+  function spawnDomRipple(container, x, y) {
+    if (!container || REDUCED_MOTION) return;
+    const ripple = document.createElement("span");
+    ripple.className = "motion-ripple";
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    container.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 900);
+  }
+
   function initLivingGraphics() {
     const SVG_NS = "http://www.w3.org/2000/svg";
 
-    // A. Hero interactive cursor glow + portrait/mesh parallax
+    // A. Hero interactive cursor glow, portrait/mesh parallax, hover boost & click ripple
     const heroSection = $(".hero-section");
     const heroCursorGlow = $("#hero-cursor-glow");
+    const heroRippleLayer = $("#hero-ripple-layer");
     const heroPortrait = $(".hero-portrait-stage");
     const heroMesh = $(".hero-grid-mesh");
 
@@ -455,28 +526,47 @@
         targetX = 0.72;
         targetY = 0.45;
       });
+      heroSection.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        const rect = heroSection.getBoundingClientRect();
+        spawnDomRipple(heroRippleLayer, e.clientX - rect.left, e.clientY - rect.top);
+        if (heroPortrait) {
+          heroPortrait.classList.add("is-pulsing");
+          setTimeout(() => heroPortrait.classList.remove("is-pulsing"), 650);
+        }
+      });
 
       const tickHero = () => {
-        curX += (targetX - curX) * 0.08;
-        curY += (targetY - curY) * 0.08;
+        curX += (targetX - curX) * 0.09;
+        curY += (targetY - curY) * 0.09;
         if (heroCursorGlow) {
           heroCursorGlow.style.setProperty("--hx", `${(curX * 100).toFixed(2)}%`);
           heroCursorGlow.style.setProperty("--hy", `${(curY * 100).toFixed(2)}%`);
-          heroCursorGlow.style.opacity = heroHover ? "1" : "0.55";
+          heroCursorGlow.style.opacity = heroHover ? "1" : "0.52";
         }
         if (heroPortrait) {
-          const dx = (curX - 0.5) * -14;
-          const dy = (curY - 0.5) * -10;
+          const dx = (curX - 0.5) * -16;
+          const dy = (curY - 0.5) * -11;
           heroPortrait.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
         }
         if (heroMesh) {
-          const mx = (curX - 0.5) * 16;
-          const my = (curY - 0.5) * 12;
+          const mx = (curX - 0.5) * 18;
+          const my = (curY - 0.5) * 14;
           heroMesh.style.transform = `translate3d(${mx.toFixed(2)}px, ${my.toFixed(2)}px, 0)`;
         }
         requestAnimationFrame(tickHero);
       };
       requestAnimationFrame(tickHero);
+    }
+
+    // Experience Portrait Card hover + click ripple
+    const expCard = $("#experience-portrait-card");
+    const expRippleLayer = $("#exp-ripple-layer");
+    if (expCard) {
+      expCard.addEventListener("click", (e) => {
+        const rect = expCard.getBoundingClientRect();
+        spawnDomRipple(expRippleLayer, e.clientX - rect.left, e.clientY - rect.top);
+      });
     }
 
     // B. Card surface pointer spotlight & subtle 3D tilt on project stages
@@ -492,8 +582,8 @@
       if (!REDUCED_MOTION && card.hasAttribute("data-tilt")) {
         const nx = (x / rect.width - 0.5) * 2;
         const ny = (y / rect.height - 0.5) * 2;
-        card.style.setProperty("--tilt-x", `${(-ny * 2.4).toFixed(2)}deg`);
-        card.style.setProperty("--tilt-y", `${(nx * 2.8).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-x", `${(-ny * 2.6).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${(nx * 3.0).toFixed(2)}deg`);
       }
     });
 
@@ -522,83 +612,170 @@
       bentoIo.observe(principlesSec);
     }
 
-    // C. BENTO 1: Code-Beam — scanning laser, particle stream, sequential node health & pointer control
+    // C. BENTO 1: Code-Beam — hover tracks laser & ray to tile, click runs emerald verification cascade!
     const beamCard = $('.bento-card[data-visual="code-beam"]');
     if (beamCard) {
       const sparksLayer = $("#beam-sparks", beamCard);
       const laserOrb = $("#laser-orb", beamCard);
       const laserOrbHalo = $("#laser-orb-halo", beamCard);
+      const laserBurstRing = $("#laser-burst-ring", beamCard);
+      const targetRay = $("#beam-target-ray", beamCard);
       const beamMist = $("#beam-mist-aura", beamCard);
+      const statusText = $("#beam-status-text", beamCard);
+      const statusRect = $("#beam-status-rect", beamCard);
+      const codeCardGroup = $("#beam-code-card", beamCard);
       const nodeEls = $$(".beam-node", beamCard);
 
       const sparks = [];
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 18; i++) {
         const c = document.createElementNS(SVG_NS, "circle");
         c.setAttribute("fill", i % 3 === 0 ? "#ffb499" : "#ff7856");
         sparksLayer.appendChild(c);
         sparks.push({
           el: c,
-          phase: i / 14,
-          speed: 0.24 + (i % 5) * 0.055,
+          phase: i / 18,
+          speed: 0.26 + (i % 5) * 0.06,
           yOff: ((i * 37) % 74) - 37,
           amp: 4 + (i % 4) * 3,
-          r: 1.0 + (i % 3) * 0.45
+          r: 1.05 + (i % 3) * 0.45
         });
       }
 
       let pointerActive = false;
       let pointerY = 105;
       let hoveredNode = -1;
+      let verifyStart = -10; // timestamp (s) of click verification cascade
 
       beamCard.addEventListener("pointermove", (e) => {
         const svg = $(".bento-svg", beamCard);
         if (!svg) return;
         const rect = svg.getBoundingClientRect();
-        pointerY = Math.max(30, Math.min(180, ((e.clientY - rect.top) / rect.height) * 210));
+        pointerY = Math.max(28, Math.min(182, ((e.clientY - rect.top) / rect.height) * 210));
         pointerActive = true;
       });
       beamCard.addEventListener("pointerleave", () => {
         pointerActive = false;
         hoveredNode = -1;
+        if (performance.now() * 0.001 - verifyStart > 2.4 && statusText) {
+          statusText.textContent = "CLICK TO RUN CHECKS";
+          statusText.setAttribute("fill", "#ffc4b3");
+          statusRect?.setAttribute("stroke", "rgba(255,138,102,0.34)");
+        }
       });
+
       nodeEls.forEach((n, idx) => {
         n.style.cursor = "pointer";
         n.addEventListener("pointerenter", () => {
           hoveredNode = idx;
+          if (statusText) {
+            statusText.textContent = n.dataset.nodeCheck || `${n.dataset.nodeLabel} · VERIFIED`;
+            statusText.setAttribute("fill", "#ffe1d6");
+            statusRect?.setAttribute("stroke", "rgba(255,138,102,0.72)");
+          }
         });
         n.addEventListener("pointerleave", () => {
           if (hoveredNode === idx) hoveredNode = -1;
         });
       });
 
+      const triggerBeamVerify = (clickedIdx = -1) => {
+        verifyStart = performance.now() * 0.001;
+        if (statusText) {
+          statusText.textContent =
+            clickedIdx >= 0
+              ? `✓ ${nodeEls[clickedIdx].dataset.nodeCheck}`
+              : "✓ ALL 7 CHECKS PASSED";
+          statusText.setAttribute("fill", "#86efac");
+          statusRect?.setAttribute("stroke", "rgba(74,222,128,0.68)");
+        }
+        if (codeCardGroup) {
+          codeCardGroup.classList.add("is-firing");
+          setTimeout(() => codeCardGroup.classList.remove("is-firing"), 420);
+        }
+      };
+
+      beamCard.addEventListener("click", (e) => {
+        const node = e.target.closest(".beam-node");
+        const idx = node ? Number(node.dataset.nodeIdx) : -1;
+        triggerBeamVerify(idx);
+      });
+
       const renderBeamFrame = (t) => {
+        const verifyAge = t - verifyStart;
+        const isVerifying = verifyAge >= 0 && verifyAge < 2.2;
+
         const scanY = pointerActive ? pointerY : 105 + Math.sin(t * 1.45) * 62;
-        if (laserOrb) laserOrb.setAttribute("cy", scanY.toFixed(1));
+        if (laserOrb) {
+          laserOrb.setAttribute("cy", scanY.toFixed(1));
+          laserOrb.setAttribute("fill", isVerifying ? "#86efac" : "#ffccb8");
+        }
         if (laserOrbHalo) {
           laserOrbHalo.setAttribute("cy", scanY.toFixed(1));
-          laserOrbHalo.setAttribute("r", (13 + Math.sin(t * 4) * 3).toFixed(1));
+          laserOrbHalo.setAttribute("fill", isVerifying ? "#34d399" : "#ff6f4c");
+          laserOrbHalo.setAttribute("r", ((isVerifying ? 20 : 13) + Math.sin(t * 5) * 3).toFixed(1));
         }
         if (beamMist) {
           beamMist.setAttribute("cy", (105 + (scanY - 105) * 0.35).toFixed(1));
         }
 
-        const speedBoost = pointerActive ? 1.55 : 1.0;
-        sparks.forEach((sp) => {
+        // Click shockwave ring at laser beam
+        if (laserBurstRing) {
+          if (verifyAge >= 0 && verifyAge < 0.75) {
+            const p = verifyAge / 0.75;
+            laserBurstRing.setAttribute("cy", scanY.toFixed(1));
+            laserBurstRing.setAttribute("r", (8 + p * 54).toFixed(1));
+            laserBurstRing.setAttribute("opacity", ((1 - p) * 0.9).toFixed(2));
+          } else {
+            laserBurstRing.setAttribute("opacity", "0");
+          }
+        }
+
+        // Energy ray to hovered node
+        if (targetRay) {
+          if (hoveredNode >= 0) {
+            const target = nodeEls[hoveredNode];
+            targetRay.setAttribute("y1", scanY.toFixed(1));
+            targetRay.setAttribute("x2", target.dataset.cx);
+            targetRay.setAttribute("y2", target.dataset.cy);
+            targetRay.setAttribute("stroke-dashoffset", (-t * 42).toFixed(1));
+            targetRay.setAttribute("opacity", "0.9");
+          } else {
+            targetRay.setAttribute("opacity", "0");
+          }
+        }
+
+        const speedBoost = isVerifying ? 2.4 : pointerActive ? 1.6 : 1.0;
+        sparks.forEach((sp, idx) => {
           const p = (sp.phase + t * sp.speed * speedBoost) % 1;
-          const x = 166 + p * 82;
-          const y = scanY * 0.45 + 105 * 0.55 + sp.yOff * (0.55 + p * 0.65) + Math.sin(p * Math.PI * 2 + t * 2) * sp.amp;
-          const alpha = Math.sin(p * Math.PI) * 0.92;
+          const x = 166 + p * (isVerifying ? 140 : 86);
+          const y =
+            scanY * 0.45 +
+            105 * 0.55 +
+            sp.yOff * (0.55 + p * 0.75) +
+            Math.sin(p * Math.PI * 2 + t * 2.2) * sp.amp;
+          const alpha = Math.sin(p * Math.PI) * 0.94;
           sp.el.setAttribute("cx", x.toFixed(1));
           sp.el.setAttribute("cy", y.toFixed(1));
-          sp.el.setAttribute("r", (sp.r * (0.7 + 0.5 * Math.sin(p * Math.PI))).toFixed(2));
+          sp.el.setAttribute("r", (sp.r * (0.75 + 0.55 * Math.sin(p * Math.PI))).toFixed(2));
+          sp.el.setAttribute("fill", isVerifying && idx % 2 === 0 ? "#6ee7b7" : idx % 3 === 0 ? "#ffb499" : "#ff7856");
           sp.el.setAttribute("opacity", alpha.toFixed(2));
         });
 
         const activeSeq = Math.floor(t * 1.65) % nodeEls.length;
         nodeEls.forEach((n, idx) => {
-          const isLit = hoveredNode >= 0 ? idx === hoveredNode : idx === activeSeq || idx === (activeSeq + 3) % nodeEls.length;
+          const cascadeOn = isVerifying && verifyAge >= idx * 0.08 && verifyAge < 1.9;
+          n.classList.toggle("is-verified", cascadeOn);
+          const isLit =
+            !cascadeOn &&
+            (hoveredNode >= 0 ? idx === hoveredNode : idx === activeSeq || idx === (activeSeq + 3) % nodeEls.length);
           n.classList.toggle("is-lit", isLit);
         });
+
+        if (verifyAge >= 2.2 && verifyAge < 2.35 && hoveredNode < 0 && statusText) {
+          statusText.textContent = "CLICK TO RUN CHECKS";
+          statusText.setAttribute("fill", "#ffc4b3");
+          statusRect?.setAttribute("stroke", "rgba(255,138,102,0.34)");
+        }
       };
 
       renderBeamFrame(0.6);
@@ -611,7 +788,7 @@
       }
     }
 
-    // D. BENTO 2: Live Dual Harmonic Oscilloscope Wave + Interactive Cursor Scrubbing
+    // D. BENTO 2: Live Dual Harmonic Wave — hover scrubs reticle, click plucks harmonic shockwave & cycles metric!
     const waveCard = $('.bento-card[data-visual="wave"]');
     if (waveCard) {
       const pathA = $("#wave-path-a", waveCard);
@@ -621,58 +798,93 @@
       const dot = $("#wave-dot", waveCard);
       const glow = $("#wave-glow", waveCard);
       const ring = $("#wave-ring", waveCard);
+      const shock = $("#wave-shock", waveCard);
       const readout = $("#wave-readout", waveCard);
       const readoutText = $("#wave-readout-text", waveCard);
 
+      const METRIC_MODES = [
+        (fy) => `p99 · ${Math.max(6, Math.round(14 - (62 - fy) * 0.18))}ms`,
+        () => "60fps · 0 jank",
+        (fy) => `edge · ${(0.3 + Math.abs(62 - fy) * 0.012).toFixed(2)}ms`,
+        () => "99.98% · SLA"
+      ];
+
+      let metricIdx = 0;
       let scrubActive = false;
       let targetScrubX = 305;
       let curScrubX = 305;
+      let pulseTime = -10;
+      let pulseX = 305;
+
+      const svgCoordsX = (e) => {
+        const svg = $(".bento-svg", waveCard);
+        if (!svg) return 305;
+        const rect = svg.getBoundingClientRect();
+        return Math.max(46, Math.min(414, ((e.clientX - rect.left) / rect.width) * 460));
+      };
 
       waveCard.addEventListener("pointermove", (e) => {
-        const svg = $(".bento-svg", waveCard);
-        if (!svg) return;
-        const rect = svg.getBoundingClientRect();
-        targetScrubX = Math.max(46, Math.min(414, ((e.clientX - rect.left) / rect.width) * 460));
+        targetScrubX = svgCoordsX(e);
         scrubActive = true;
       });
       waveCard.addEventListener("pointerleave", () => {
         scrubActive = false;
       });
+      waveCard.addEventListener("click", (e) => {
+        pulseX = svgCoordsX(e);
+        targetScrubX = pulseX;
+        pulseTime = performance.now() * 0.001;
+        metricIdx = (metricIdx + 1) % METRIC_MODES.length;
+      });
 
-      const evalWaveA = (x, t, ampBoost) => {
+      const evalWaveA = (x, t, ampBoost, pAge) => {
         const u = x / 460;
         const env = Math.sin(u * Math.PI);
-        const y =
+        let y =
           62 +
-          Math.sin(u * Math.PI * 4.4 - t * 2.15) * (22 + ampBoost * 6) * (0.45 + 0.55 * env) +
+          Math.sin(u * Math.PI * 4.4 - t * 2.2) * (22 + ampBoost * 8) * (0.45 + 0.55 * env) +
           Math.cos(u * Math.PI * 8.2 + t * 1.1) * 5.5 * env;
+        if (pAge >= 0 && pAge < 1.35) {
+          const decay = Math.exp(-pAge * 2.6);
+          const dist = Math.abs(x - pulseX);
+          const front = pAge * 360;
+          const wavePacket = Math.exp(-((dist - front) ** 2) / 2800);
+          y += Math.sin((dist - front) * 0.085) * 26 * decay * wavePacket * env;
+        }
         return y;
       };
 
-      const evalWaveB = (x, t) => {
+      const evalWaveB = (x, t, pAge) => {
         const u = x / 460;
         const env = Math.sin(u * Math.PI);
-        return (
+        let y =
           62 +
           Math.sin(u * Math.PI * 3.6 + t * 1.65 + 1.2) * 20 * (0.4 + 0.6 * env) +
-          Math.sin(u * Math.PI * 7.0 - t * 1.3) * 4 * env
-        );
+          Math.sin(u * Math.PI * 7.0 - t * 1.3) * 4 * env;
+        if (pAge >= 0 && pAge < 1.35) {
+          const decay = Math.exp(-pAge * 2.8);
+          const dist = Math.abs(x - pulseX);
+          const front = pAge * 310;
+          y -= Math.cos((dist - front) * 0.07) * 18 * decay * Math.exp(-((dist - front) ** 2) / 3400) * env;
+        }
+        return y;
       };
 
       const renderWaveFrame = (t) => {
+        const pAge = t - pulseTime;
         const autoX = 240 + Math.sin(t * 0.72) * 118;
-        const goalX = scrubActive ? targetScrubX : autoX;
-        curScrubX += (goalX - curScrubX) * 0.14;
+        const goalX = scrubActive || (pAge >= 0 && pAge < 1.2) ? targetScrubX : autoX;
+        curScrubX += (goalX - curScrubX) * 0.16;
 
         let dA = "";
         let dB = "";
-        const steps = 46;
+        const steps = 54;
         for (let i = 0; i <= steps; i++) {
           const x = 10 + (440 * i) / steps;
           const dist = Math.abs(x - curScrubX);
           const ampBoost = scrubActive ? Math.exp(-(dist * dist) / 3600) : 0.25;
-          const yA = evalWaveA(x, t, ampBoost);
-          const yB = evalWaveB(x, t);
+          const yA = evalWaveA(x, t, ampBoost, pAge);
+          const yB = evalWaveB(x, t, pAge);
           dA += (i === 0 ? "M" : " L") + `${x.toFixed(1)} ${yA.toFixed(1)}`;
           dB += (i === 0 ? "M" : " L") + `${x.toFixed(1)} ${yB.toFixed(1)}`;
         }
@@ -681,7 +893,7 @@
         areaPath.setAttribute("d", `${dA} L450 124 L10 124 Z`);
 
         const fx = curScrubX;
-        const fy = evalWaveA(fx, t, scrubActive ? 1 : 0.25);
+        const fy = evalWaveA(fx, t, scrubActive ? 1 : 0.25, pAge);
         guide.setAttribute("x1", fx.toFixed(1));
         guide.setAttribute("x2", fx.toFixed(1));
         dot.setAttribute("cx", fx.toFixed(1));
@@ -690,14 +902,27 @@
         glow.setAttribute("cy", fy.toFixed(1));
         ring.setAttribute("cx", fx.toFixed(1));
         ring.setAttribute("cy", fy.toFixed(1));
-        const ringR = 8 + ((t * 14) % 16);
+        const ringR = 8 + ((t * 15) % 16);
         ring.setAttribute("r", ringR.toFixed(1));
-        ring.setAttribute("opacity", Math.max(0, 0.55 * (1 - (ringR - 8) / 16)).toFixed(2));
+        ring.setAttribute("opacity", Math.max(0, 0.58 * (1 - (ringR - 8) / 16)).toFixed(2));
 
-        const rx = Math.max(12, Math.min(360, fx - 44));
+        // Click shockwave ring
+        if (shock) {
+          if (pAge >= 0 && pAge < 0.75) {
+            const p = pAge / 0.75;
+            const sy = evalWaveA(pulseX, t, 1, pAge);
+            shock.setAttribute("cx", pulseX.toFixed(1));
+            shock.setAttribute("cy", sy.toFixed(1));
+            shock.setAttribute("r", (8 + p * 44).toFixed(1));
+            shock.setAttribute("opacity", ((1 - p) * 0.92).toFixed(2));
+          } else {
+            shock.setAttribute("opacity", "0");
+          }
+        }
+
+        const rx = Math.max(10, Math.min(336, fx - 57));
         readout.setAttribute("transform", `translate(${rx.toFixed(1)}, 8)`);
-        const ms = Math.max(6, Math.round(14 - (62 - fy) * 0.18));
-        readoutText.textContent = `p99 · ${ms}ms`;
+        readoutText.textContent = METRIC_MODES[metricIdx](fy);
       };
 
       renderWaveFrame(1.1);
@@ -710,49 +935,131 @@
       }
     }
 
-    // E. BENTO 3: Scalable Cloud Server Rack Equalizer + Rising Data Packets into CPU
+    // E. BENTO 3: Cloud Server Rack Equalizer — hover surges rack, click fires Auto-Scale wave + CPU burst!
     const serversCard = $('.bento-card[data-visual="servers"]');
     if (serversCard) {
       const colEls = $$(".server-col", serversCard);
+      const chipIcon = $("#server-chip-icon", serversCard);
       const chipGlow = $("#servers-chip-glow", serversCard);
+      const chipBurst = $("#chip-burst-ring", serversCard);
+      const statusText = $("#servers-status-text", serversCard);
+      const statusRect = $("#servers-status-rect", serversCard);
+
       let hoverCol = -1;
+      let hoverChip = false;
+      let surgeTime = -10;
+      let surgeOrigin = 3;
 
       colEls.forEach((col, i) => {
         col.style.cursor = "pointer";
         col.addEventListener("pointerenter", () => {
           hoverCol = i;
+          if (statusText) {
+            statusText.textContent = `NODE 0${i + 1} · ACTIVE`;
+            statusText.setAttribute("fill", "#ffe1d6");
+            statusRect?.setAttribute("stroke", "rgba(255,138,102,0.72)");
+          }
         });
         col.addEventListener("pointerleave", () => {
           if (hoverCol === i) hoverCol = -1;
         });
       });
 
+      if (chipIcon) {
+        chipIcon.style.cursor = "pointer";
+        chipIcon.addEventListener("pointerenter", () => {
+          hoverChip = true;
+          if (statusText) {
+            statusText.textContent = "CPU CLUSTER · 7 NODES";
+            statusText.setAttribute("fill", "#ffe1d6");
+          }
+        });
+        chipIcon.addEventListener("pointerleave", () => {
+          hoverChip = false;
+        });
+      }
+
+      serversCard.addEventListener("pointerleave", () => {
+        hoverCol = -1;
+        hoverChip = false;
+        if (performance.now() * 0.001 - surgeTime > 1.8 && statusText) {
+          statusText.textContent = "CLICK TO AUTO-SCALE";
+          statusText.setAttribute("fill", "#ffc4b3");
+          statusRect?.setAttribute("stroke", "rgba(255,138,102,0.34)");
+        }
+      });
+
+      serversCard.addEventListener("click", (e) => {
+        const col = e.target.closest(".server-col");
+        surgeOrigin = col ? Number(col.dataset.col) : 3;
+        surgeTime = performance.now() * 0.001;
+        if (statusText) {
+          statusText.textContent = "⚡ AUTO-SCALED · 7 NODES";
+          statusText.setAttribute("fill", "#86efac");
+          statusRect?.setAttribute("stroke", "rgba(74,222,128,0.68)");
+        }
+      });
+
       const colCenters = [83, 131, 179, 230, 281, 329, 377];
       const renderServers = (t) => {
+        const sAge = t - surgeTime;
+        const isSurging = sAge >= 0 && sAge < 1.8;
+
         colEls.forEach((col, i) => {
           const fill = $(".server-col-fill", col);
           const cap = $(".server-col-cap", col);
           const pkt = $(".server-packet", col);
-          const isHov = hoverCol === i;
+          const bg = $(".server-col-bg", col);
+          const isHov = hoverCol === i || hoverChip;
+
           const wave = 0.5 + 0.5 * Math.sin(t * 2.1 + i * 0.85) * Math.cos(t * 0.7 - i * 0.4);
-          const baseH = isHov ? 66 : 24 + wave * 38;
+          let surgeBoost = 0;
+          if (isSurging) {
+            const dist = Math.abs(i - surgeOrigin);
+            const localAge = sAge - dist * 0.09;
+            if (localAge > 0 && localAge < 1.1) {
+              surgeBoost = Math.sin((localAge / 1.1) * Math.PI) * 34;
+            }
+          }
+
+          const baseH = Math.min(76, (isHov ? 66 : 24 + wave * 36) + surgeBoost);
           const topY = 124 - baseH;
           fill.setAttribute("y", topY.toFixed(1));
           fill.setAttribute("height", baseH.toFixed(1));
-          cap.setAttribute("y", (topY - 2).toFixed(1));
-          cap.setAttribute("opacity", isHov ? "1" : (0.45 + wave * 0.5).toFixed(2));
+          cap.setAttribute("y", (topY - 2.2).toFixed(1));
+          cap.setAttribute("fill", surgeBoost > 10 ? "#6ee7b7" : "#ff8463");
+          cap.setAttribute("opacity", isHov || surgeBoost > 6 ? "1" : (0.48 + wave * 0.5).toFixed(2));
+          bg.setAttribute("stroke", isHov || surgeBoost > 8 ? "rgba(255,140,104,0.45)" : "rgba(255,255,255,0.07)");
 
-          // Upward packet pulse traveling from bar cap toward chip height
-          const p = (t * (isHov ? 1.15 : 0.52) + i * 0.19) % 1;
-          const py = topY - p * (topY - 40);
+          const speed = isSurging ? 1.7 : isHov ? 1.25 : 0.52;
+          const p = (t * speed + i * 0.19) % 1;
+          const py = topY - p * (topY - 38);
           pkt.setAttribute("cy", py.toFixed(1));
-          pkt.setAttribute("opacity", (Math.sin(p * Math.PI) * (isHov ? 1 : 0.72)).toFixed(2));
-          pkt.setAttribute("r", (isHov ? 3.1 : 2.1).toFixed(1));
+          pkt.setAttribute("fill", isSurging ? "#86efac" : "#ffad94");
+          pkt.setAttribute("opacity", (Math.sin(p * Math.PI) * (isHov || isSurging ? 1 : 0.72)).toFixed(2));
+          pkt.setAttribute("r", (isHov || isSurging ? 3.2 : 2.1).toFixed(1));
         });
 
+        if (chipBurst) {
+          if (sAge >= 0 && sAge < 0.8) {
+            const p = sAge / 0.8;
+            chipBurst.setAttribute("r", (22 + p * 54).toFixed(1));
+            chipBurst.setAttribute("stroke", "#86efac");
+            chipBurst.setAttribute("opacity", ((1 - p) * 0.92).toFixed(2));
+          } else {
+            chipBurst.setAttribute("opacity", "0");
+          }
+        }
+
         if (chipGlow) {
-          const targetCx = hoverCol >= 0 ? 230 + (colCenters[hoverCol] - 230) * 0.35 : 230 + Math.sin(t * 0.9) * 18;
+          const targetCx = hoverCol >= 0 ? 230 + (colCenters[hoverCol] - 230) * 0.42 : 230 + Math.sin(t * 0.9) * 18;
           chipGlow.setAttribute("cx", targetCx.toFixed(1));
+        }
+
+        if (sAge >= 1.8 && sAge < 1.95 && hoverCol < 0 && !hoverChip && statusText) {
+          statusText.textContent = "CLICK TO AUTO-SCALE";
+          statusText.setAttribute("fill", "#ffc4b3");
+          statusRect?.setAttribute("stroke", "rgba(255,138,102,0.34)");
         }
       };
 
@@ -766,17 +1073,18 @@
       }
     }
 
-    // F. BENTO 4: Real 3D Rotating Halftone Dot-Matrix Globe + Orbital Satellite + Click Ping
+    // F. BENTO 4: Real 3D Rotating Globe — zooms in smoothly on hover & click + steers spin + 3D click pings!
     const globeCard = $('.bento-card[data-visual="globe"]');
     if (globeCard) {
+      const cameraGroup = $("#globe-camera", globeCard);
       const dotsLayer = $("#globe-dots-layer", globeCard);
       const pingsLayer = $("#globe-pings-layer", globeCard);
       const orbitPath = $("#globe-orbit-path", globeCard);
       const satDot = $("#globe-sat-dot", globeCard);
       const satHalo = $("#globe-sat-halo", globeCard);
+      const statusText = $("#globe-status-text", globeCard);
 
       const cx = 240, cy = 228, R = 175;
-      // Pre-compute spherical point lattice (lat, lon) once, then rotate in 3D every frame
       const points = [];
       for (let lat = -52; lat <= 80; lat += 7.5) {
         const phi = (lat * Math.PI) / 180;
@@ -785,7 +1093,6 @@
         const count = Math.max(10, Math.round(cosPhi * 44));
         for (let i = 0; i < count; i++) {
           const lon = (i / count) * Math.PI * 2;
-          // Synthetic continental density field in sphere coordinates
           const cont =
             Math.sin(lat * 0.11 + lon * 2.0) * Math.cos(lat * 0.07 - lon * 1.5) +
             0.35 * Math.sin(lat * 0.22 - lon * 3.0);
@@ -797,50 +1104,130 @@
         }
       }
 
-      // 3 active signal ping rings
+      // Active signal ping beacons (including user-pinned click beacons!)
       const pings = [];
-      for (let k = 0; k < 3; k++) {
+      const addPing = (lat, lon, phase, color = "#ff9170") => {
         const c = document.createElementNS(SVG_NS, "circle");
         c.setAttribute("fill", "none");
-        c.setAttribute("stroke", "#ff9170");
-        c.setAttribute("stroke-width", "1.3");
+        c.setAttribute("stroke", color);
+        c.setAttribute("stroke-width", "1.45");
         pingsLayer.appendChild(c);
-        pings.push({ el: c, lat: 18 + k * 19, lon: k * 2.1, phase: k * 0.33 });
-      }
+        pings.push({ el: c, lat, lon, phase });
+        if (pings.length > 7) {
+          const old = pings.shift();
+          old.el.remove();
+        }
+      };
+      addPing(22, 0.2, 0.0);
+      addPing(44, 2.2, 0.33);
+      addPing(58, 4.3, 0.66);
 
-      // Click shockwave ring
-      const shockEl = document.createElementNS(SVG_NS, "circle");
-      shockEl.setAttribute("fill", "none");
-      shockEl.setAttribute("stroke", "#ffb8a3");
-      shockEl.setAttribute("stroke-width", "1.6");
-      shockEl.setAttribute("opacity", "0");
-      pingsLayer.appendChild(shockEl);
+      // Dual click shockwave rings
+      const shockOuter = document.createElementNS(SVG_NS, "circle");
+      shockOuter.setAttribute("fill", "none");
+      shockOuter.setAttribute("stroke", "#ffd2c2");
+      shockOuter.setAttribute("stroke-width", "1.8");
+      shockOuter.setAttribute("opacity", "0");
+      pingsLayer.appendChild(shockOuter);
+
+      const shockInner = document.createElementNS(SVG_NS, "circle");
+      shockInner.setAttribute("fill", "none");
+      shockInner.setAttribute("stroke", "#ff7a52");
+      shockInner.setAttribute("stroke-width", "1.4");
+      shockInner.setAttribute("opacity", "0");
+      pingsLayer.appendChild(shockInner);
+
       let shock = null;
-
       let rotLon = 0;
-      let rotVel = 0.24;
-      let targetVel = 0.24;
+      let rotVel = 0.26;
+      let targetVel = 0.26;
       let tiltX = 0.14;
       let targetTiltX = 0.14;
+      let hoverSvg = null;
+      let spinImpulse = 0;
+      let pingCounter = 3;
+
+      // Interactive 3D camera zoom & pan focus state
+      let zoom = 1.0;
+      let targetZoom = 1.0;
+      let clickZoomBoost = 0;
+      let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
+      let statusHoldUntil = 0;
+
+      const toGlobeSvg = (e) => {
+        const svg = $(".bento-svg", globeCard);
+        if (!svg) return null;
+        const rect = svg.getBoundingClientRect();
+        const rawX = ((e.clientX - rect.left) / rect.width) * 480;
+        const rawY = ((e.clientY - rect.top) / rect.height) * 245;
+        // Convert viewport SVG coords into zoomed camera-local globe coords
+        return {
+          x: (rawX - cx - panX) / zoom + cx,
+          y: (rawY - cy - panY) / zoom + cy,
+          rawX,
+          rawY
+        };
+      };
+
+      globeCard.addEventListener("pointerenter", () => {
+        targetZoom = 1.24;
+        if (performance.now() > statusHoldUntil && statusText) {
+          statusText.textContent = "ZOOM 1.2× · CLICK PING";
+          statusText.setAttribute("fill", "#ffe1d6");
+        }
+      });
 
       globeCard.addEventListener("pointermove", (e) => {
         const rect = globeCard.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        targetVel = 0.24 + nx * 1.35;
-        targetTiltX = 0.14 - ny * 0.35;
+        targetVel = 0.26 + nx * 1.65;
+        targetTiltX = 0.14 - ny * 0.42;
+        targetZoom = 1.24;
+        targetPanX = -nx * 36;
+        targetPanY = -ny * 22 + 12;
+        hoverSvg = toGlobeSvg(e);
       });
+
       globeCard.addEventListener("pointerleave", () => {
-        targetVel = 0.24;
+        targetVel = 0.26;
         targetTiltX = 0.14;
+        targetZoom = 1.0;
+        targetPanX = 0;
+        targetPanY = 0;
+        hoverSvg = null;
+        if (performance.now() > statusHoldUntil && statusText) {
+          statusText.textContent = "HOVER ZOOM · CLICK PING";
+          statusText.setAttribute("fill", "#ffc4b3");
+        }
       });
+
       globeCard.addEventListener("click", (e) => {
-        const svg = $(".bento-svg", globeCard);
-        if (!svg) return;
-        const rect = svg.getBoundingClientRect();
-        const sx = ((e.clientX - rect.left) / rect.width) * 480;
-        const sy = ((e.clientY - rect.top) / rect.height) * 245;
-        shock = { x: sx, y: sy, age: 0 };
+        const pt = toGlobeSvg(e);
+        if (!pt) return;
+        shock = { x: pt.x, y: pt.y, age: 0 };
+        spinImpulse = (pt.x >= cx ? 1 : -1) * 1.45;
+        // Surge zoom in to ~1.44x centered toward the clicked coordinates!
+        clickZoomBoost = 0.24;
+        targetPanX = Math.max(-52, Math.min(52, (cx - pt.x) * 0.28));
+        targetPanY = Math.max(-18, Math.min(34, (cy - pt.y) * 0.22));
+        const nx = Math.max(-0.92, Math.min(0.92, (pt.x - cx) / R));
+        const ny = Math.max(-0.4, Math.min(0.92, (cy - pt.y) / R));
+        const latDeg = (Math.asin(ny) * 180) / Math.PI;
+        const lonRad = Math.asin(nx / Math.max(0.25, Math.cos((latDeg * Math.PI) / 180))) - rotLon;
+        addPing(latDeg, lonRad, 0, "#86efac");
+        pingCounter++;
+        statusHoldUntil = performance.now() + 1800;
+        if (statusText) {
+          statusText.textContent = `ZOOM 1.4× · SIGNAL #${pingCounter}`;
+          statusText.setAttribute("fill", "#86efac");
+          setTimeout(() => {
+            if (statusText && performance.now() >= statusHoldUntil - 50) {
+              statusText.textContent = hoverSvg ? "ZOOM 1.2× · CLICK PING" : "HOVER ZOOM · CLICK PING";
+              statusText.setAttribute("fill", hoverSvg ? "#ffe1d6" : "#ffc4b3");
+            }
+          }, 1820);
+        }
       });
 
       const orbitLen = orbitPath ? orbitPath.getTotalLength() : 420;
@@ -851,9 +1238,23 @@
         lastTs = now;
         const t = now * 0.001;
 
-        rotVel += (targetVel - rotVel) * 0.07;
-        tiltX += (targetTiltX - tiltX) * 0.08;
+        spinImpulse *= Math.pow(0.08, dt);
+        clickZoomBoost *= Math.pow(0.22, dt);
+        rotVel += (targetVel + spinImpulse - rotVel) * 0.09;
+        tiltX += (targetTiltX - tiltX) * 0.09;
         rotLon += rotVel * dt;
+
+        // Smooth camera zoom & focus pan interpolation
+        const desiredZoom = targetZoom + clickZoomBoost;
+        zoom += (desiredZoom - zoom) * 0.12;
+        panX += (targetPanX - panX) * 0.11;
+        panY += (targetPanY - panY) * 0.11;
+        if (cameraGroup) {
+          cameraGroup.setAttribute(
+            "transform",
+            `translate(${(cx + panX).toFixed(2)} ${(cy + panY).toFixed(2)}) scale(${zoom.toFixed(4)}) translate(${-cx} ${-cy})`
+          );
+        }
 
         const cosTilt = Math.cos(tiltX);
         const sinTilt = Math.sin(tiltX);
@@ -865,20 +1266,25 @@
           const y0 = p.sinPhi;
           const z0 = p.cosPhi * Math.cos(a);
 
-          // Tilt around X axis
           const y1 = y0 * cosTilt - z0 * sinTilt;
           const z1 = y0 * sinTilt + z0 * cosTilt;
 
           const sx = cx + x0 * R;
           const sy = cy - y1 * R;
 
-          if (z1 > -0.04 && sy > 24 && sy < 245) {
+          if (z1 > -0.04 && sy > 18 && sy < 252) {
             const depth = Math.max(0, Math.min(1, (z1 + 0.04) / 1.04));
-            const alpha = (p.isLand ? 0.9 : 0.24) * (0.18 + 0.82 * depth);
-            const rad = (p.isLand ? 2.2 : 1.3) * (0.72 + 0.36 * depth);
+            let boost = 0;
+            if (hoverSvg) {
+              const d2 = (sx - hoverSvg.x) ** 2 + (sy - hoverSvg.y) ** 2;
+              if (d2 < 3600) boost = 1 - Math.sqrt(d2) / 60;
+            }
+            const alpha = Math.min(1, (p.isLand ? 0.9 : 0.25) * (0.2 + 0.8 * depth) + boost * 0.72);
+            const rad = (p.isLand ? 2.2 : 1.3) * (0.74 + 0.36 * depth) + boost * 1.45;
             p.el.setAttribute("cx", sx.toFixed(1));
             p.el.setAttribute("cy", sy.toFixed(1));
             p.el.setAttribute("r", rad.toFixed(2));
+            p.el.setAttribute("fill", boost > 0.35 ? "#ffd4c2" : p.isLand ? "#e86844" : "#b8492e");
             p.el.setAttribute("opacity", alpha.toFixed(2));
           } else {
             p.el.setAttribute("opacity", "0");
@@ -896,40 +1302,47 @@
           const z1 = y0 * sinTilt + z0 * cosTilt;
           const sx = cx + x0 * R;
           const sy = cy - y1 * R;
-          const cycle = (t * 0.42 + pg.phase) % 1;
-          if (z1 > 0.22 && sy > 36 && sy < 236) {
+          const cycle = (t * 0.45 + pg.phase) % 1;
+          if (z1 > 0.16 && sy > 24 && sy < 248) {
             pg.el.setAttribute("cx", sx.toFixed(1));
             pg.el.setAttribute("cy", sy.toFixed(1));
-            pg.el.setAttribute("r", (3 + cycle * 15).toFixed(1));
-            pg.el.setAttribute("opacity", ((1 - cycle) * 0.78 * z1).toFixed(2));
+            pg.el.setAttribute("r", (3 + cycle * 17).toFixed(1));
+            pg.el.setAttribute("opacity", ((1 - cycle) * 0.86 * z1).toFixed(2));
           } else {
             pg.el.setAttribute("opacity", "0");
           }
         });
 
-        // Satellite gliding smoothly along orbital arc
+        // Satellite gliding along orbital arc (accelerates on hover/click!)
         if (orbitPath && satDot && satHalo) {
-          const prog = (t * 0.14) % 1;
+          const satSpeed = hoverSvg ? 0.24 : 0.14;
+          const prog = (t * satSpeed) % 1;
           const pt = orbitPath.getPointAtLength(prog * orbitLen);
           satDot.setAttribute("cx", pt.x.toFixed(1));
           satDot.setAttribute("cy", pt.y.toFixed(1));
           satHalo.setAttribute("cx", pt.x.toFixed(1));
           satHalo.setAttribute("cy", pt.y.toFixed(1));
-          orbitPath.setAttribute("stroke-dashoffset", (-t * 16).toFixed(1));
+          satHalo.setAttribute("r", hoverSvg ? "12" : "9");
+          orbitPath.setAttribute("stroke-dashoffset", (-t * (hoverSvg ? 28 : 16)).toFixed(1));
         }
 
-        // Click shockwave
+        // Click dual shockwave
         if (shock) {
           shock.age += dt;
-          const p = shock.age / 0.75;
+          const p = shock.age / 0.8;
           if (p >= 1) {
-            shockEl.setAttribute("opacity", "0");
+            shockOuter.setAttribute("opacity", "0");
+            shockInner.setAttribute("opacity", "0");
             shock = null;
           } else {
-            shockEl.setAttribute("cx", shock.x.toFixed(1));
-            shockEl.setAttribute("cy", shock.y.toFixed(1));
-            shockEl.setAttribute("r", (4 + p * 42).toFixed(1));
-            shockEl.setAttribute("opacity", ((1 - p) * 0.85).toFixed(2));
+            shockOuter.setAttribute("cx", shock.x.toFixed(1));
+            shockOuter.setAttribute("cy", shock.y.toFixed(1));
+            shockOuter.setAttribute("r", (6 + p * 54).toFixed(1));
+            shockOuter.setAttribute("opacity", ((1 - p) * 0.92).toFixed(2));
+            shockInner.setAttribute("cx", shock.x.toFixed(1));
+            shockInner.setAttribute("cy", shock.y.toFixed(1));
+            shockInner.setAttribute("r", (3 + p * 30).toFixed(1));
+            shockInner.setAttribute("opacity", ((1 - p) * 0.72).toFixed(2));
           }
         }
       };
@@ -1250,19 +1663,6 @@
         feedback.textContent = `Opened Gmail compose to ${DATA.profile.email} — or click Copy below.`;
       }
     });
-
-    // Toast helper
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = $("#site-toast");
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.hidden = true;
-      }, 2800);
-    }
 
     // Footer Email link: copies email + opens Gmail compose cleanly
     const footerEmailLink = $("#footer-email-link");

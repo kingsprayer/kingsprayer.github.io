@@ -332,10 +332,47 @@ button {
   inset: 0;
   --hx: 70%;
   --hy: 45%;
-  background: radial-gradient(circle 420px at var(--hx) var(--hy), rgba(235, 108, 76, 0.22) 0%, rgba(165, 55, 36, 0.08) 42%, transparent 72%);
+  background: radial-gradient(circle 420px at var(--hx) var(--hy), rgba(235, 108, 76, 0.25) 0%, rgba(165, 55, 36, 0.1) 42%, transparent 72%);
   opacity: 0.55;
   transition: opacity 0.4s ease;
   pointer-events: none;
+}
+
+.hero-ripple-layer,
+.exp-ripple-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.motion-ripple {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 152, 122, 0.82);
+  background: radial-gradient(circle, rgba(223, 88, 59, 0.28), transparent 70%);
+  pointer-events: none;
+  animation: rippleBurst 0.85s var(--ease-out) forwards;
+}
+
+.hero-portrait-stage.is-pulsing::before {
+  transform: scale(1.14);
+  opacity: 1;
+  transition: transform 0.35s var(--ease-out), opacity 0.35s ease;
+}
+
+.hero-portrait-stage:hover .hero-portrait-img {
+  transform: scale(1.02);
+  filter: drop-shadow(0 26px 52px rgba(217, 86, 56, 0.32));
+}
+
+.hero-portrait-img {
+  transition: transform 0.38s var(--ease-out), filter 0.38s ease;
 }
 
 .hero-grid-mesh {
@@ -491,14 +528,19 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.48);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 600;
   letter-spacing: -0.025em;
-  transition: color 0.22s ease, transform 0.22s var(--ease-out), text-shadow 0.22s ease;
+  transition: color 0.22s ease, transform 0.22s var(--ease-out), text-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   user-select: none;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .tech-logo svg {
@@ -508,8 +550,18 @@ button {
 
 .tech-logo:hover {
   color: #ffffff;
+  background: rgba(217, 86, 56, 0.14);
+  border-color: rgba(217, 86, 56, 0.42);
   transform: translateY(-2px);
   text-shadow: 0 0 18px rgba(217, 86, 56, 0.45);
+}
+
+.tech-logo.is-clicked {
+  color: #ffffff;
+  background: rgba(217, 86, 56, 0.28);
+  border-color: rgba(255, 162, 134, 0.78);
+  box-shadow: 0 0 24px rgba(217, 86, 56, 0.46);
+  transform: scale(1.06);
 }
 
 .tech-logo:hover svg {
@@ -1332,6 +1384,8 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
   transition: border-color 0.3s ease, transform 0.3s var(--ease-out), box-shadow 0.35s ease;
 }
 
@@ -1383,6 +1437,29 @@ button {
 
 .beam-node.is-lit text {
   fill: #ffd4c4;
+}
+
+.beam-node.is-verified rect {
+  fill: rgba(16, 46, 34, 0.96);
+  stroke: rgba(74, 222, 128, 0.86);
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.5));
+}
+
+.beam-node.is-verified text {
+  fill: #86efac;
+}
+
+.code-card-group rect {
+  transition: stroke 0.25s ease, filter 0.25s ease;
+}
+
+.bento-card[data-visual="code-beam"]:hover .code-card-group rect {
+  stroke: rgba(255, 138, 102, 0.48);
+}
+
+.code-card-group.is-firing rect {
+  stroke: rgba(110, 231, 183, 0.85);
+  filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.45));
 }
 
 .chip-core-pulse {
@@ -1513,6 +1590,36 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.experience-portrait-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 240px at var(--spot-x, 50%) var(--spot-y, 40%), rgba(255, 178, 154, 0.22), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.experience-portrait-card:hover::after {
+  opacity: 1;
+}
+
+.experience-portrait-card:hover {
+  border-color: rgba(217, 86, 56, 0.48);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.experience-portrait-card:hover .exp-portrait-img {
+  transform: scale(1.025);
+}
+
+.exp-portrait-img {
+  transition: transform 0.38s var(--ease-out);
 }
 
 .exp-card-mesh {
@@ -1725,6 +1832,21 @@ button {
   background: radial-gradient(ellipse 68% 58% at 50% 106%, rgba(235, 92, 62, 0.38), transparent 70%);
   pointer-events: none;
   animation: auroraDrift 11s ease-in-out infinite alternate;
+}
+
+.cta-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 340px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 138, 106, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta-banner:hover::after {
+  opacity: 1;
 }
 
 .cta-banner > * {
@@ -2360,6 +2482,11 @@ button {
 @keyframes chipHeartbeat {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.95; }
+}
+
+@keyframes rippleBurst {
+  0% { transform: scale(0.5); opacity: 0.92; }
+  100% { transform: scale(14); opacity: 0; }
 }
 
 .reveal {
