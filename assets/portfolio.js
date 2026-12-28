@@ -1,860 +1,790 @@
-/**
- * Interactive Controller for Anuj Sharma's Portfolio
- * Zero external runtime dependencies · Accessible · Grounded
- */
-
 (function () {
   "use strict";
 
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  // ── Utilities ──────────────────────────────────────────────────────────
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const ARROW_SVG = `
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4.25 11.75L11.75 4.25M11.75 4.25H5.75M11.75 4.25V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  `;
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/"/g, "&quot;");
   }
 
-  let toastTimer = null;
-  function showToast(message) {
-    const el = document.getElementById("toast");
-    if (!el) return;
-    el.textContent = message;
-    el.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2300);
+  function formatInlineCode(str) {
+    return escapeHtml(str).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
   }
 
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(DATA.profile.email);
-      showToast("Copied " + DATA.profile.email);
-    } catch {
-      window.location.href = "mailto:" + DATA.profile.email;
-    }
-  }
+  /* ========================================================================
+     1. HERO COPY & MONOCHROME TECH STRIP
+     ======================================================================== */
+  function renderHeroAndStrip() {
+    const subtitleEl = $("#hero-subtitle");
+    if (subtitleEl) subtitleEl.textContent = DATA.profile.subtitle;
 
-  // ── Theme Toggle ───────────────────────────────────────────────────────
-  function initTheme() {
-    const btn = document.getElementById("themeToggleBtn");
-    if (!btn) return;
-    const syncIcon = () => {
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-      btn.innerHTML = dark
-        ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>'
-        : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    const stripEl = $("#tech-strip");
+    if (!stripEl) return;
+
+    const icons = {
+      ts: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 11h5m-2.5 0v6.5m4.5-4.7c0-1.1.9-1.8 2.1-1.8 1 0 1.8.4 2.1 1.2m-4.2 3.8c.3.9 1.1 1.5 2.2 1.5 1.3 0 2.2-.7 2.2-1.8 0-1-.7-1.5-2.1-1.8-1.4-.3-2.1-.8-2.1-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      nextjs: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M9 15.5V8.5l7.2 9.4M15 8.5v4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      react: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" stroke="currentColor" stroke-width="1.5"/></svg>`,
+      nodejs: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 14.5v-5l5 5v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      postgres: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6.5" rx="7.5" ry="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 6.5v11c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2v-11" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 12c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2" stroke="currentColor" stroke-width="1.5"/></svg>`,
+      fastapi: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M13 6.5L8.2 13h3.6l-.8 4.5L15.8 11h-3.6l.8-4.5z" fill="currentColor"/></svg>`,
+      graphql: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polygon points="12,3.2 19.6,7.6 19.6,16.4 12,20.8 4.4,16.4 4.4,7.6" stroke="currentColor" stroke-width="1.5"/><polygon points="12,3.2 19.6,16.4 4.4,16.4" stroke="currentColor" stroke-width="1.2"/></svg>`,
+      pytorch: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16.6 7.4a6.5 6.5 0 1 1-9.2 0L12 2.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15" cy="5.8" r="1.3" fill="currentColor"/></svg>`,
+      docker: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 13.5h15.5c-.5 4.2-3.5 6.5-8 6.5-4.8 0-7.5-2.6-7.5-6.5z" stroke="currentColor" stroke-width="1.6"/><path d="M7 10.5h2.5v3H7zm3.5 0H13v3h-2.5zm3.5 0h2.5v3H14zm-3.5-3H13v3h-2.5z" stroke="currentColor" stroke-width="1.4"/></svg>`,
+      vercel: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,4 21,20 3,20"/></svg>`
     };
-    syncIcon();
-    btn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      if (next === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
-      try {
-        localStorage.setItem("as-portfolio-theme", next);
-      } catch (e) {}
-      syncIcon();
-      showToast(next === "dark" ? "Obsidian Studio theme" : "Warm Editorial Paper theme");
-    });
+
+    stripEl.innerHTML = DATA.techStrip
+      .map(
+        (t) => `
+          <span class="tech-logo">
+            ${icons[t.kind] || ""}
+            <span>${escapeHtml(t.name)}</span>
+          </span>
+        `
+      )
+      .join("");
   }
 
-  // ── Hero Architecture Blueprint Explorer ───────────────────────────────
-  function renderBlueprint(projectId) {
-    const body = document.getElementById("blueprintBody");
-    if (!body) return;
-    const project = DATA.projects.find((p) => p.id === projectId) || DATA.projects[0];
-    if (!project) return;
-
-    const nodesHtml = project.architecture.nodes
-      .map(
-        (node, idx) => `
-          <div class="bp-node">
-            <span class="bp-node-idx">0${idx + 1}</span>
-            <div>
-              <div class="bp-node-title">${escapeHtml(node.title)}</div>
-              <div class="bp-node-sub">${escapeHtml(node.sub)}</div>
+  /* ========================================================================
+     2. BESPOKE UI MOCKUPS FOR THE 4 FLAGSHIP PROJECTS
+     ======================================================================== */
+  function buildProjectMockup(type) {
+    if (type === "b2b-portal") {
+      return `
+        <div class="mockup-window" aria-hidden="true">
+          <div class="mockup-chrome">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-url">saadaa-b2b-catalog.vercel.app/admin</span>
+            <span class="mockup-badge">LIVE · VERCEL</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mock-row">
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">B2B Catalog</span>
+                <span class="mock-kpi-val">91 Styles</span>
+                <span class="mock-kpi-sub">691 colours · XS–4XL</span>
+              </div>
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">Margin Slabs</span>
+                <span class="mock-kpi-val">25%–45%</span>
+                <span class="mock-kpi-sub">50+ pcs Draft Order</span>
+              </div>
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">Shopify Sync</span>
+                <span class="mock-kpi-val">30s Live</span>
+                <span class="mock-kpi-sub">2026-01 SKU Stock</span>
+              </div>
+            </div>
+            <div class="mock-panel">
+              <div class="mock-panel-head">
+                <span>Multi-Department Fulfillment Hub</span>
+                <span style="color:#86efac;font-family:var(--font-mono);font-size:.56rem;">Neon Postgres · RBAC</span>
+              </div>
+              <div class="mock-tag-row">
+                <span class="mock-chip is-warm">Admin Gate</span>
+                <span class="mock-chip">Finance &amp; GST PDF</span>
+                <span class="mock-chip">Dispatch Handoff</span>
+                <span class="mock-chip">4-Call CRM</span>
+                <span class="mock-chip is-live">saadaa.in Liquid Mount</span>
+                <span class="mock-chip">Supabase OTP</span>
+              </div>
             </div>
           </div>
-        `
-      )
-      .join("");
+        </div>
+      `;
+    }
 
-    body.innerHTML = `
-      <div class="bp-header-row">
-        <h3 class="bp-title">${escapeHtml(project.shortTitle)}</h3>
-        <span class="bp-metric-tag">${escapeHtml(project.badge)}</span>
-      </div>
-      <div class="bp-pipeline">${nodesHtml}</div>
-      <div class="bp-footer">
-        <p class="bp-caption">${escapeHtml(project.architecture.caption)}</p>
-        <button type="button" class="project-action" data-open-project="${escapeHtml(project.id)}">
-          Inspect →
-        </button>
+    if (type === "hotel-ops") {
+      const rooms = [
+        { n: "101", s: "is-occ" }, { n: "102", s: "is-ready" }, { n: "103", s: "is-occ" }, { n: "104", s: "is-ready" }, { n: "105*", s: "is-occ" },
+        { n: "201", s: "is-ready" }, { n: "202", s: "is-occ" }, { n: "203", s: "is-occ" }, { n: "204", s: "is-ready" }, { n: "205", s: "is-occ" },
+        { n: "301", s: "is-occ" }, { n: "302", s: "is-ready" }, { n: "303", s: "is-occ" }, { n: "304", s: "is-occ" }, { n: "305", s: "is-ready" }
+      ];
+      return `
+        <div class="mockup-window" aria-hidden="true">
+          <div class="mockup-chrome">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-url">127.0.0.1:8765/control-plane</span>
+            <span class="mockup-badge">19/19 TESTS</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mock-row">
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">Rate Guard</span>
+                <span class="mock-kpi-val">≤ 3.5/s</span>
+                <span class="mock-kpi-sub">Token Bucket</span>
+              </div>
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">Optimizer</span>
+                <span class="mock-kpi-val">2-Opt</span>
+                <span class="mock-kpi-sub">Scarcity Aware</span>
+              </div>
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">SLA Queues</span>
+                <span class="mock-kpi-val">2h / 4h</span>
+                <span class="mock-kpi-sub">Safety First</span>
+              </div>
+            </div>
+            <div class="mock-panel">
+              <div class="mock-panel-head">
+                <span>20-Room Live Floor State (Event-Sourced)</span>
+                <span style="color:#ff9c85;font-family:var(--font-mono);font-size:.55rem;">Hybrid NLU Guard</span>
+              </div>
+              <div class="mock-room-grid">
+                ${rooms.map((r) => `<span class="mock-room ${r.s}">${r.n}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (type === "content-vault") {
+      return `
+        <div class="mockup-window" aria-hidden="true">
+          <div class="mockup-chrome">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-url">vault.saadaa.internal/admin?panel=shopify</span>
+            <span class="mockup-badge is-crimson">5-GATE GRAPHQL</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mock-row-2">
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">Provenance Ledger</span>
+                <span class="mock-kpi-val">1,000+ WebP</span>
+                <span class="mock-kpi-sub">IndexedDB SHA-256</span>
+              </div>
+              <div class="mock-kpi">
+                <span class="mock-kpi-label">PDP Slot Diff</span>
+                <span class="mock-kpi-val">15 Slots</span>
+                <span class="mock-kpi-sub">KEEP · REPLACE · ADD</span>
+              </div>
+            </div>
+            <div class="mock-panel">
+              <div class="mock-panel-head">
+                <span>Verified Shopify Admin GraphQL Publish</span>
+                <span style="color:#86efac;font-family:var(--font-mono);font-size:.55rem;">Read-Back Proof</span>
+              </div>
+              <div class="mock-gate-row">
+                <span class="mock-gate"><strong>403</strong>Vault Auth</span>
+                <span class="mock-gate"><strong>422</strong>Approved</span>
+                <span class="mock-gate"><strong>409</strong>SKU Match</span>
+                <span class="mock-gate"><strong>POLL</strong>READY</span>
+                <span class="mock-gate"><strong>200</strong>Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="mockup-window" aria-hidden="true">
+        <div class="mockup-chrome">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <span class="mockup-url">workflow.internal/campaigns</span>
+          <span class="mockup-badge">199 VITEST PASS</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mock-row">
+            <div class="mock-kpi">
+              <span class="mock-kpi-label">Schema</span>
+              <span class="mock-kpi-val">30+ Tables</span>
+              <span class="mock-kpi-sub">Supabase RLS</span>
+            </div>
+            <div class="mock-kpi">
+              <span class="mock-kpi-label">Access</span>
+              <span class="mock-kpi-val">12 Roles</span>
+              <span class="mock-kpi-sub">OAuth + RBAC</span>
+            </div>
+            <div class="mock-kpi">
+              <span class="mock-kpi-label">Jobs</span>
+              <span class="mock-kpi-val">5 Crons</span>
+              <span class="mock-kpi-sub">Vercel Sched</span>
+            </div>
+          </div>
+          <div class="mock-panel">
+            <div class="mock-panel-head">
+              <span>Advisory-Locked Asset Pipeline</span>
+              <span style="color:#ff9c85;font-family:var(--font-mono);font-size:.55rem;">Zero ID Collisions</span>
+            </div>
+            <div class="mock-bar-list">
+              <div class="mock-bar-item">
+                <span>Briefs → Shoot</span>
+                <span class="mock-track"><span class="mock-fill" style="width:92%"></span></span>
+                <span style="font-family:var(--font-mono)">92%</span>
+              </div>
+              <div class="mock-bar-item">
+                <span>Edit → Approval</span>
+                <span class="mock-track"><span class="mock-fill" style="width:84%"></span></span>
+                <span style="font-family:var(--font-mono)">84%</span>
+              </div>
+              <div class="mock-bar-item">
+                <span>Vitest Coverage</span>
+                <span class="mock-track"><span class="mock-fill" style="width:100%"></span></span>
+                <span style="font-family:var(--font-mono)">48 files</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     `;
-
-    const inspectBtn = body.querySelector("[data-open-project]");
-    if (inspectBtn) {
-      inspectBtn.addEventListener("click", () => openProjectDrawer(project.id));
-    }
   }
 
-  function initBlueprint() {
-    const tabs = document.querySelectorAll("#blueprintTabs .bp-tab");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          t.classList.remove("is-active");
-          t.setAttribute("aria-selected", "false");
-        });
-        tab.classList.add("is-active");
-        tab.setAttribute("aria-selected", "true");
-        renderBlueprint(tab.getAttribute("data-project-id"));
-      });
-    });
-    renderBlueprint(DATA.projects[0].id);
-  }
-
-  // ── Versatility Pillars Strip ──────────────────────────────────────────
-  function renderPillars() {
-    const grid = document.getElementById("pillarsGrid");
+  /* ========================================================================
+     3. RENDER FEATURED PROJECTS (STAGGERED 2x2) + MORE SYSTEMS
+     ======================================================================== */
+  function renderFeaturedProjects() {
+    const grid = $("#featured-grid");
     if (!grid) return;
 
-    grid.innerHTML = DATA.pillars
+    grid.innerHTML = DATA.featuredProjects
       .map(
-        (item) => `
-          <button type="button" class="metric-card" data-jump-category="${escapeHtml(item.category)}">
-            <div class="metric-value">${escapeHtml(item.value)}<span>${escapeHtml(item.suffix)}</span></div>
-            <div class="metric-label">${escapeHtml(item.label)}</div>
-            <div class="metric-detail">${escapeHtml(item.detail)}</div>
-          </button>
+        (proj) => `
+          <article class="featured-card reveal" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(proj.title)} case study">
+            <div class="project-stage">
+              ${buildProjectMockup(proj.mockupType)}
+            </div>
+
+            <div class="project-meta-row">
+              <div>
+                <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+                <p class="project-desc">${escapeHtml(proj.summary)}</p>
+              </div>
+              <span class="circle-arrow" aria-hidden="true">${ARROW_SVG}</span>
+            </div>
+
+            <div class="project-pills">
+              <span class="pill pill-role">${escapeHtml(proj.rolePill)}</span>
+              <span class="pill pill-stack">${escapeHtml(proj.stackPill)}</span>
+              ${
+                proj.liveUrl
+                  ? `<a class="pill pill-live" href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" data-stop-modal>
+                      <span class="pill-dot" aria-hidden="true"></span>
+                      <span>Live Portal ↗</span>
+                    </a>`
+                  : ""
+              }
+            </div>
+          </article>
         `
       )
       .join("");
-
-    grid.querySelectorAll("[data-jump-category]").forEach((card) => {
-      card.addEventListener("click", () => {
-        const cat = card.getAttribute("data-jump-category");
-        setProjectFilter(cat);
-        const sec = document.getElementById("projects");
-        if (sec) sec.scrollIntoView({ behavior: "smooth" });
-      });
-    });
   }
 
-  // ── Projects Grid & Filtering ──────────────────────────────────────────
-  let activeFilter = "all";
-  let highlightedProjectIds = new Set();
-
-  function setProjectFilter(filter) {
-    activeFilter = filter;
-    document.querySelectorAll("#projectFilters .filter-pill").forEach((pill) => {
-      pill.classList.toggle("is-active", pill.getAttribute("data-filter") === filter);
-    });
-    renderProjects();
-  }
-
-  function renderProjects() {
-    const grid = document.getElementById("projectsGrid");
+  function renderMoreSystems(filter = "all") {
+    const grid = $("#systems-grid");
     if (!grid) return;
 
     const list =
-      activeFilter === "all"
-        ? DATA.projects
-        : DATA.projects.filter((p) => p.category === activeFilter);
+      filter === "all"
+        ? DATA.moreProjects
+        : DATA.moreProjects.filter((item) => item.category === filter);
 
     grid.innerHTML = list
-      .map((p) => {
-        const isLive = p.status === "live" && p.liveUrl;
-        const isHighlighted = highlightedProjectIds.has(p.id);
-        return `
-          <article class="project-card ${isHighlighted ? "is-highlighted" : ""}" data-project-card="${escapeHtml(p.id)}">
-            <div class="project-top">
-              <span class="project-index">${escapeHtml(p.index)} · ${escapeHtml(p.categoryLabel)}</span>
-              <span class="project-badge ${isLive ? "project-badge--live" : ""}">
-                ${isLive ? "● " : ""}${escapeHtml(p.badge)}
-              </span>
-            </div>
-
-            <h3 class="project-title">${escapeHtml(p.title)}</h3>
-            <div class="project-metric-bar">${escapeHtml(p.headlineMetric)}</div>
-            <p class="project-summary">${escapeHtml(p.summary)}</p>
-
-            <div class="stack-chips">
-              ${p.stack.map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`).join("")}
-            </div>
-
-            <div class="project-footer">
-              <button type="button" class="project-action" data-open-drawer="${escapeHtml(p.id)}">
-                View Architecture &amp; Notes →
-              </button>
-              <div style="display:flex; gap:0.85rem; align-items:center; flex-wrap:wrap;">
-                ${
-                  p.repoUrl
-                    ? `<a class="live-link-inline" style="color: var(--ink-muted);" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
-                    : ""
-                }
-                ${
-                  isLive
-                    ? `<a class="live-link-inline" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Live App ↗</a>`
-                    : ""
-                }
+      .map(
+        (proj) => `
+          <article class="system-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(proj.title)} details">
+            <div class="system-card-top">
+              <div>
+                <h4 class="system-card-title">${escapeHtml(proj.title)}</h4>
+                <p class="system-card-desc">${escapeHtml(proj.summary)}</p>
               </div>
+              <span class="circle-arrow" aria-hidden="true">${ARROW_SVG}</span>
+            </div>
+            <div class="project-pills" style="margin-top:0">
+              <span class="pill pill-role">${escapeHtml(proj.rolePill)}</span>
+              <span class="pill pill-stack">${escapeHtml(proj.stackPill)}</span>
             </div>
           </article>
-        `;
-      })
-      .join("");
-
-    grid.querySelectorAll("[data-open-drawer]").forEach((btn) => {
-      btn.addEventListener("click", () => openProjectDrawer(btn.getAttribute("data-open-drawer")));
-    });
-  }
-
-  function initProjectFilters() {
-    document.querySelectorAll("#projectFilters .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => setProjectFilter(pill.getAttribute("data-filter")));
-    });
-    renderProjects();
-  }
-
-  // ── Project Architecture Drawer ────────────────────────────────────────
-  let currentDrawerId = null;
-
-  function openProjectDrawer(projectId) {
-    const project = DATA.projects.find((p) => p.id === projectId);
-    if (!project) return;
-    currentDrawerId = project.id;
-
-    const backdrop = document.getElementById("drawerBackdrop");
-    const panel = document.getElementById("projectDrawer");
-    const body = document.getElementById("drawerBody");
-    const idxEl = document.getElementById("drawerIndex");
-    if (!backdrop || !panel || !body) return;
-
-    const isLive = project.status === "live" && project.liveUrl;
-    if (idxEl) idxEl.textContent = `PROJECT ${project.index} · ${project.categoryLabel.toUpperCase()}`;
-
-    const nodesHtml = project.architecture.nodes
-      .map(
-        (node, i) => `
-          <div class="bp-node">
-            <span class="bp-node-idx">0${i + 1}</span>
-            <div>
-              <div class="bp-node-title">${escapeHtml(node.title)}</div>
-              <div class="bp-node-sub">${escapeHtml(node.sub)}</div>
-            </div>
-          </div>
         `
       )
       .join("");
+  }
 
-    const specsHtml = project.specs
-      .map(
-        (row) => `
-          <div class="drawer-spec-row">
-            <span class="drawer-spec-key">${escapeHtml(row.k)}</span>
-            <span>${escapeHtml(row.v)}</span>
-          </div>
-        `
-      )
-      .join("");
-
-    body.innerHTML = `
-      <span class="project-badge ${isLive ? "project-badge--live" : ""}">
-        ${isLive ? "● " : ""}${escapeHtml(project.badge)}
-      </span>
-      <h2 class="drawer-title" id="drawerTitle">${escapeHtml(project.title)}</h2>
-      <p class="project-summary" style="margin-bottom: 1rem;">${escapeHtml(project.summary)}</p>
-
-      ${
-        isLive || project.repoUrl
-          ? `<div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom: 1rem;">
-              ${
-                isLive
-                  ? `<a class="btn btn--accent btn--sm" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">
-                      Open Live Platform (${escapeHtml(DATA.profile.livePlatformLabel)}) ↗
-                    </a>`
-                  : ""
-              }
-              ${
-                project.repoUrl
-                  ? `<a class="btn btn--outline btn--sm" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
-                      View Source on GitHub ↗
-                    </a>`
-                  : ""
-              }
-            </div>`
-          : ""
+  /* ========================================================================
+     4. RENDER ASYMMETRIC BENTO GRID ("WHY PARTNER WITH ME")
+     ======================================================================== */
+  function buildHalftoneGlobeSvg() {
+    // Generate crisp dot-matrix globe hemisphere + burnt crimson orbital arc
+    const dots = [];
+    const cx = 240;
+    const cy = 228;
+    const r = 175;
+    for (let lat = -65; lat <= 78; lat += 6.5) {
+      const phi = (lat * Math.PI) / 180;
+      const ringR = Math.cos(phi) * r;
+      const y = cy - Math.sin(phi) * r;
+      const count = Math.max(8, Math.round((ringR / r) * 38));
+      for (let i = 0; i <= count; i++) {
+        const theta = -Math.PI / 2 + (i / count) * Math.PI;
+        const x = cx + Math.sin(theta) * ringR;
+        const depth = Math.cos(theta);
+        if (y > 26 && y < 245) {
+          // Subtle continental density modulation
+          const wave = Math.sin(lat * 0.14 + theta * 2.2) * Math.cos(lat * 0.08 - theta * 1.4);
+          const isLand = wave > -0.15;
+          const opacity = (isLand ? 0.85 : 0.22) * (0.35 + 0.65 * depth);
+          const radius = isLand ? 2.15 : 1.35;
+          dots.push(
+            `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius}" fill="#de603e" opacity="${opacity.toFixed(2)}"/>`
+          );
+        }
       }
+    }
 
-      <h3 class="drawer-section-label">System Flow</h3>
-      <div class="bp-pipeline">${nodesHtml}</div>
+    return `
+      <svg class="bento-svg" viewBox="0 0 480 245" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="globeGlow" cx="52%" cy="85%" r="65%">
+            <stop offset="0%" stop-color="#df583b" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#141416" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#df583b" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#ff7a52" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="240" cy="220" rx="200" ry="155" fill="url(#globeGlow)"/>
+        <path d="M52 240 A192 192 0 0 1 398 112" stroke="url(#arcGrad)" stroke-width="1.6"/>
+        <circle cx="240" cy="228" r="181" stroke="rgba(223, 88, 59, 0.24)" stroke-width="1"/>
+        ${dots.join("")}
+      </svg>
+    `;
+  }
 
-      <h3 class="drawer-section-label">Key Specifications</h3>
-      <div class="drawer-specs">${specsHtml}</div>
+  function buildBentoGraphic(kind) {
+    if (kind === "code-beam") {
+      return `
+        <svg class="bento-svg" viewBox="0 0 460 210" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="laserLine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ff7452" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="beamMist" cx="38%" cy="50%" r="58%">
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0.34"/>
+              <stop offset="55%" stop-color="#a53724" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="206" cy="105" rx="92" ry="74" fill="url(#beamMist)"/>
+          <rect x="86" y="54" width="78" height="102" rx="16" fill="#18181b" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+          <path d="M114 95l-13 10 13 10m14-24l-8 28m16-24l13 10-13 10" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="165" y1="18" x2="165" y2="192" stroke="url(#laserLine)" stroke-width="2"/>
+          <!-- Particle sparks -->
+          <circle cx="176" cy="94" r="1.4" fill="#ff8466" opacity="0.9"/>
+          <circle cx="186" cy="106" r="1.1" fill="#ff8466" opacity="0.7"/>
+          <circle cx="179" cy="117" r="1.3" fill="#ff8466" opacity="0.8"/>
+          <circle cx="195" cy="99" r="1" fill="#ff8466" opacity="0.5"/>
+          <circle cx="190" cy="122" r="0.9" fill="#ff8466" opacity="0.45"/>
+          <circle cx="204" cy="109" r="0.9" fill="#ff8466" opacity="0.35"/>
+          <!-- Dimmed stack badges -->
+          <g fill="#19191d" stroke="rgba(255,255,255,0.09)">
+            <rect x="234" y="62" width="40" height="40" rx="9"/>
+            <rect x="284" y="62" width="40" height="40" rx="9"/>
+            <rect x="334" y="62" width="40" height="40" rx="9"/>
+            <rect x="234" y="112" width="40" height="40" rx="9"/>
+            <rect x="284" y="112" width="40" height="40" rx="9"/>
+            <rect x="334" y="112" width="40" height="40" rx="9"/>
+            <rect x="384" y="86" width="40" height="40" rx="9"/>
+          </g>
+          <g fill="rgba(255,255,255,0.34)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">
+            <text x="254" y="86">TS</text>
+            <text x="304" y="86">PG</text>
+            <text x="354" y="86">PY</text>
+            <text x="254" y="136">JS</text>
+            <text x="304" y="136">AI</text>
+            <text x="354" y="136">GQL</text>
+            <text x="404" y="110">N</text>
+          </g>
+        </svg>
+      `;
+    }
 
-      <h3 class="drawer-section-label">Engineering Notes</h3>
-      <ul class="drawer-bullets">
-        ${project.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-      </ul>
+    if (kind === "wave") {
+      return `
+        <svg class="bento-svg" viewBox="0 0 460 120" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveA" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0"/>
+              <stop offset="30%" stop-color="#df583b" stop-opacity="0.8"/>
+              <stop offset="66%" stop-color="#ff8a66" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="waveB" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#d8826e" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="vertGuide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff7a5c" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ff7a5c" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff7a5c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="305" y1="12" x2="305" y2="108" stroke="url(#vertGuide)" stroke-width="1"/>
+          <path d="M10 66 C65 26, 98 102, 154 62 C210 22, 248 92, 305 56 C355 24, 396 86, 450 58" stroke="url(#waveA)" stroke-width="2.1"/>
+          <path d="M10 56 C72 98, 120 26, 178 68 C236 106, 260 32, 305 56 C352 80, 392 32, 450 64" stroke="url(#waveB)" stroke-width="1.3"/>
+          <circle cx="305" cy="56" r="14" fill="#df583b" opacity="0.22"/>
+          <circle cx="305" cy="56" r="5" fill="#ff6644"/>
+        </svg>
+      `;
+    }
 
-      <h3 class="drawer-section-label">Technologies Used</h3>
-      <div class="stack-chips">
-        ${project.stack.map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`).join("")}
-      </div>
+    if (kind === "servers") {
+      return `
+        <svg class="bento-svg" viewBox="0 0 460 130" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="colFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.09)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.01)"/>
+            </linearGradient>
+            <radialGradient id="chipGlow" cx="50%" cy="28%" r="55%">
+              <stop offset="0%" stop-color="#df583b" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="#df583b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="230" cy="40" rx="140" ry="64" fill="url(#chipGlow)"/>
+          <g fill="url(#colFade)" stroke="rgba(255,255,255,0.06)">
+            <rect x="64" y="42" width="38" height="84" rx="6"/>
+            <rect x="112" y="42" width="38" height="84" rx="6"/>
+            <rect x="160" y="42" width="38" height="84" rx="6"/>
+            <rect x="208" y="42" width="44" height="84" rx="6"/>
+            <rect x="262" y="42" width="38" height="84" rx="6"/>
+            <rect x="310" y="42" width="38" height="84" rx="6"/>
+            <rect x="358" y="42" width="38" height="84" rx="6"/>
+          </g>
+          <rect x="207" y="14" width="46" height="46" rx="11" fill="#181313" stroke="#eb6b47" stroke-width="1.5"/>
+          <path d="M222 30h16v14h-16zM226 34h8v6h-8zM226 26v4m8-4v4m-8 14v4m8-4v4m-12-10h-4m20 0h4" stroke="#ff9d82" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    return buildHalftoneGlobeSvg();
+  }
+
+  function renderBento() {
+    const grid = $("#bento-grid");
+    if (!grid) return;
+
+    grid.innerHTML = DATA.principles
+      .map(
+        (card) => `
+          <article class="bento-card is-${card.size} reveal" data-visual="${card.visual}">
+            <div class="bento-visual">
+              ${buildBentoGraphic(card.visual)}
+            </div>
+            <div class="bento-copy">
+              <h3 class="bento-title">${escapeHtml(card.title)}</h3>
+              <p class="bento-desc">${escapeHtml(card.description)}</p>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  /* ========================================================================
+     5. RENDER EXPERIENCE & STACK MATRIX
+     ======================================================================== */
+  function renderExperience() {
+    const wrap = $("#experience-timeline");
+    if (!wrap) return;
+
+    wrap.innerHTML = DATA.experience
+      .map(
+        (item) => `
+          <article class="exp-item reveal">
+            <p class="exp-org">${escapeHtml(item.org)}</p>
+            <div class="exp-role-row">
+              <h3 class="exp-role">${escapeHtml(item.title)}</h3>
+              <span class="exp-period">${escapeHtml(item.period)}</span>
+            </div>
+            <ul class="exp-bullets">
+              ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  function renderStack() {
+    const grid = $("#stack-grid");
+    if (!grid) return;
+
+    grid.innerHTML = DATA.stackGroups
+      .map(
+        (group) => `
+          <article class="stack-card reveal">
+            <div>
+              <span class="stack-index">${escapeHtml(group.index)}</span>
+              <h3 class="stack-card-title">${escapeHtml(group.title)}</h3>
+              <p class="stack-card-sub">${escapeHtml(group.subtitle)}</p>
+            </div>
+            <div class="stack-tags">
+              ${group.items.map((tech) => `<span class="stack-tag">${escapeHtml(tech)}</span>`).join("")}
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  /* ========================================================================
+     6. CASE STUDY ARCHITECTURE MODAL
+     ======================================================================== */
+  function findProjectById(id) {
+    return (
+      DATA.featuredProjects.find((p) => p.id === id) ||
+      DATA.moreProjects.find((p) => p.id === id) ||
+      null
+    );
+  }
+
+  function openProjectModal(id) {
+    const proj = findProjectById(id);
+    if (!proj) return;
+
+    const modal = $("#project-modal");
+    const pillsEl = $("#modal-pills");
+    const bodyEl = $("#modal-body");
+
+    pillsEl.innerHTML = `
+      <span class="pill pill-role">${escapeHtml(proj.rolePill)}</span>
+      <span class="pill pill-stack">${escapeHtml(proj.stackPill)}</span>
     `;
 
-    backdrop.classList.add("is-open");
-    panel.classList.add("is-open");
-    backdrop.setAttribute("aria-hidden", "false");
-    panel.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", "#project/" + project.id);
-    }
-  }
-
-  function closeProjectDrawer() {
-    const backdrop = document.getElementById("drawerBackdrop");
-    const panel = document.getElementById("projectDrawer");
-    if (!backdrop || !panel) return;
-    backdrop.classList.remove("is-open");
-    panel.classList.remove("is-open");
-    backdrop.setAttribute("aria-hidden", "true");
-    panel.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    currentDrawerId = null;
-
-    if (window.location.hash.startsWith("#project/") && window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", "#projects");
-    }
-  }
-
-  function stepDrawer(delta) {
-    if (!currentDrawerId) return;
-    const idx = DATA.projects.findIndex((p) => p.id === currentDrawerId);
-    if (idx === -1) return;
-    const nextIdx = (idx + delta + DATA.projects.length) % DATA.projects.length;
-    openProjectDrawer(DATA.projects[nextIdx].id);
-  }
-
-  function initDrawer() {
-    const closeBtn = document.getElementById("closeDrawerBtn");
-    const backdrop = document.getElementById("drawerBackdrop");
-    const prevBtn = document.getElementById("drawerPrevBtn");
-    const nextBtn = document.getElementById("drawerNextBtn");
-
-    if (closeBtn) closeBtn.addEventListener("click", closeProjectDrawer);
-    if (backdrop) backdrop.addEventListener("click", closeProjectDrawer);
-    if (prevBtn) prevBtn.addEventListener("click", () => stepDrawer(-1));
-    if (nextBtn) nextBtn.addEventListener("click", () => stepDrawer(1));
-
-    // Support direct deep link like #project/saadaa-b2b-catalog
-    if (window.location.hash.startsWith("#project/")) {
-      const id = window.location.hash.replace("#project/", "").trim();
-      if (DATA.projects.some((p) => p.id === id)) {
-        openProjectDrawer(id);
-      }
-    }
-  }
-
-  // ── Work Experience ────────────────────────────────────────────────────
-  function renderExperience() {
-    const container = document.getElementById("experienceList");
-    if (!container) return;
-
-    container.innerHTML = DATA.experience
-      .map((exp) => {
-        const companyHtml = exp.companyUrl
-          ? `<a href="${escapeHtml(exp.companyUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(exp.company)} (${escapeHtml(exp.companyDomain)}) ↗</a>`
-          : escapeHtml(exp.company);
-
-        const gridMod = exp.tracks.length === 3 ? "exp-tracks-grid--3" : "";
-
-        return `
-          <article class="exp-card">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-role">${escapeHtml(exp.role)}</h3>
-                <div class="exp-company">${companyHtml}</div>
-              </div>
-              <div class="exp-meta">
-                <span class="exp-meta-badge">${escapeHtml(exp.period)}</span><br />
-                <span>${escapeHtml(exp.location)} · ${escapeHtml(exp.type)}</span>
-              </div>
-            </div>
-            <p class="project-summary" style="margin-bottom: 1.2rem;">${escapeHtml(exp.summary)}</p>
-            <div class="exp-tracks-grid ${gridMod}">
-              ${exp.tracks
-                .map(
-                  (t) => `
-                    <div class="exp-track">
-                      <div class="exp-track-head">
-                        <h4 class="exp-track-title">${escapeHtml(t.title)}</h4>
-                        <span class="exp-track-metric">${escapeHtml(t.metric)}</span>
-                      </div>
-                      <p class="exp-track-body">${escapeHtml(t.body)}</p>
-                    </div>
-                  `
-                )
-                .join("")}
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  // ── Interactive Capability Matrix (Skills Cross-Highlighter) ───────────
-  let selectedSkillName = null;
-
-  function renderSkills(searchTerm = "") {
-    const grid = document.getElementById("skillsGrid");
-    if (!grid) return;
-
-    const q = searchTerm.trim().toLowerCase();
-
-    grid.innerHTML = DATA.skills
-      .map((group) => {
-        const pillsHtml = group.items
-          .map((item) => {
-            const matchSearch = !q || item.name.toLowerCase().includes(q) || group.category.toLowerCase().includes(q);
-            const isSelected = selectedSkillName === item.name;
-            return `
-              <button
-                type="button"
-                class="skill-pill ${isSelected ? "is-selected" : ""} ${!matchSearch ? "is-dimmed" : ""}"
-                data-skill-name="${escapeHtml(item.name)}"
-                data-skill-projects="${escapeHtml(item.projects.join(","))}"
-              >
-                ${escapeHtml(item.name)}
-              </button>
-            `;
-          })
-          .join("");
-
-        return `
-          <div class="skill-group">
-            <div class="skill-group-head">
-              <h3 class="skill-group-title">${escapeHtml(group.category)}</h3>
-              <span class="skill-group-count">${group.items.length} tools</span>
-            </div>
-            <div class="skill-pills">${pillsHtml}</div>
-          </div>
-        `;
-      })
-      .join("");
-
-    grid.querySelectorAll(".skill-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const name = pill.getAttribute("data-skill-name");
-        const projAttr = pill.getAttribute("data-skill-projects") || "";
-        const ids = projAttr ? projAttr.split(",").filter(Boolean) : [];
-
-        if (selectedSkillName === name) {
-          selectedSkillName = null;
-          highlightedProjectIds = new Set();
-        } else {
-          selectedSkillName = name;
-          highlightedProjectIds = new Set(ids);
-        }
-
-        updateSkillBanner(selectedSkillName, ids);
-        renderSkills(document.getElementById("skillSearchInput")?.value || "");
-        renderProjects();
-      });
-    });
-  }
-
-  function updateSkillBanner(skillName, projectIds) {
-    const banner = document.getElementById("skillMatchBanner");
-    const textEl = document.getElementById("skillMatchText");
-    const linksEl = document.getElementById("skillMatchLinks");
-    if (!banner || !textEl || !linksEl) return;
-
-    if (!skillName) {
-      banner.classList.remove("is-visible");
-      return;
-    }
-
-    const matchedProjects = DATA.projects.filter((p) => projectIds.includes(p.id));
-    banner.classList.add("is-visible");
-
-    if (matchedProjects.length === 0) {
-      textEl.innerHTML = `<strong>${escapeHtml(skillName)}</strong> is used across my labs and systems experiments.`;
-      linksEl.innerHTML = `<button type="button" class="btn btn--outline btn--sm" id="clearSkillSel">Clear</button>`;
-    } else {
-      textEl.innerHTML = `<strong>${escapeHtml(skillName)}</strong> is used in ${matchedProjects.length} featured project${matchedProjects.length > 1 ? "s" : ""}:`;
-      linksEl.innerHTML =
-        matchedProjects
-          .map(
-            (p) =>
-              `<button type="button" class="btn btn--outline btn--sm" data-open-from-skill="${escapeHtml(p.id)}">${escapeHtml(p.shortTitle)} →</button>`
-          )
-          .join("") + `<button type="button" class="btn btn--sm" id="clearSkillSel">Clear</button>`;
-
-      linksEl.querySelectorAll("[data-open-from-skill]").forEach((btn) => {
-        btn.addEventListener("click", () => openProjectDrawer(btn.getAttribute("data-open-from-skill")));
-      });
-    }
-
-    const clearBtn = document.getElementById("clearSkillSel");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        selectedSkillName = null;
-        highlightedProjectIds = new Set();
-        banner.classList.remove("is-visible");
-        renderSkills(document.getElementById("skillSearchInput")?.value || "");
-        renderProjects();
-      });
-    }
-  }
-
-  function initSkills() {
-    const input = document.getElementById("skillSearchInput");
-    if (input) {
-      input.addEventListener("input", () => renderSkills(input.value));
-    }
-    renderSkills();
-  }
-
-  // ── Creative Labs + Live WCAG / CIE76 Delta-E Calculator ──────────────
-  function renderLabs() {
-    const grid = document.getElementById("labsGrid");
-    if (!grid) return;
-
-    grid.innerHTML = DATA.labs
-      .map(
-        (lab) => `
-          <article class="lab-card">
-            <div class="lab-domain">${escapeHtml(lab.domain)}</div>
-            <h3 class="lab-title">${escapeHtml(lab.title)}</h3>
-            <div class="lab-spec">${escapeHtml(lab.spec)}</div>
-            <p class="lab-desc">${escapeHtml(lab.description)}</p>
-            ${
-              lab.repoUrl
-                ? `<div style="margin-top:0.6rem;"><a class="live-link-inline" style="color:var(--accent);" href="${escapeHtml(lab.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></div>`
-                : ""
-            }
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  function hexToRgb(hex) {
-    const clean = hex.replace("#", "");
-    return {
-      r: parseInt(clean.slice(0, 2), 16),
-      g: parseInt(clean.slice(2, 4), 16),
-      b: parseInt(clean.slice(4, 6), 16)
-    };
-  }
-
-  function relativeLuminance({ r, g, b }) {
-    const toLin = (c) => {
-      const s = c / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    };
-    return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
-  }
-
-  function rgbToLab({ r, g, b }) {
-    const toLin = (c) => {
-      const s = c / 255;
-      return s > 0.04045 ? Math.pow((s + 0.055) / 1.055, 2.4) : s / 12.92;
-    };
-    const rl = toLin(r), gl = toLin(g), bl = toLin(b);
-    let x = (rl * 0.4124 + gl * 0.3576 + bl * 0.1805) / 0.95047;
-    let y = (rl * 0.2126 + gl * 0.7152 + bl * 0.0722) / 1.0;
-    let z = (rl * 0.0193 + gl * 0.1192 + bl * 0.9505) / 1.08883;
-    const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
-    x = f(x);
-    y = f(y);
-    z = f(z);
-    return { L: 116 * y - 16, a: 500 * (x - y), b: 200 * (y - z) };
-  }
-
-  function initColorLab() {
-    const fgPicker = document.getElementById("fgColorPicker");
-    const bgPicker = document.getElementById("bgColorPicker");
-    const fgHexLabel = document.getElementById("fgHexLabel");
-    const bgHexLabel = document.getElementById("bgHexLabel");
-    const stage = document.getElementById("colorPreviewStage");
-    const ratioEl = document.getElementById("contrastRatioVal");
-    const deltaEl = document.getElementById("deltaEVal");
-    const badgesEl = document.getElementById("wcagBadges");
-    if (!fgPicker || !bgPicker || !stage) return;
-
-    function update() {
-      const fgHex = fgPicker.value;
-      const bgHex = bgPicker.value;
-      fgHexLabel.textContent = fgHex.toUpperCase();
-      bgHexLabel.textContent = bgHex.toUpperCase();
-
-      stage.style.color = fgHex;
-      stage.style.backgroundColor = bgHex;
-
-      const fgRgb = hexToRgb(fgHex);
-      const bgRgb = hexToRgb(bgHex);
-      const l1 = relativeLuminance(fgRgb);
-      const l2 = relativeLuminance(bgRgb);
-      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-
-      const lab1 = rgbToLab(fgRgb);
-      const lab2 = rgbToLab(bgRgb);
-      const dE = Math.sqrt(
-        Math.pow(lab1.L - lab2.L, 2) +
-          Math.pow(lab1.a - lab2.a, 2) +
-          Math.pow(lab1.b - lab2.b, 2)
+    const actions = [];
+    if (proj.liveUrl) {
+      actions.push(
+        `<a class="btn btn-primary btn-sm" href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer">Open Live Portal ↗</a>`
       );
-
-      ratioEl.textContent = ratio.toFixed(2) + " : 1";
-      deltaEl.textContent = dE.toFixed(1);
-
-      const checks = [
-        { label: "AA Normal (4.5:1)", ok: ratio >= 4.5 },
-        { label: "AAA Normal (7:1)", ok: ratio >= 7.0 },
-        { label: "AA Large (3:1)", ok: ratio >= 3.0 }
-      ];
-      badgesEl.innerHTML = checks
-        .map(
-          (c) =>
-            `<span class="wcag-badge ${c.ok ? "pass" : "fail"}">${c.ok ? "✓" : "✕"} ${c.label}</span>`
-        )
-        .join("");
+    }
+    if (proj.storefrontUrl) {
+      actions.push(
+        `<a class="btn btn-outline btn-sm" href="${proj.storefrontUrl}" target="_blank" rel="noopener noreferrer">Shopify Storefront ↗</a>`
+      );
+    }
+    if (proj.repoUrl) {
+      actions.push(
+        `<a class="btn ${proj.liveUrl ? "btn-outline" : "btn-primary"} btn-sm" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer">View GitHub Repo ↗</a>`
+      );
     }
 
-    fgPicker.addEventListener("input", update);
-    bgPicker.addEventListener("input", update);
-    update();
-  }
-
-  // ── Education & Certifications ─────────────────────────────────────────
-  function renderEducation() {
-    const wrap = document.getElementById("educationSection");
-    if (!wrap) return;
-    const edu = DATA.education;
-
-    wrap.innerHTML = `
-      <article class="edu-card">
-        <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
-        <div class="edu-school">${escapeHtml(edu.institution)}</div>
-        <div class="edu-meta">${escapeHtml(edu.graduation)} · ${escapeHtml(edu.location)}</div>
-        <p class="edu-coursework-label">Relevant Coursework</p>
-        <div class="stack-chips">
-          ${edu.coursework.map((c) => `<span class="chip">${escapeHtml(c)}</span>`).join("")}
+    const pipelineHtml = proj.pipeline
+      ? `
+        <p class="modal-section-label">System Flow</p>
+        <div class="modal-pipeline">
+          ${proj.pipeline
+            .map(
+              (node, i) => `
+                <div class="pipeline-node">
+                  <span class="pipeline-step">0${i + 1}</span>
+                  <strong>${escapeHtml(node.title)}</strong>
+                  <span>${escapeHtml(node.sub)}</span>
+                </div>
+              `
+            )
+            .join("")}
         </div>
-      </article>
+      `
+      : "";
 
-      <div class="certs-grid">
-        ${DATA.certifications
+    bodyEl.innerHTML = `
+      <h3 class="modal-title" id="modal-title">${escapeHtml(proj.title)}</h3>
+      <p class="modal-summary">${escapeHtml(proj.summary)}</p>
+      ${actions.length ? `<div class="modal-actions">${actions.join("")}</div>` : ""}
+      ${pipelineHtml}
+      <p class="modal-section-label">Engineering Highlights</p>
+      <ul class="modal-list">
+        ${proj.highlights.map((h) => `<li>${formatInlineCode(h)}</li>`).join("")}
+      </ul>
+      <p class="modal-section-label">Technical Specs</p>
+      <dl class="modal-specs">
+        ${proj.specs
           .map(
-            (cert) => `
-              <article class="cert-card">
-                <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
-                <p class="cert-detail">${escapeHtml(cert.detail)}</p>
-              </article>
+            (s) => `
+              <div class="spec-box">
+                <dt>${escapeHtml(s.k)}</dt>
+                <dd>${escapeHtml(s.v)}</dd>
+              </div>
             `
           )
           .join("")}
-      </div>
+      </dl>
     `;
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#modal-close")?.focus();
   }
 
-  // ── Command Palette (⌘K / Ctrl+K) ──────────────────────────────────────
-  function initCommandPalette() {
-    const backdrop = document.getElementById("cmdkBackdrop");
-    const input = document.getElementById("cmdkInput");
-    const listEl = document.getElementById("cmdkList");
-    const openBtn = document.getElementById("openCmdkBtn");
-    if (!backdrop || !input || !listEl) return;
+  function closeProjectModal() {
+    const modal = $("#project-modal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
 
-    const actions = [
-      ...DATA.projects.map((p) => ({
-        label: `Project: ${p.title}`,
-        type: "Case Study",
-        run: () => openProjectDrawer(p.id)
-      })),
-      { label: "Open 1-Page Resume (Web)", type: "Document", run: () => (window.location.href = "resume.html") },
-      { label: "Open Full 2-Page CV (Web)", type: "Document", run: () => (window.location.href = "cv.html") },
-      {
-        label: "Download 1-Page Resume PDF",
-        type: "PDF",
-        run: () => window.open("Anuj_Sharma_Resume_2026.pdf", "_blank")
-      },
-      {
-        label: "Download Full 2-Page CV PDF",
-        type: "PDF",
-        run: () => window.open("Anuj_Sharma_CV_2026.pdf", "_blank")
-      },
-      {
-        label: "Open Live B2B Catalog App",
-        type: "External",
-        run: () => window.open(DATA.profile.livePlatformUrl, "_blank", "noopener,noreferrer")
-      },
-      { label: "Copy Email (anuj23012004@gmail.com)", type: "Action", run: copyEmail },
-      {
-        label: "Toggle Light / Dark Theme",
-        type: "Theme",
-        run: () => document.getElementById("themeToggleBtn")?.click()
-      },
-      { label: "Jump to Work Experience", type: "Section", run: () => (window.location.hash = "#experience") },
-      { label: "Jump to Technical Skills", type: "Section", run: () => (window.location.hash = "#skills") },
-      { label: "Jump to Side Projects & Color Lab", type: "Section", run: () => (window.location.hash = "#labs") },
-      { label: "Jump to Contact", type: "Section", run: () => (window.location.hash = "#contact") }
-    ];
-
-    let focusedIdx = 0;
-    let filtered = actions;
-
-    function renderList(query = "") {
-      const q = query.trim().toLowerCase();
-      filtered = q ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.type.toLowerCase().includes(q)) : actions;
-      focusedIdx = 0;
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="padding: 1rem; text-align: center; color: var(--ink-muted); font-size: 0.85rem;">No matching command.</div>`;
-        return;
+  /* ========================================================================
+     7. INTERACTIONS, FILTERS, CONTACT FORM & SCROLL REVEAL
+     ======================================================================== */
+  function initInteractions() {
+    // Card click / Enter key opens Case Study Modal (unless clicking an inner external link)
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-stop-modal]")) return;
+      const card = e.target.closest("[data-project-id]");
+      if (card) {
+        openProjectModal(card.dataset.projectId);
       }
-
-      listEl.innerHTML = filtered
-        .map(
-          (item, i) => `
-            <button type="button" class="cmdk-item ${i === 0 ? "is-focused" : ""}" data-cmdk-idx="${i}">
-              <span>${escapeHtml(item.label)}</span>
-              <span class="cmdk-item-type">${escapeHtml(item.type)}</span>
-            </button>
-          `
-        )
-        .join("");
-
-      listEl.querySelectorAll(".cmdk-item").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const i = Number(btn.getAttribute("data-cmdk-idx"));
-          closeCmdk();
-          filtered[i]?.run();
-        });
-      });
-    }
-
-    function openCmdk() {
-      backdrop.classList.add("is-open");
-      input.value = "";
-      renderList("");
-      setTimeout(() => input.focus(), 20);
-    }
-
-    function closeCmdk() {
-      backdrop.classList.remove("is-open");
-    }
-
-    if (openBtn) openBtn.addEventListener("click", openCmdk);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeCmdk();
-    });
-
-    input.addEventListener("input", () => renderList(input.value));
-    input.addEventListener("keydown", (e) => {
-      const items = listEl.querySelectorAll(".cmdk-item");
-      if (!items.length) return;
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        focusedIdx = (focusedIdx + 1) % items.length;
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        focusedIdx = (focusedIdx - 1 + items.length) % items.length;
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        closeCmdk();
-        filtered[focusedIdx]?.run();
-        return;
-      } else {
-        return;
-      }
-      items.forEach((el, idx) => el.classList.toggle("is-focused", idx === focusedIdx));
-      items[focusedIdx]?.scrollIntoView({ block: "nearest" });
     });
 
     document.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        backdrop.classList.contains("is-open") ? closeCmdk() : openCmdk();
-      } else if (e.key === "Escape") {
-        if (backdrop.classList.contains("is-open")) closeCmdk();
-        else if (currentDrawerId) closeProjectDrawer();
-      } else if (currentDrawerId && !backdrop.classList.contains("is-open")) {
-        if (e.key === "ArrowRight") stepDrawer(1);
-        if (e.key === "ArrowLeft") stepDrawer(-1);
+      if (e.key === "Escape") closeProjectModal();
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement?.dataset?.projectId) {
+        if (document.activeElement.tagName !== "A" && document.activeElement.tagName !== "BUTTON") {
+          e.preventDefault();
+          openProjectModal(document.activeElement.dataset.projectId);
+        }
       }
     });
-  }
 
-  // ── Mobile Menu, Active Scrollspy & Copy Handlers ─────────────────────
-  function initNavAndContact() {
-    const menuBtn = document.getElementById("mobileMenuBtn");
-    const navLinks = document.getElementById("navLinks");
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener("click", () => {
-        const open = navLinks.classList.toggle("is-open");
-        menuBtn.setAttribute("aria-expanded", String(open));
-      });
-      navLinks.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          navLinks.classList.remove("is-open");
-          menuBtn.setAttribute("aria-expanded", "false");
+    $("#modal-close")?.addEventListener("click", closeProjectModal);
+    $("#project-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "project-modal") closeProjectModal();
+    });
+
+    // Category filter tabs for More Systems
+    const countAll = $("#count-all");
+    if (countAll) countAll.textContent = String(DATA.moreProjects.length);
+
+    $$("#project-filters .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#project-filters .filter-pill").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
         });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        renderMoreSystems(btn.dataset.filter || "all");
       });
-    }
+    });
 
-    const sections = ["projects", "experience", "skills", "labs", "education", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    // Mobile nav toggle
+    const menuBtn = $("#mobile-menu-toggle");
+    const drawer = $("#mobile-drawer");
+    menuBtn?.addEventListener("click", () => {
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
 
-    if ("IntersectionObserver" in window && sections.length) {
-      const obs = new IntersectionObserver(
+    $$("#mobile-drawer a").forEach((a) => {
+      a.addEventListener("click", () => {
+        if (drawer) drawer.hidden = true;
+        menuBtn?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Focus email input when clicking Let's Talk CTAs
+    $$("[data-focus-contact]").forEach((el) => {
+      el.addEventListener("click", () => {
+        setTimeout(() => $("#contact-email")?.focus({ preventScroll: true }), 420);
+      });
+    });
+
+    // Contact CTA form -> mailto + clipboard feedback
+    const form = $("#contact-form");
+    const feedback = $("#cta-feedback");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = $("#contact-email");
+      const visitorEmail = (input?.value || "").trim();
+      if (!visitorEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(visitorEmail)) {
+        if (feedback) feedback.textContent = "Please enter a valid email address so I can reply.";
+        input?.focus();
+        return;
+      }
+      const subject = encodeURIComponent(`Engineering Inquiry from ${visitorEmail}`);
+      const body = encodeURIComponent(
+        `Hi Anuj,\n\nI saw your portfolio (kingsprayer.github.io) and would love to connect.\n\nReply-to: ${visitorEmail}\n`
+      );
+      window.location.href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+      if (feedback) {
+        feedback.textContent = `Opening your mail app to message ${DATA.profile.email} — or click Copy below.`;
+      }
+    });
+
+    // Copy email chip
+    const copyBtn = $("#copy-email-btn");
+    copyBtn?.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email || DATA.profile.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        const hint = copyBtn.querySelector(".chip-hint");
+        if (hint) {
+          hint.textContent = "Copied!";
+          setTimeout(() => {
+            hint.textContent = "Copy";
+          }, 2000);
+        }
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+
+    // Header scroll polish
+    const header = $("#site-header");
+    const onScroll = () => {
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Scroll reveal observer
+    const reveals = $$(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              const id = entry.target.id;
-              document.querySelectorAll("#navLinks a").forEach((a) => {
-                a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
-              });
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
             }
           });
         },
-        { rootMargin: "-25% 0px -65% 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
       );
-      sections.forEach((s) => obs.observe(s));
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("is-visible"));
     }
-
-    document.getElementById("copyEmailFooterBtn")?.addEventListener("click", copyEmail);
-    document.getElementById("heroEmailCopy")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      copyEmail();
-    });
   }
 
-  // ── Bootstrap ──────────────────────────────────────────────────────────
-  initTheme();
-  initBlueprint();
-  renderPillars();
-  initProjectFilters();
-  initDrawer();
+  renderHeroAndStrip();
+  renderFeaturedProjects();
+  renderMoreSystems("all");
+  renderBento();
   renderExperience();
-  initSkills();
-  renderLabs();
-  initColorLab();
-  renderEducation();
-  initCommandPalette();
-  initNavAndContact();
+  renderStack();
+  initInteractions();
 })();

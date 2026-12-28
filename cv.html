@@ -50,12 +50,12 @@
           </div>
           <a
             class="cv-live-pill"
-            href="https://saadaa-b2b-catalog.netlify.app"
+            href="https://saadaa-b2b-catalog.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
           >
             <span class="dot" aria-hidden="true"></span>
-            Live App: saadaa-b2b-catalog.netlify.app ↗
+            Live B2B Portal: saadaa-b2b-catalog.vercel.app ↗
           </a>
         </div>
 
@@ -101,7 +101,7 @@
             <div class="cv-metric-card">
               <div class="cv-metric-value">Full-Stack Web</div>
               <div class="cv-metric-label">TypeScript &amp; PostgreSQL</div>
-              <div class="cv-metric-detail">Next.js, React, Netlify Functions, Supabase &amp; Vitest</div>
+              <div class="cv-metric-detail">Next.js, React 19, Vercel API, Neon/Supabase &amp; Vitest</div>
             </div>
             <div class="cv-metric-card">
               <div class="cv-metric-value">Applied AI &amp; CV</div>
@@ -138,9 +138,9 @@
             <div class="cv-skill-row">
               <div class="cv-skill-cat">Full-Stack &amp; Cloud</div>
               <div class="cv-skill-list">
-                Next.js (App Router), React, Node.js, Express, FastAPI, Flask, Tailwind CSS, PostgreSQL, Supabase
-                (Auth / RLS / RPC / Edge Functions), Netlify Functions, Vercel Cron, SQLite, Docker, Git, GitHub Actions,
-                REST, WebSockets, Vitest
+                Next.js (App Router), React 19, Node.js (v22), Express 5, FastAPI, Flask, Vite, Tailwind CSS, PostgreSQL / Neon, Supabase
+                (Auth / RLS / RPC / Edge Functions), Shopify Admin GraphQL, Vercel Serverless &amp; Cron, SQLite (WAL), Docker, Git, GitHub Actions,
+                REST, WebSockets, Vitest, Pytest
               </div>
             </div>
             <div class="cv-skill-row">
@@ -170,7 +170,6 @@
           <div class="cv-exp-entry">
             <div class="cv-entry-head">
               <h3 class="cv-entry-title">
-                AI &amp; Full-Stack Automation Engineer —
                 <a class="cv-entry-org" href="https://saadaa.in" target="_blank" rel="noopener noreferrer">
                   Saadaa Design (saadaa.in)
                 </a>
@@ -179,25 +178,13 @@
             </div>
             <ul class="cv-bullets">
               <li>
-                <strong>B2B Catalog &amp; Fulfillment Portal:</strong> Built and deployed a mobile-first B2B wholesale storefront and
-                internal admin tool (<a href="https://saadaa-b2b-catalog.netlify.app" target="_blank" rel="noopener noreferrer">saadaa-b2b-catalog.netlify.app</a>)
-                on Netlify Functions and Managed PostgreSQL, supporting tiered wholesale pricing, <code class="inline-spec">@saadaa.in</code>
-                admin access, Google Sheets live sync, and structured <code class="inline-spec">.xlsx</code> exports.
+                <strong>Full-Stack Platforms &amp; Data Modeling:</strong> Owned end-to-end architecture across wholesale commerce infrastructure, multi-department fulfillment RBAC, and internal campaign/asset workflows on PostgreSQL, Supabase, and Vercel Serverless.
               </li>
               <li>
-                <strong>Internal Content Workflow App:</strong> Developed an internal campaign and asset tracking application in
-                Next.js, React, strict TypeScript, and Supabase PostgreSQL featuring role-based access control, advisory-locked
-                Postgres RPCs for sequential asset numbering, Google Workspace integrations, and Vitest unit tests.
+                <strong>API Governance &amp; Verified Publishing:</strong> Designed multi-gate Shopify Admin GraphQL publishing and automated 30-second live SKU inventory sync with deterministic diffing and read-back verification.
               </li>
               <li>
-                <strong>Local AI &amp; Media Workflows:</strong> Set up local Apple Silicon workflows (FastAPI, PyTorch MPS,
-                SDXL/ControlNet, SAM, Ollama) to assist batch product visuals, alongside Flask/OpenCV/Whisper clip sorting
-                utilities and Demucs/Edge-TTS/Swift localization scripts for regional Indian language video creatives.
-              </li>
-              <li>
-                <strong>Operations &amp; Reporting Automation:</strong> Rebuilt daily EasyEcom marketplace KPI reporting in Node.js
-                (Express dashboard + scheduled GitHub Actions Slack alerts), created a human-reviewed Gemini Slack draft assistant
-                (SQLite + DM approval cards), and built Python/Playwright scripts for slow-moving inventory reviews and sentiment summaries.
+                <strong>Applied AI, Media &amp; Automation:</strong> Led self-hosted Apple Silicon PyTorch MPS vision pipelines, automated footage segmentation, regional Indian video dubbing, and human-in-the-loop Slack/ERP automation.
               </li>
             </ul>
           </div>
@@ -262,28 +249,41 @@
           <!-- Project 1 -->
           <div class="cv-project">
             <div class="cv-project-head">
-              <h3 class="cv-project-title">SAADAA B2B Wholesale Catalog &amp; Admin Portal</h3>
+              <h3 class="cv-project-title">SAADAA B2B Wholesale Portal &amp; Multi-Department Fulfillment Hub</h3>
               <a
                 class="cv-project-badge cv-project-badge--live"
-                href="https://saadaa-b2b-catalog.netlify.app"
+                href="https://saadaa-b2b-catalog.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Live: saadaa-b2b-catalog.netlify.app ↗
+                Live: saadaa-b2b-catalog.vercel.app ↗
               </a>
             </div>
             <div class="cv-project-stack">
-              TypeScript · Netlify Functions · Managed PostgreSQL · PWA · Google Apps Script · OpenXML (.xlsx)
+              React 19 · TypeScript · Vite · Express 5 / Vercel Serverless · Neon PostgreSQL · Shopify 2026-01 · Supabase OTP
             </div>
             <ul class="cv-bullets">
               <li>
-                Built a mobile-first B2B catalog PWA featuring offline Service Worker caching, a product-detail order drawer,
-                live multi-tier wholesale discount calculation, attribution tracking, and interactive demo routes.
+                Built the unified B2B wholesale registration &amp; 91-collection direct ordering portal (691 colours, 25%–45% margin slabs, Supabase Email OTP) mounted natively on <code class="inline-spec">saadaa.in/pages/b2b-wholesale</code> via Liquid + <code class="inline-spec">shopify-loader.js</code> with 30s live Shopify SKU sync and Draft Order checkout.
               </li>
               <li>
-                Implemented serverless Netlify Functions backed by Managed PostgreSQL for idempotent order submission,
-                domain-scoped <code class="inline-spec">@saadaa.in</code> admin fulfillment views, real-time Google Sheets push,
-                CSV feeds, and multi-tab <code class="inline-spec">.xlsx</code> exports.
+                Engineered a scoped multi-department Admin Fulfillment Hub (Admin, Finance/Accounts, Dispatch, Order Tracker RBAC), official GST Tax Invoice &amp; Sales Quotation PDF/Excel generators, dated 4-call follow-up CRM, and live Google Sheets sync.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Project 1B -->
+          <div class="cv-project">
+            <div class="cv-project-head">
+              <h3 class="cv-project-title">Azzurro Hotel Ops &amp; SAADAA Content Vault</h3>
+              <span class="cv-project-badge">Autonomous Systems &amp; DAM</span>
+            </div>
+            <div class="cv-project-stack">
+              Python 3.11 · FastAPI · Asyncio · Pytest · React · IndexedDB SHA-256 · Shopify Admin GraphQL · MCP SDK
+            </div>
+            <ul class="cv-bullets">
+              <li>
+                Built an event-sourced hotel operations control engine (≤ 3.5 req/s token bucket, scarcity-aware 2-opt optimizer, SLA schedulers, safety/refund guardrails, 19 passing async tests) and a 1,000+ WebP DAM with a 5-gate verified Shopify GraphQL publisher alongside a 10-tool CIEDE2000 Colour Calibrator MCP server.
               </li>
             </ul>
           </div>
@@ -443,8 +443,8 @@
               <p class="cv-cert-desc">Prompt structuring, multimodal LLM workflows, and practical automation.</p>
             </div>
             <div class="cv-cert-item">
-              <h3 class="cv-cert-title">Data Science with Python</h3>
-              <p class="cv-cert-desc">Data analysis pipelines, modeling, and statistical visualization.</p>
+              <h3 class="cv-cert-title">Data Science — SmartED (ID: CCC7061)</h3>
+              <p class="cv-cert-desc">Completed Dec 2026 · Data analysis pipelines, modeling, and statistical visualization.</p>
             </div>
             <div class="cv-cert-item">
               <h3 class="cv-cert-title">UI / UX Developer</h3>
@@ -459,7 +459,7 @@
 
         <footer class="cv-doc-footer">
           <span>Anuj Sharma · Curriculum Vitae · Jaipur, Rajasthan</span>
-          <span>Live App: saadaa-b2b-catalog.netlify.app · Page 2 of 2</span>
+          <span>Live B2B Portal: saadaa-b2b-catalog.vercel.app · Page 2 of 2</span>
         </footer>
       </main>
     </article>

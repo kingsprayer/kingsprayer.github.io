@@ -7,7 +7,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1614'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f6f2eb'%3EAS%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='800' fill='%230e0e10'%3EAS%3C/text%3E%3C/svg%3E"
   />
   <style>
     body {
@@ -15,61 +15,73 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #f6f2eb;
-      color: #1a1614;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 65% 60% at 50% 0%, rgba(165, 55, 36, 0.34), transparent 70%),
+        #0e0e10;
+      color: #ffffff;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       padding: 1.5rem;
       text-align: center;
     }
     .card {
       max-width: 440px;
-      background: #fffdfa;
-      border: 1px solid #dfd6c8;
-      border-radius: 14px;
-      padding: 2rem;
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 2.2rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: #d95638;
+      margin-bottom: 0.6rem;
     }
     h1 {
-      font-family: Georgia, serif;
       font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
       margin: 0 0 0.6rem;
     }
     p {
-      color: #554c44;
-      font-size: 0.95rem;
-      margin: 0 0 1.4rem;
-      line-height: 1.55;
+      color: #a1a1a8;
+      font-size: 0.94rem;
+      margin: 0 0 1.6rem;
+      line-height: 1.6;
     }
     .links {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.7rem;
       justify-content: center;
       flex-wrap: wrap;
     }
     a {
       display: inline-block;
-      padding: 0.58rem 1.05rem;
-      border-radius: 6px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.88rem;
-      background: #1a1614;
-      color: #f6f2eb;
+      font-size: 0.86rem;
+      background: #ffffff;
+      color: #0e0e10;
     }
     a.secondary {
       background: transparent;
-      color: #1a1614;
-      border: 1px solid #c9bca8;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
   </style>
 </head>
 <body>
   <main class="card">
+    <div class="code">ERROR 404</div>
     <h1>Page not found</h1>
-    <p>That route doesn't exist. Jump back to Anuj Sharma's portfolio, resume, or CV below.</p>
+    <p>That route doesn&rsquo;t exist. Jump back to Anuj Sharma&rsquo;s portfolio, resume, or full CV below.</p>
     <div class="links">
       <a href="./">Portfolio</a>
-      <a class="secondary" href="./resume.html">1-Page Resume</a>
-      <a class="secondary" href="./cv.html">Full CV</a>
+      <a class="secondary" href="./resume.html">Web Resume</a>
+      <a class="secondary" href="./Anuj_Sharma_Resume_2026.pdf">Resume PDF</a>
     </div>
   </main>
 </body>

@@ -2,7 +2,7 @@
 **Full-Stack & AI Automation Engineer**
 
 Jaipur, Rajasthan · +91 8302787915 · [anuj23012004@gmail.com](mailto:anuj23012004@gmail.com)
-GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · Live App: [saadaa-b2b-catalog.netlify.app](https://saadaa-b2b-catalog.netlify.app)
+GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · Live B2B Portal: [saadaa-b2b-catalog.vercel.app](https://saadaa-b2b-catalog.vercel.app/)
 
 ---
 
@@ -15,7 +15,7 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 ## Technical Skills
 
 - **Languages & Core CS:** Python, TypeScript, JavaScript (ES6+), SQL, Swift, C, HTML5, CSS3, Data Structures & Algorithms (DSA)
-- **Full-Stack & Cloud:** Next.js (App Router), React, Node.js, Express, FastAPI, Flask, Tailwind CSS, PostgreSQL, Supabase (Auth / RLS / RPC / Edge Functions), Netlify Functions, Vercel Cron, SQLite, Docker, Git, GitHub Actions, REST, WebSockets, Vitest
+- **Full-Stack & Cloud:** Next.js (App Router), React 19, Node.js (v22), Express 5, FastAPI, Flask, Vite, Tailwind CSS, PostgreSQL / Neon, Supabase (Auth / RLS / RPC / Edge Functions), Shopify Admin GraphQL, Vercel Serverless & Cron, SQLite (WAL), Docker, Git, GitHub Actions, REST, WebSockets, Vitest, Pytest
 - **AI, Vision & Audio:** Gemini API, Claude API, PyTorch (MPS), SDXL / RealVisXL, ControlNet, SAM, Florence-2, Real-ESRGAN, CLIP, Ollama, OpenCV, Faster-Whisper, Demucs, Praat, Edge-TTS, Prompt & Multi-Step LLM Workflows
 - **Automation & Creative Tech:** Playwright, Selenium, BeautifulSoup, Google Sheets / Apps Script, OpenXML (`.xlsx`), Airtable API, Streamlit, Three.js / WebGL, FFmpeg, GSAP / Canvas2D, DaVinci Resolve Scripting, UI/UX Systems, WCAG & Delta-E Color Tools
 
@@ -23,13 +23,11 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 
 ## Work Experience
 
-### AI & Full-Stack Automation Engineer — Saadaa Design (`saadaa.in`)
+### Saadaa Design (`saadaa.in`)
 *Aug 2026 – Present | Jaipur, Rajasthan*
 
-- **B2B Catalog & Fulfillment Portal:** Built and deployed a mobile-first B2B wholesale storefront and internal admin tool (`saadaa-b2b-catalog.netlify.app`) on Netlify Functions and Managed PostgreSQL, supporting tiered wholesale pricing, `@saadaa.in` admin access, Google Sheets live sync, and structured `.xlsx` exports.
-- **Internal Content Workflow App:** Developed an internal campaign and asset tracking application in Next.js, React, strict TypeScript, and Supabase PostgreSQL featuring role-based access control, advisory-locked Postgres RPCs for sequential asset numbering, Google Workspace integrations, and Vitest unit tests.
-- **Local AI & Media Workflows:** Set up local Apple Silicon workflows (FastAPI, PyTorch MPS, SDXL/ControlNet, SAM, Ollama) to assist batch product visuals, alongside Flask/OpenCV/Whisper clip sorting utilities and Demucs/Edge-TTS/Swift localization scripts for regional Indian language video creatives.
-- **Operations & Reporting Automation:** Rebuilt daily EasyEcom marketplace KPI reporting in Node.js (Express dashboard + scheduled GitHub Actions Slack alerts), created a human-reviewed Gemini Slack draft assistant (SQLite + DM approval cards), and built Python/Playwright scripts for slow-moving inventory reviews and sentiment summaries.
+- Owned end-to-end architecture across wholesale commerce infrastructure, multi-department fulfillment RBAC, internal campaign/asset workflows, and relational PostgreSQL data modeling.
+- Engineered verified Shopify Admin GraphQL publishing, automated 30-second live SKU inventory sync, self-hosted Apple Silicon AI/vision pipelines, and human-in-the-loop operational automation.
 
 ### Software & QA Automation Intern — Cynbit Technologies
 *Jun 2024 – Aug 2024 | Jaipur, Rajasthan*
@@ -42,12 +40,24 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 
 ## Selected Engineering Projects
 
-### 1. SAADAA B2B Wholesale Catalog & Admin Portal
-*Live: [saadaa-b2b-catalog.netlify.app](https://saadaa-b2b-catalog.netlify.app)*
-`TypeScript · Netlify Functions · Managed PostgreSQL · PWA · Google Apps Script · OpenXML (.xlsx)`
+### 1. SAADAA B2B Wholesale Portal & Multi-Department Fulfillment Hub
+*Live: [saadaa-b2b-catalog.vercel.app](https://saadaa-b2b-catalog.vercel.app/) · Native Shopify Embed: `saadaa.in/pages/b2b-wholesale`*
+`React 19 · TypeScript · Vite · Express 5 / Vercel Serverless · Neon PostgreSQL · Shopify 2026-01 · Supabase OTP`
 
-- Built a mobile-first B2B catalog PWA featuring offline Service Worker caching, a product-detail order drawer, live multi-tier wholesale discount calculation, attribution tracking, and interactive demo routes.
-- Implemented serverless Netlify Functions backed by Managed PostgreSQL for idempotent order submission, domain-scoped `@saadaa.in` admin fulfillment views, real-time Google Sheets push, CSV feeds, and multi-tab `.xlsx` exports.
+- Built the unified B2B wholesale registration & 91-collection direct ordering portal (691 colours, 25%–45% wholesale margin slabs, Supabase Email OTP) mounted natively onto Shopify via Liquid + `shopify-loader.js` with 30-second live Shopify SKU inventory sync and Shopify Draft Order checkout.
+- Engineered a scoped multi-department Admin Fulfillment Hub (Admin, Finance/Accounts, Dispatch, Order Tracker RBAC), official GST Tax Invoice & Sales Quotation PDF/Excel generators, dated 4-call follow-up CRM, and live Google Sheets sync.
+
+### 1B. Azzurro Hotel Ops — Autonomous Control Engine
+*GitHub: [github.com/kingsprayer/azzurro-hotel-ops](https://github.com/kingsprayer/azzurro-hotel-ops)*
+`Python 3.11 · FastAPI · Asyncio · httpx · Hybrid LLM/Rules NLU · Pytest`
+
+- Event-sourced autonomous hotel operations engine featuring a ≤ 3.5 req/s token-bucket HTTP client, scarcity-aware 2-opt room optimizer, dual-worker SLA schedulers, safety/refund guardrails, and a live 20-room FastAPI control plane (19 passing async tests).
+
+### 1C. SAADAA Content Vault & Colour Calibrator MCP Server
+*GitHub: [github.com/kingsprayer/saadaa-content-vault](https://github.com/kingsprayer/saadaa-content-vault)*
+`React · TypeScript · IndexedDB SHA-256 · Shopify Admin GraphQL · Node.js MCP SDK · Sharp · CIEDE2000`
+
+- Built a unified DAM indexing 1,000+ WebP assets in an IndexedDB SHA-256 ledger with a 5-gate serverless Shopify Admin GraphQL publisher (HTTP 401/403/422/409, read-back proof), plus a 10-tool stdio Colour Calibrator MCP server (`ΔE₀₀ ≤ 0.35`) and real-time agent telemetry sidecar (14 tests).
 
 ### 2. Internal Content Workflow & Asset Management App
 *Full-Stack Web App*
@@ -106,6 +116,6 @@ Poornima College of Engineering
 ## Certifications
 
 - **AI / Prompt Engineer:** Prompt structuring, multimodal LLM workflows, and practical automation
-- **Data Science with Python:** Data analysis pipelines, modeling, and statistical visualization
+- **Data Science — SmartED (ID: CCC7061, Dec 2026):** Data analysis pipelines, modeling, and statistical visualization
 - **UI / UX Developer:** Interface architecture, design systems, wireframing, and usability testing
 - **Strategy Consulting Virtual Experience:** Market research, structured problem solving, and executive reporting

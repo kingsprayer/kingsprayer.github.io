@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Builds Anuj_Sharma_Portfolio_Portable.html — a 100% self-contained single-file
-HTML portfolio with inlined CSS, JS, data, and embedded downloadable PDFs
-(1-Page Resume + 2-Page CV) so it works offline on any device with zero broken files.
+HTML portfolio with inlined CSS, JS, data, portrait cutouts, and embedded downloadable PDFs
+so it works offline on any device with zero broken assets.
 """
 
 from pathlib import Path
@@ -19,10 +19,22 @@ resume_pdf_b64 = base64.b64encode((ROOT / "Anuj_Sharma_Resume_2026.pdf").read_by
 cv_pdf_b64 = base64.b64encode((ROOT / "Anuj_Sharma_CV_2026.pdf").read_bytes()).decode("ascii")
 cv_md_b64 = base64.b64encode((ROOT / "Anuj_Sharma_CV.md").read_bytes()).decode("ascii")
 
+hero_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-hero-cutout.png").read_bytes()).decode("ascii")
+exp_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-experience-cutout.png").read_bytes()).decode("ascii")
+
 # Inline CSS
 out = index_html.replace(
     '<link rel="stylesheet" href="assets/portfolio.css" />',
     f"<style>\n{portfolio_css}\n</style>",
+)
+
+# Inline portrait cutout PNGs as data URIs
+out = out.replace(
+    'src="assets/anuj-hero-cutout.png"',
+    f'src="data:image/png;base64,{hero_img_b64}"',
+).replace(
+    'src="assets/anuj-experience-cutout.png"',
+    f'src="data:image/png;base64,{exp_img_b64}"',
 )
 
 # Helper script that intercepts PDF/Resume/CV links in standalone offline mode
@@ -65,7 +77,6 @@ portable_shim = f"""
 </script>
 """
 
-# Inline data.js + portfolio.js + offline blob shim
 out = out.replace(
     '  <script src="assets/data.js"></script>\n  <script src="assets/portfolio.js"></script>',
     f"  <script>\n{data_js}\n  </script>\n  <script>\n{portfolio_js}\n  </script>\n{portable_shim}",
