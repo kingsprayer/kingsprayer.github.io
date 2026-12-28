@@ -26,8 +26,7 @@ window.PORTFOLIO_DATA = {
     cvPdf: "Anuj_Sharma_CV_2026.pdf",
     resumeHtml: "resume.html",
     cvHtml: "cv.html",
-    heroPortrait: "assets/anuj-hero-cutout.png",
-    experiencePortrait: "assets/anuj-experience-cutout.png"
+    heroPortrait: "assets/anuj-hero-cutout.png"
   },
 
   techStrip: [

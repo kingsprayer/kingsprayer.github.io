@@ -559,15 +559,8 @@
       requestAnimationFrame(tickHero);
     }
 
-    // Experience Portrait Card hover + click ripple
-    const expCard = $("#experience-portrait-card");
-    const expRippleLayer = $("#exp-ripple-layer");
-    if (expCard) {
-      expCard.addEventListener("click", (e) => {
-        const rect = expCard.getBoundingClientRect();
-        spawnDomRipple(expRippleLayer, e.clientX - rect.left, e.clientY - rect.top);
-      });
-    }
+    // Interactive 3D Project Atom centered on "ANUJ" with all 14 project branches
+    initExperienceAtom();
 
     // B. Card surface pointer spotlight & subtle 3D tilt on project stages
     document.addEventListener("pointermove", (e) => {
@@ -1356,6 +1349,882 @@
         };
         requestAnimationFrame(loopGlobe);
       }
+    }
+  }
+
+  /* ========================================================================
+     5B. INTERACTIVE 3D PROJECT ATOM ("ANUJ" NUCLEUS + ALL 14 PROJECT BRANCHES)
+     ======================================================================== */
+  function initExperienceAtom() {
+    const card = $("#experience-atom-card");
+    const canvas = $("#experience-atom-canvas");
+    if (!card || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const statusEl = $("#exp-atom-status");
+    const countEl = $("#exp-atom-count");
+    const srListEl = $("#exp-atom-sr-list");
+
+    const SHORT_LABELS = {
+      "b2b-wholesale-portal": "B2B Wholesale Portal",
+      "autonomous-hotel-ops": "Hotel Ops Engine",
+      "unified-content-vault": "Content Vault GraphQL",
+      "internal-content-workflow": "Content Workflow Hub",
+      "colour-calibrator-mcp": "Colour Calibrator MCP",
+      "local-ai-photo-studio-mps": "Local AI Photo Studio",
+      "clipsort-ai-video-studio": "ClipSort AI Studio",
+      "multilingual-neural-video-dubbing": "9-Lang Neural Dubbing",
+      "hitl-ai-auto-reply-bot": "HITL Auto-Reply Bot",
+      "daily-erp-kpi-etl": "ERP KPI ETL Pipeline",
+      "multi-agent-marketing-intel": "Multi-Agent Growth OS",
+      "autonomous-social-content-agent": "Social Content Agent",
+      "procedural-motion-graphics-toolkit": "Motion Graphics Kit",
+      "spectracraft-color-studio": "SpectraCraft Studio"
+    };
+
+    const makeBasis = (rollDeg, pitchDeg, yawDeg) => {
+      const r = (rollDeg * Math.PI) / 180;
+      const p = (pitchDeg * Math.PI) / 180;
+      const y = (yawDeg * Math.PI) / 180;
+      const cr = Math.cos(r), sr = Math.sin(r);
+      const cp = Math.cos(p), sp = Math.sin(p);
+      const cy = Math.cos(y), sy = Math.sin(y);
+      const rot = (vx, vy, vz) => {
+        const x1 = vx * cr - vy * sr;
+        const y1 = vx * sr + vy * cr;
+        const y2 = y1 * cp - vz * sp;
+        const z2 = y1 * sp + vz * cp;
+        return {
+          x: x1 * cy + z2 * sy,
+          y: y2,
+          z: -x1 * sy + z2 * cy
+        };
+      };
+      return { u: rot(1, 0, 0), v: rot(0, 1, 0) };
+    };
+
+    // 4 tilted 3D atomic orbital shells grouping all 14 portfolio systems cleanly
+    const shells = [
+      {
+        key: "flagship",
+        label: "FLAGSHIP",
+        rx: 1.0,
+        ry: 0.56,
+        speed: 0.14,
+        color: "#ff7a52",
+        glow: "rgba(255, 122, 82, 0.65)",
+        sparkAngle: 0.4,
+        sparkSpeed: 1.05,
+        ...makeBasis(-22, 20, 8)
+      },
+      {
+        key: "ai",
+        label: "AI & MCP",
+        rx: 1.06,
+        ry: 0.52,
+        speed: -0.115,
+        color: "#ff9e74",
+        glow: "rgba(255, 158, 116, 0.6)",
+        sparkAngle: 2.1,
+        sparkSpeed: -0.92,
+        ...makeBasis(34, -26, -16)
+      },
+      {
+        key: "media",
+        label: "MEDIA & CV",
+        rx: 1.03,
+        ry: 0.5,
+        speed: 0.125,
+        color: "#ffd1be",
+        glow: "rgba(255, 209, 190, 0.58)",
+        sparkAngle: 3.9,
+        sparkSpeed: 0.88,
+        ...makeBasis(84, 24, 28)
+      },
+      {
+        key: "automation",
+        label: "OPS & AUTO",
+        rx: 0.98,
+        ry: 0.52,
+        speed: -0.13,
+        color: "#f2613b",
+        glow: "rgba(242, 97, 59, 0.62)",
+        sparkAngle: 5.2,
+        sparkSpeed: -1.0,
+        ...makeBasis(-72, -24, -30)
+      }
+    ];
+
+    const grouped = {
+      flagship: DATA.featuredProjects.slice(),
+      ai: [],
+      media: [],
+      automation: []
+    };
+
+    DATA.moreProjects.forEach((p) => {
+      const bucket = grouped[p.category] ? p.category : "automation";
+      grouped[bucket].push(p);
+    });
+
+    const nodes = [];
+    const phaseOffsets = [0.35, 1.05, 0.65, 1.48];
+    shells.forEach((shell, sIdx) => {
+      const list = grouped[shell.key] || [];
+      list.forEach((proj, idx) => {
+        const shortName =
+          SHORT_LABELS[proj.id] ||
+          (proj.title.length > 22 ? `${proj.title.slice(0, 21).trim()}…` : proj.title);
+        nodes.push({
+          id: proj.id,
+          shortName,
+          fullTitle: proj.title,
+          stackPill: proj.stackPill,
+          isFlagship: sIdx === 0,
+          shellIdx: sIdx,
+          shellLabel: shell.label,
+          color: shell.color,
+          baseTheta: phaseOffsets[sIdx] + (idx / Math.max(1, list.length)) * Math.PI * 2,
+          pulseOffset: (sIdx * 0.27 + idx * 0.19) % 1,
+          // Live screen-space state
+          sx: 0,
+          sy: 0,
+          sz: 0,
+          depth: 0.5,
+          scale: 1,
+          lx: 0,
+          ly: 0,
+          lw: 90,
+          lh: 18,
+          initLabel: false
+        });
+      });
+    });
+
+    if (countEl) countEl.textContent = `${nodes.length} BRANCHES`;
+    if (srListEl) {
+      srListEl.innerHTML = nodes
+        .map(
+          (n) =>
+            `<li><button type="button" data-project-id="${escapeHtml(n.id)}">${escapeHtml(n.fullTitle)}</button></li>`
+        )
+        .join("");
+    }
+
+    const drawRoundRect = (x, y, w, h, r) => {
+      const rad = Math.min(r, w * 0.5, h * 0.5);
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(x, y, w, h, rad);
+      } else {
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+    };
+
+    let width = 500;
+    let height = 530;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+    };
+
+    resize();
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => {
+        resize();
+        if (REDUCED_MOTION) renderAtom(performance.now(), true);
+      });
+      ro.observe(card);
+    } else {
+      window.addEventListener("resize", resize);
+    }
+
+    // 3D orbital camera & interaction state
+    let camYaw = 0.28;
+    let camPitch = -0.14;
+    let velYaw = 0;
+    let velPitch = 0;
+    let orbitTime = 0;
+    let hoverNode = null;
+    let hoverNucleus = false;
+    let pointerPos = null;
+    let isDragging = false;
+    let dragStart = null;
+    let dragMoved = 0;
+    let lastPointer = null;
+    let corePulseAge = 99;
+    let inView = true;
+
+    const defaultStatusHtml = "DRAG TO ORBIT &middot; CLICK ANY PROJECT";
+
+    const updateStatus = () => {
+      if (!statusEl) return;
+      if (hoverNode) {
+        statusEl.classList.add("is-active");
+        statusEl.innerHTML = `<span class="atom-status-tag">${escapeHtml(hoverNode.shellLabel)}</span> &middot; <strong>${escapeHtml(hoverNode.fullTitle)}</strong> <span class="atom-status-cta">&middot; Inspect ↗</span>`;
+      } else if (hoverNucleus) {
+        statusEl.classList.add("is-active");
+        statusEl.innerHTML = `<strong>ANUJ SHARMA</strong> &middot; CLICK CORE TO PULSE ${nodes.length} BRANCHES`;
+      } else {
+        statusEl.classList.remove("is-active");
+        statusEl.innerHTML = defaultStatusHtml;
+      }
+    };
+
+    const getCanvasPoint = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    };
+
+    const hitTest = (mx, my) => {
+      const cx = width * 0.5;
+      const cy = height * 0.505;
+      const nucleusR = Math.max(28, Math.min(37, Math.min(width, height) * 0.07));
+
+      // Check project nodes front-to-back first (pill box or electron node)
+      const byFront = nodes.slice().sort((a, b) => b.sz - a.sz);
+      for (let i = 0; i < byFront.length; i++) {
+        const n = byFront[i];
+        const inLabel =
+          mx >= n.lx - 4 &&
+          mx <= n.lx + n.lw + 4 &&
+          my >= n.ly - 4 &&
+          my <= n.ly + n.lh + 4;
+        const distNode = Math.hypot(mx - n.sx, my - n.sy);
+        if (inLabel || distNode <= 13) {
+          return { type: "node", node: n };
+        }
+      }
+
+      if (Math.hypot(mx - cx, my - cy) <= nucleusR + 8) {
+        return { type: "nucleus", node: null };
+      }
+      return { type: "empty", node: null };
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const pt = getCanvasPoint(e);
+      isDragging = true;
+      dragStart = pt;
+      lastPointer = pt;
+      dragMoved = 0;
+      canvas.style.cursor = "grabbing";
+      if (canvas.setPointerCapture) {
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch {
+          // ignore capture failure on synthetic pointers
+        }
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      const pt = getCanvasPoint(e);
+      pointerPos = pt;
+
+      if (isDragging && lastPointer) {
+        const dx = pt.x - lastPointer.x;
+        const dy = pt.y - lastPointer.y;
+        dragMoved += Math.hypot(dx, dy);
+        camYaw += dx * 0.0085;
+        camPitch = Math.max(-0.85, Math.min(0.85, camPitch + dy * 0.0075));
+        velYaw = dx * 0.0045;
+        velPitch = dy * 0.0035;
+        lastPointer = pt;
+        return;
+      }
+
+      const hit = hitTest(pt.x, pt.y);
+      const prevNode = hoverNode;
+      const prevNuc = hoverNucleus;
+      hoverNode = hit.type === "node" ? hit.node : null;
+      hoverNucleus = hit.type === "nucleus";
+      canvas.style.cursor = hoverNode || hoverNucleus ? "pointer" : "grab";
+      if (hoverNode !== prevNode || hoverNucleus !== prevNuc) {
+        updateStatus();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!isDragging) return;
+      const pt = getCanvasPoint(e);
+      const wasClick = dragMoved < 7;
+      isDragging = false;
+      dragStart = null;
+      lastPointer = null;
+
+      if (wasClick) {
+        const hit = hitTest(pt.x, pt.y);
+        if (hit.type === "node" && hit.node) {
+          openProjectModal(hit.node.id);
+        } else {
+          corePulseAge = 0;
+          velYaw += 0.022;
+        }
+      }
+
+      const postHit = hitTest(pt.x, pt.y);
+      hoverNode = postHit.type === "node" ? postHit.node : null;
+      hoverNucleus = postHit.type === "nucleus";
+      canvas.style.cursor = hoverNode || hoverNucleus ? "pointer" : "grab";
+      updateStatus();
+    };
+
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", () => {
+      isDragging = false;
+      dragStart = null;
+      lastPointer = null;
+      canvas.style.cursor = "grab";
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      pointerPos = null;
+      if (!isDragging) {
+        hoverNode = null;
+        hoverNucleus = false;
+        canvas.style.cursor = "grab";
+        updateStatus();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const atomIo = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0].isIntersecting;
+        },
+        { rootMargin: "160px 0px" }
+      );
+      atomIo.observe(card);
+    }
+
+    const project3D = (px, py, pz, yaw, pitch, cx, cy, baseR) => {
+      const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+      const x1 = px * cyaw + pz * syaw;
+      const z1 = -px * syaw + pz * cyaw;
+      const cpitch = Math.cos(pitch), spitch = Math.sin(pitch);
+      const y2 = py * cpitch - z1 * spitch;
+      const z2 = py * spitch + z1 * cpitch;
+      const fov = baseR * 3.8;
+      const scale = fov / Math.max(baseR * 1.25, fov - z2 * baseR);
+      return {
+        x: cx + x1 * baseR * scale,
+        y: cy + y2 * baseR * scale,
+        z: z2,
+        scale,
+        depth: Math.max(0, Math.min(1, (z2 + 1.15) / 2.3))
+      };
+    };
+
+    let lastTs = performance.now();
+
+    const renderAtom = (now, forceStatic = false) => {
+      const dt = forceStatic ? 0 : Math.min(0.05, Math.max(0, (now - lastTs) * 0.001));
+      lastTs = now;
+      const t = now * 0.001;
+
+      if (!forceStatic && !REDUCED_MOTION) {
+        const hoverSlow = hoverNode ? 0.14 : pointerPos ? 0.55 : 1.0;
+        orbitTime += dt * hoverSlow;
+
+        if (!isDragging) {
+          camYaw += (0.14 * hoverSlow) * dt + velYaw;
+          camPitch = Math.max(-0.85, Math.min(0.85, camPitch + velPitch));
+          velYaw *= Math.pow(0.06, dt);
+          velPitch *= Math.pow(0.06, dt);
+          // Subtle return toward balanced viewing tilt when idle
+          const idlePitch = -0.14 + Math.sin(t * 0.35) * 0.07;
+          if (!pointerPos && Math.abs(velPitch) < 0.001) {
+            camPitch += (idlePitch - camPitch) * Math.min(1, dt * 0.9);
+          }
+        }
+        if (corePulseAge < 1.8) corePulseAge += dt;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const cx = width * 0.5;
+      const cy = height * 0.505;
+      const minDim = Math.min(width, height);
+      const baseR = Math.min(width * 0.365, height * 0.355);
+      const nucleusR = Math.max(28, Math.min(37, minDim * 0.07));
+      const compact = width < 430;
+
+      // Gentle cursor parallax offset on camera angle
+      let viewYaw = camYaw;
+      let viewPitch = camPitch;
+      if (pointerPos && !isDragging) {
+        const nx = (pointerPos.x / width - 0.5) * 2;
+        const ny = (pointerPos.y / height - 0.5) * 2;
+        viewYaw += nx * 0.12;
+        viewPitch = Math.max(-0.88, Math.min(0.88, viewPitch - ny * 0.09));
+      }
+
+      // 1. Sample 3D points for all 4 atomic orbital rings
+      const RING_SEGS = 84;
+      const ringSamples = shells.map((s) => {
+        const pts = [];
+        for (let i = 0; i <= RING_SEGS; i++) {
+          const a = (i / RING_SEGS) * Math.PI * 2;
+          const ca = Math.cos(a) * s.rx;
+          const sa = Math.sin(a) * s.ry;
+          const px = s.u.x * ca + s.v.x * sa;
+          const py = s.u.y * ca + s.v.y * sa;
+          const pz = s.u.z * ca + s.v.z * sa;
+          pts.push(project3D(px, py, pz, viewYaw, viewPitch, cx, cy, baseR));
+        }
+        return pts;
+      });
+
+      // 2. Project all 14 project nodes on their 3D orbital rings
+      nodes.forEach((n) => {
+        const s = shells[n.shellIdx];
+        const theta = n.baseTheta + orbitTime * s.speed;
+        const ca = Math.cos(theta) * s.rx;
+        const sa = Math.sin(theta) * s.ry;
+        const px = s.u.x * ca + s.v.x * sa;
+        const py = s.u.y * ca + s.v.y * sa;
+        const pz = s.u.z * ca + s.v.z * sa;
+        const proj = project3D(px, py, pz, viewYaw, viewPitch, cx, cy, baseR);
+        n.sx = proj.x;
+        n.sy = proj.y;
+        n.sz = proj.z;
+        n.depth = proj.depth;
+        n.scale = proj.scale;
+      });
+
+      // 3. Project swift orbital photon sparks (one per ring)
+      const sparks = shells.map((s, idx) => {
+        const a = s.sparkAngle + (REDUCED_MOTION ? 0 : t * s.sparkSpeed);
+        const ca = Math.cos(a) * s.rx;
+        const sa = Math.sin(a) * s.ry;
+        const px = s.u.x * ca + s.v.x * sa;
+        const py = s.u.y * ca + s.v.y * sa;
+        const pz = s.u.z * ca + s.v.z * sa;
+        return {
+          shellIdx: idx,
+          color: s.color,
+          ...project3D(px, py, pz, viewYaw, viewPitch, cx, cy, baseR)
+        };
+      });
+
+      const drawOrbitalHalf = (isFront) => {
+        ringSamples.forEach((pts, sIdx) => {
+          const s = shells[sIdx];
+          const isHighlighted = hoverNode && hoverNode.shellIdx === sIdx;
+          for (let i = 0; i < RING_SEGS; i++) {
+            const p0 = pts[i];
+            const p1 = pts[i + 1];
+            const zMid = (p0.z + p1.z) * 0.5;
+            if (isFront ? zMid < 0 : zMid >= 0) continue;
+            const d = (p0.depth + p1.depth) * 0.5;
+            const baseAlpha = isFront ? 0.24 + d * 0.36 : 0.08 + d * 0.14;
+            const alpha = isHighlighted ? Math.min(0.92, baseAlpha * 1.85) : baseAlpha;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = isHighlighted ? s.color : "rgba(255, 134, 98, 1)";
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = (isFront ? 1.15 : 0.85) + (isHighlighted ? 0.65 : 0);
+            ctx.stroke();
+          }
+        });
+        ctx.globalAlpha = 1;
+      };
+
+      const drawBranchAndNode = (n) => {
+        const isHov = hoverNode === n;
+        const isSameShell = hoverNode && hoverNode.shellIdx === n.shellIdx;
+        const dx = n.sx - cx;
+        const dy = n.sy - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        // Start branch from rim of central "ANUJ" nucleus
+        const startX = cx + ux * (nucleusR * 0.88);
+        const startY = cy + uy * (nucleusR * 0.88);
+        // Subtle organic 3D curve control point
+        const bend = (n.shellIdx % 2 === 0 ? 1 : -1) * Math.min(20, dist * 0.11);
+        const ctrlX = (startX + n.sx) * 0.5 - uy * bend;
+        const ctrlY = (startY + n.sy) * 0.5 + ux * bend;
+
+        // Branch stroke from central ANUJ nucleus to project electron
+        const pulseWave = corePulseAge < 1.4 ? Math.sin(Math.min(1, corePulseAge / 1.4) * Math.PI) : 0;
+        const branchAlpha = isHov
+          ? 0.95
+          : isSameShell
+          ? 0.5 + n.depth * 0.25
+          : 0.16 + n.depth * 0.32 + pulseWave * 0.35;
+
+        const grad = ctx.createLinearGradient(startX, startY, n.sx, n.sy);
+        grad.addColorStop(0, `rgba(255, 134, 98, ${(branchAlpha * 0.88).toFixed(3)})`);
+        grad.addColorStop(0.55, isHov ? "rgba(255, 198, 174, 0.95)" : `rgba(235, 112, 78, ${(branchAlpha * 0.72).toFixed(3)})`);
+        grad.addColorStop(1, isHov ? "#ffffff" : `rgba(255, 180, 154, ${branchAlpha.toFixed(3)})`);
+
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, n.sx, n.sy);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = isHov ? 2.0 : n.isFlagship ? 1.25 : 0.95;
+        ctx.stroke();
+
+        // Traveling signal pulse along the branch from ANUJ -> project node
+        const prog = corePulseAge < 1.1
+          ? Math.min(1, corePulseAge / 0.85)
+          : (t * 0.32 + n.pulseOffset) % 1;
+        const inv = 1 - prog;
+        const bx = inv * inv * startX + 2 * inv * prog * ctrlX + prog * prog * n.sx;
+        const by = inv * inv * startY + 2 * inv * prog * ctrlY + prog * prog * n.sy;
+        ctx.beginPath();
+        ctx.arc(bx, by, isHov ? 2.4 : 1.55, 0, Math.PI * 2);
+        ctx.fillStyle = corePulseAge < 1.1 ? "#86efac" : isHov ? "#ffffff" : "#ffbfa6";
+        ctx.globalAlpha = Math.sin(prog * Math.PI) * (isHov ? 0.98 : 0.45 + n.depth * 0.45);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Orbiting electron node glow + sphere
+        const nodeR = (n.isFlagship ? 4.4 : 3.5) * (0.76 + 0.36 * n.depth) + (isHov ? 2.2 : 0);
+        const haloR = nodeR * (isHov ? 3.8 : 2.7);
+        const halo = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, haloR);
+        halo.addColorStop(0, isHov ? "rgba(255, 224, 210, 0.95)" : `rgba(255, 130, 94, ${(0.42 + n.depth * 0.4).toFixed(2)})`);
+        halo.addColorStop(1, "rgba(255, 130, 94, 0)");
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, haloR, 0, Math.PI * 2);
+        ctx.fillStyle = halo;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, nodeR, 0, Math.PI * 2);
+        ctx.fillStyle = isHov ? "#ffffff" : n.color;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, nodeR * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.globalAlpha = 0.55 + n.depth * 0.45;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      };
+
+      const drawSpark = (sp) => {
+        const sr = 2.1 * (0.7 + 0.4 * sp.depth);
+        const sg = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sr * 4.2);
+        sg.addColorStop(0, "rgba(255, 232, 222, 0.92)");
+        sg.addColorStop(0.5, "rgba(255, 132, 96, 0.35)");
+        sg.addColorStop(1, "rgba(255, 132, 96, 0)");
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sr * 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = sg;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sr, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff5f0";
+        ctx.fill();
+      };
+
+      // 4. BACK LAYER (behind central ANUJ nucleus)
+      drawOrbitalHalf(false);
+      sparks.filter((sp) => sp.z < 0).forEach(drawSpark);
+      nodes
+        .filter((n) => n.sz < 0)
+        .sort((a, b) => a.sz - b.sz)
+        .forEach(drawBranchAndNode);
+
+      // 5. CENTRAL 3D ATOM NUCLEUS ("ANUJ")
+      const breathe = REDUCED_MOTION ? 0 : Math.sin(t * 2.1) * 2.5;
+      const auraR = nucleusR * 2.95 + breathe + (hoverNucleus ? 12 : 0);
+      const auraGrad = ctx.createRadialGradient(cx, cy, nucleusR * 0.4, cx, cy, auraR);
+      auraGrad.addColorStop(0, "rgba(235, 96, 62, 0.55)");
+      auraGrad.addColorStop(0.42, "rgba(168, 44, 28, 0.28)");
+      auraGrad.addColorStop(1, "rgba(168, 44, 28, 0)");
+      ctx.beginPath();
+      ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+      ctx.fillStyle = auraGrad;
+      ctx.fill();
+
+      // Inner spinning quantum halo rings tightly hugging the ANUJ core
+      for (let k = 0; k < 2; k++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((k === 0 ? 0.52 : -0.68) + (REDUCED_MOTION ? 0 : t * (k === 0 ? 0.55 : -0.45)));
+        ctx.beginPath();
+        ctx.ellipse(0, 0, nucleusR * (1.3 + k * 0.14), nucleusR * 0.46, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = hoverNucleus ? "rgba(255, 206, 186, 0.55)" : "rgba(255, 146, 114, 0.32)";
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Click quantum shockwave expanding from ANUJ core
+      if (corePulseAge < 1.15) {
+        const p = corePulseAge / 1.15;
+        ctx.beginPath();
+        ctx.arc(cx, cy, nucleusR + p * (baseR * 1.18), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 198, 174, ${((1 - p) * 0.72).toFixed(3)})`;
+        ctx.lineWidth = 1.8 * (1 - p * 0.5);
+        ctx.stroke();
+      }
+
+      // 3D shaded glossy sphere for the ANUJ nucleus
+      const sphereGrad = ctx.createRadialGradient(
+        cx - nucleusR * 0.32,
+        cy - nucleusR * 0.34,
+        nucleusR * 0.08,
+        cx,
+        cy,
+        nucleusR
+      );
+      sphereGrad.addColorStop(0, "#ff9b79");
+      sphereGrad.addColorStop(0.28, "#c74429");
+      sphereGrad.addColorStop(0.68, "#5c1711");
+      sphereGrad.addColorStop(1, "#1e0807");
+
+      ctx.save();
+      ctx.shadowColor = "rgba(217, 86, 56, 0.55)";
+      ctx.shadowBlur = hoverNucleus ? 28 : 18;
+      ctx.beginPath();
+      ctx.arc(cx, cy, nucleusR, 0, Math.PI * 2);
+      ctx.fillStyle = sphereGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Rim highlight around nucleus sphere
+      ctx.beginPath();
+      ctx.arc(cx, cy, nucleusR, 0, Math.PI * 2);
+      ctx.strokeStyle = hoverNucleus ? "rgba(255, 224, 212, 0.85)" : "rgba(255, 186, 162, 0.52)";
+      ctx.lineWidth = hoverNucleus ? 1.6 : 1.15;
+      ctx.stroke();
+
+      // Centered "ANUJ" label inside the atomic core
+      ctx.save();
+      ctx.font = `800 ${compact ? 12.5 : 14.5}px "Plus Jakarta Sans", "Inter", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+      ctx.shadowBlur = 6;
+      ctx.fillText("ANUJ", cx, cy + 0.5);
+      ctx.restore();
+
+      // 6. FRONT LAYER (in front of central ANUJ nucleus)
+      drawOrbitalHalf(true);
+      sparks.filter((sp) => sp.z >= 0).forEach(drawSpark);
+      nodes
+        .filter((n) => n.sz >= 0)
+        .sort((a, b) => a.sz - b.sz)
+        .forEach(drawBranchAndNode);
+
+      // 7. COMPUTE NON-OVERLAPPING SMALL-FONT PROJECT LABELS
+      const padLeft = 10;
+      const padRight = 10;
+      const padTop = 48;
+      const padBottom = 46;
+      const fontSizeBase = compact ? 8.6 : 9.6;
+
+      const labelTargets = nodes.map((n) => {
+        const isHov = hoverNode === n;
+        const fSize = fontSizeBase + (n.depth - 0.5) * 1.1 + (isHov ? 0.9 : 0);
+        ctx.font = `${isHov ? 600 : 500} ${fSize.toFixed(1)}px "Inter", -apple-system, sans-serif`;
+        const textW = ctx.measureText(n.shortName).width;
+        const padX = compact ? 6 : 7;
+        const lw = textW + padX * 2 + 8; // includes tiny colored status dot
+        const lh = compact ? 17 : 18.5;
+
+        // Place radially outward from center so branches fan out harmoniously
+        const dx = n.sx - cx;
+        const dy = n.sy - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        let tx;
+        if (Math.abs(ux) > 0.28) {
+          tx = ux > 0 ? n.sx + 9 : n.sx - lw - 9;
+        } else {
+          tx = n.sx - lw * 0.5;
+        }
+        let ty = n.sy + uy * 13 - lh * 0.5;
+
+        // Clamp within safe viewport margins
+        tx = Math.max(padLeft, Math.min(width - padRight - lw, tx));
+        ty = Math.max(padTop, Math.min(height - padBottom - lh, ty));
+
+        return { n, fSize, padX, lw, lh, tx, ty };
+      });
+
+      // Keep all labels outside the central ANUJ nucleus safe zone & resolve pairwise overlaps
+      const safeCoreR = nucleusR + 14;
+      for (let iter = 0; iter < 5; iter++) {
+        // Push away from central ANUJ nucleus
+        for (let i = 0; i < labelTargets.length; i++) {
+          const L = labelTargets[i];
+          const lcx = L.tx + L.lw * 0.5;
+          const lcy = L.ty + L.lh * 0.5;
+          const closestX = Math.max(L.tx, Math.min(cx, L.tx + L.lw));
+          const closestY = Math.max(L.ty, Math.min(cy, L.ty + L.lh));
+          const dCore = Math.hypot(closestX - cx, closestY - cy);
+          if (dCore < safeCoreR) {
+            const vx = lcx - cx;
+            const vy = lcy - cy;
+            const vLen = Math.hypot(vx, vy) || 1;
+            const push = safeCoreR - dCore + 2;
+            L.tx += (vx / vLen) * push * 0.65;
+            L.ty += (vy / vLen) * push * 0.85;
+          }
+        }
+
+        // Pairwise vertical/horizontal separation so all 14 project names stay legible
+        for (let i = 0; i < labelTargets.length; i++) {
+          for (let j = i + 1; j < labelTargets.length; j++) {
+            const a = labelTargets[i];
+            const b = labelTargets[j];
+            const gapX = 4;
+            const gapY = 3;
+            const ox = Math.min(a.tx + a.lw + gapX, b.tx + b.lw + gapX) - Math.max(a.tx, b.tx);
+            const oy = Math.min(a.ty + a.lh + gapY, b.ty + b.lh + gapY) - Math.max(a.ty, b.ty);
+            if (ox > 0 && oy > 0) {
+              // Favor vertical nudging to preserve radial left/right grouping
+              if (oy <= ox * 1.6) {
+                const dir = a.ty + a.lh * 0.5 <= b.ty + b.lh * 0.5 ? -1 : 1;
+                const shift = oy * 0.52;
+                a.ty += dir * shift;
+                b.ty -= dir * shift;
+              } else {
+                const dir = a.tx + a.lw * 0.5 <= b.tx + b.lw * 0.5 ? -1 : 1;
+                const shift = ox * 0.45;
+                a.tx += dir * shift;
+                b.tx -= dir * shift;
+              }
+            }
+          }
+        }
+
+        // Re-clamp inside safe card bounds
+        for (let i = 0; i < labelTargets.length; i++) {
+          const L = labelTargets[i];
+          L.tx = Math.max(padLeft, Math.min(width - padRight - L.lw, L.tx));
+          L.ty = Math.max(padTop, Math.min(height - padBottom - L.lh, L.ty));
+        }
+      }
+
+      // Smoothly ease label boxes so there is zero jitter while orbiting
+      labelTargets.forEach((L) => {
+        const n = L.n;
+        n.lw = L.lw;
+        n.lh = L.lh;
+        if (!n.initLabel || forceStatic || REDUCED_MOTION) {
+          n.lx = L.tx;
+          n.ly = L.ty;
+          n.initLabel = true;
+        } else {
+          n.lx += (L.tx - n.lx) * 0.24;
+          n.ly += (L.ty - n.ly) * 0.24;
+        }
+      });
+
+      // 8. DRAW ALL 14 SMALL-FONT PROJECT LABEL BRANCHES (BACK-TO-FRONT, HOVERED ON TOP)
+      labelTargets
+        .slice()
+        .sort((a, b) => {
+          if (a.n === hoverNode) return 1;
+          if (b.n === hoverNode) return -1;
+          return a.n.sz - b.n.sz;
+        })
+        .forEach((L) => {
+          const n = L.n;
+          const isHov = hoverNode === n;
+          const isDimmed = hoverNode && !isHov && hoverNode.shellIdx !== n.shellIdx;
+          const alpha = isHov ? 1 : isDimmed ? 0.36 + n.depth * 0.24 : 0.62 + n.depth * 0.38;
+
+          // Subtle leader stem connecting orbiting electron dot to its label pill
+          const anchorX = Math.max(n.lx, Math.min(n.sx, n.lx + n.lw));
+          const anchorY = Math.max(n.ly, Math.min(n.sy, n.ly + n.lh));
+          const stemDist = Math.hypot(anchorX - n.sx, anchorY - n.sy);
+          if (stemDist > 3) {
+            ctx.beginPath();
+            ctx.moveTo(n.sx, n.sy);
+            ctx.lineTo(anchorX, anchorY);
+            ctx.strokeStyle = isHov ? "rgba(255, 206, 186, 0.92)" : `rgba(255, 146, 114, ${(alpha * 0.45).toFixed(2)})`;
+            ctx.lineWidth = isHov ? 1.25 : 0.8;
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          // Dark obsidian micro-capsule behind small-font project name
+          drawRoundRect(n.lx, n.ly, n.lw, n.lh, 6);
+          ctx.fillStyle = isHov ? "rgba(38, 16, 14, 0.94)" : "rgba(13, 11, 12, 0.84)";
+          ctx.fill();
+          ctx.strokeStyle = isHov
+            ? "rgba(255, 162, 132, 0.88)"
+            : n.isFlagship
+            ? "rgba(255, 134, 98, 0.36)"
+            : "rgba(255, 255, 255, 0.14)";
+          ctx.lineWidth = isHov ? 1.2 : 0.8;
+          ctx.stroke();
+
+          // Tiny category accent dot inside pill
+          const dotX = n.lx + L.padX + 2;
+          const dotY = n.ly + n.lh * 0.5;
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, isHov ? 2.4 : 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = isHov ? "#86efac" : n.color;
+          ctx.fill();
+
+          // Crisp small-font project label
+          ctx.font = `${isHov ? 600 : 500} ${L.fSize.toFixed(1)}px "Inter", -apple-system, sans-serif`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = isHov ? "#ffffff" : n.depth > 0.45 ? "#f5f5f7" : "#cfc7c5";
+          ctx.fillText(n.shortName, dotX + 6, n.ly + n.lh * 0.5 + 0.4);
+          ctx.restore();
+        });
+
+      ctx.restore();
+    };
+
+    renderAtom(performance.now(), REDUCED_MOTION);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (REDUCED_MOTION) renderAtom(performance.now(), true);
+      });
+    }
+
+    if (!REDUCED_MOTION) {
+      const loopAtom = (now) => {
+        if (inView) renderAtom(now, false);
+        else lastTs = now;
+        requestAnimationFrame(loopAtom);
+      };
+      requestAnimationFrame(loopAtom);
     }
   }
 

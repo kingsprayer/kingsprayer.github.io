@@ -21,7 +21,6 @@ cv_pdf_b64 = base64.b64encode((ROOT / "Anuj_Sharma_CV_2026.pdf").read_bytes()).d
 cv_md_b64 = base64.b64encode((ROOT / "Anuj_Sharma_CV.md").read_bytes()).decode("ascii")
 
 hero_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-hero-cutout.png").read_bytes()).decode("ascii")
-exp_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-experience-cutout.png").read_bytes()).decode("ascii")
 
 # Inline all project screenshots inside data_js as WebP data URIs for 100% offline portability
 shots_dir = ROOT / "assets" / "screenshots"
@@ -42,13 +41,10 @@ out = re.sub(
     index_html,
 )
 
-# Inline portrait cutout PNGs as data URIs
+# Inline hero portrait cutout PNG as a data URI
 out = out.replace(
     'src="assets/anuj-hero-cutout.png"',
     f'src="data:image/png;base64,{hero_img_b64}"',
-).replace(
-    'src="assets/anuj-experience-cutout.png"',
-    f'src="data:image/png;base64,{exp_img_b64}"',
 )
 
 # Helper script that intercepts PDF/Resume/CV links in standalone offline mode
