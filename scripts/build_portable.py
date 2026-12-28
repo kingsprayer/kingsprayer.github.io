@@ -23,6 +23,14 @@ cv_md_b64 = base64.b64encode((ROOT / "Anuj_Sharma_CV.md").read_bytes()).decode("
 hero_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-hero-cutout.png").read_bytes()).decode("ascii")
 exp_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-experience-cutout.png").read_bytes()).decode("ascii")
 
+# Inline all project screenshots inside data_js as WebP data URIs for 100% offline portability
+shots_dir = ROOT / "assets" / "screenshots"
+if shots_dir.is_dir():
+    for shot in sorted(shots_dir.glob("*.webp")):
+        rel = f"assets/screenshots/{shot.name}"
+        b64 = base64.b64encode(shot.read_bytes()).decode("ascii")
+        data_js = data_js.replace(f'"{rel}"', f'"data:image/webp;base64,{b64}"')
+
 # Inline CSS (supports optional ?v=... cache-busting query string)
 out = re.sub(
     r'<link rel="stylesheet" href="assets/portfolio\.css(?:\?[^"]*)?"\s*/?>',

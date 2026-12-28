@@ -2,7 +2,7 @@
 **Full-Stack & AI Automation Engineer**
 
 Jaipur, Rajasthan · +91 8302787915 · [anuj23012004@gmail.com](mailto:anuj23012004@gmail.com)
-GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · [Live B2B Portal](https://saadaa-b2b-catalog.vercel.app/)
+LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · [Live B2B Portal](https://saadaa-b2b-catalog.vercel.app/)
 
 ---
 
@@ -48,13 +48,13 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 - Engineered a scoped multi-department Admin Fulfillment Hub (Admin, Finance/Accounts, Dispatch, Order Tracker RBAC), official GST Tax Invoice & Sales Quotation PDF/Excel generators, dated 4-call follow-up CRM, and live Google Sheets sync.
 
 ### 1B. Autonomous Hotel Operations Engine
-*GitHub: [github.com/kingsprayer/azzurro-hotel-ops](https://github.com/kingsprayer/azzurro-hotel-ops)*
+*Autonomous Systems · 19 Passing Async Tests*
 `Python 3.11 · FastAPI · Asyncio · httpx · Hybrid LLM/Rules NLU · Pytest`
 
 - Event-sourced autonomous hotel operations engine featuring a ≤ 3.5 req/s token-bucket HTTP client, scarcity-aware 2-opt room optimizer, dual-worker SLA schedulers, safety/refund guardrails, and a live 20-room FastAPI control plane (19 passing async tests).
 
 ### 1C. Unified Content Vault & Colour Calibrator MCP Server
-*GitHub: [github.com/kingsprayer/saadaa-content-vault](https://github.com/kingsprayer/saadaa-content-vault)*
+*Unified DAM · 5-Gate Verified GraphQL & MCP Server*
 `React · TypeScript · IndexedDB SHA-256 · Admin GraphQL · Node.js MCP SDK · Sharp · CIEDE2000`
 
 - Built a unified DAM indexing 1,000+ WebP assets in an IndexedDB SHA-256 ledger with a 5-gate serverless Admin GraphQL publisher (HTTP 401/403/422/409, read-back proof), plus a 10-tool stdio Colour Calibrator MCP server (`ΔE₀₀ ≤ 0.35`) and real-time agent telemetry sidecar (14 tests).

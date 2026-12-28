@@ -1,7 +1,7 @@
 /**
  * Single Source of Truth for Anuj Sharma's Portfolio (2026)
  * Strict single-home architecture: every project is showcased and described once,
- * solely inside the WORK section. B2B Portal points to the live Vercel/Shopify platform.
+ * solely inside the WORK section, with verified real UI screenshots and zero repo links.
  */
 
 window.PORTFOLIO_DATA = {
@@ -20,8 +20,6 @@ window.PORTFOLIO_DATA = {
     phone: "+91 83027 87915",
     phoneHref: "tel:+918302787915",
     email: "anuj23012004@gmail.com",
-    github: "https://github.com/kingsprayer",
-    githubLabel: "github.com/kingsprayer",
     linkedin: "https://www.linkedin.com/in/anuj-sharma-722270290/",
     linkedinLabel: "linkedin.com/in/anuj-sharma-722270290",
     resumePdf: "Anuj_Sharma_Resume_2026.pdf",
@@ -59,8 +57,12 @@ window.PORTFOLIO_DATA = {
       liveUrl: "https://saadaa-b2b-catalog.vercel.app/",
       liveLabel: "Live B2B Portal",
       storefrontUrl: null,
-      repoUrl: "https://github.com/kingsprayer/b2b-catalog-fulfillment-hub",
-      mockupType: "b2b-portal",
+      screenshot: "assets/screenshots/b2b-wholesale-portal.webp",
+      screenshotUrlBar: "saadaa-b2b-catalog.vercel.app",
+      screenshotBadge: "LIVE · VERCEL",
+      screenshotBadgeTone: "live",
+      screenshotCaption:
+        "Live B2B wholesale ordering portal showing Email OTP onboarding, live 91-style / 691-colour catalog snapshot, and 25%–45% wholesale margin slabs.",
       summary:
         "Direct B2B wholesale registration, 91-collection ordering portal & multi-department fulfillment hub deployed on Vercel Serverless, Neon PostgreSQL, and natively embedded onto a headless storefront.",
       highlights: [
@@ -86,10 +88,14 @@ window.PORTFOLIO_DATA = {
       title: "Autonomous Hotel Operations Engine",
       rolePill: "Systems Engineer",
       stackPill: "Python 3.11 • FastAPI • Asyncio • Hybrid NLU",
-      status: "Open Source · 19 Async Tests",
+      status: "Autonomous Systems · 19 Async Tests",
       liveUrl: null,
-      repoUrl: "https://github.com/kingsprayer/azzurro-hotel-ops",
-      mockupType: "hotel-ops",
+      screenshot: "assets/screenshots/autonomous-hotel-ops.webp",
+      screenshotUrlBar: "127.0.0.1:8765/control-plane",
+      screenshotBadge: "19/19 TESTS",
+      screenshotBadgeTone: "live",
+      screenshotCaption:
+        "Live FastAPI Operations Console displaying the 20-room event-sourced 4-floor state grid, mid-day incident banner, room inspector, and manual override controls.",
       summary:
         "Event-sourced autonomous hotel operations engine featuring a ≤ 3.5 req/s token-bucket HTTP client, scarcity-aware 2-opt room optimizer, SLA schedulers, and a live FastAPI control plane.",
       highlights: [
@@ -115,10 +121,14 @@ window.PORTFOLIO_DATA = {
       title: "Unified Content Vault & GraphQL Publisher",
       rolePill: "Platform Architect",
       stackPill: "React • TypeScript • IndexedDB • GraphQL",
-      status: "Open Source · 5-Gate Verified",
+      status: "Verified Pipeline · 5-Gate GraphQL",
       liveUrl: null,
-      repoUrl: "https://github.com/kingsprayer/saadaa-content-vault",
-      mockupType: "content-vault",
+      screenshot: "assets/screenshots/unified-content-vault.webp",
+      screenshotUrlBar: "content-vault.app/studio?module=dam",
+      screenshotBadge: "5-GATE GRAPHQL",
+      screenshotBadgeTone: "crimson",
+      screenshotCaption:
+        "3-column Unified DAM workspace showing SKU channels, colourway filters, 15-slot PDP index with ΔE colour badges, Context Inspector, and 15-slot Lister trigger.",
       summary:
         "Unified Digital Asset Vault indexing 1,000+ WebP assets in a SHA-256 provenance ledger with a 5-gate serverless Admin GraphQL publisher enforcing deterministic read-back proof.",
       highlights: [
@@ -146,8 +156,12 @@ window.PORTFOLIO_DATA = {
       stackPill: "Next.js • Supabase • PostgreSQL • Vitest",
       status: "Production Platform · 199 Tests",
       liveUrl: null,
-      repoUrl: null,
-      mockupType: "workflow-platform",
+      screenshot: "assets/screenshots/internal-content-workflow.webp",
+      screenshotUrlBar: "workflow.internal/edit",
+      screenshotBadge: "199 VITEST PASS",
+      screenshotBadgeTone: "live",
+      screenshotCaption:
+        "Production Next.js Edit & Asset Workflow console tracking 900+ entries across Pending Edit, Done, Pending Approval, Corrections, and Asset Journey dossiers.",
       summary:
         "End-to-end internal campaign, shoot scheduling, and asset approval platform on Supabase PostgreSQL with 30+ tables, 12 RBAC roles, advisory-locked RPCs, and 199 Vitest unit tests.",
       highlights: [
@@ -171,8 +185,8 @@ window.PORTFOLIO_DATA = {
   ],
 
   /**
-   * Additional distinct engineering systems & open-source tools inside the same WORK section.
-   * Zero overlap with featuredProjects above — every project is described exactly once.
+   * Additional distinct engineering systems & applied tools inside the same WORK section.
+   * Zero overlap with featuredProjects above — every project is described once with its real screenshot.
    */
   moreProjects: [
     {
@@ -182,7 +196,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "AI & MCP",
       rolePill: "Tooling Author",
       stackPill: "Node.js • MCP SDK • Sharp • CIEDE2000",
-      repoUrl: null,
+      screenshot: "assets/screenshots/colour-calibrator-mcp.webp",
+      screenshotUrlBar: "mcp://colour-calibrator · ΔE₀₀ ≤ 0.35",
+      screenshotCaption:
+        "Before-and-after CIE L*a*b* 2-pass calibration QA sheet verifying exact garment colour convergence (ΔE₀₀ reduced from 1.8–16.9 down to 0.1–0.5).",
       summary:
         "10-tool stdio Model Context Protocol (MCP) server, CLI, and interactive sidecar performing ICC-aware CIE L*a*b* garment calibration (CIEDE2000 ΔE₀₀ ≤ 0.35), paired with a live wall-clock task-telemetry ETA sidecar (14 automated tests).",
       highlights: [
@@ -203,7 +220,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "AI & MCP",
       rolePill: "AI / CV Engineer",
       stackPill: "FastAPI • PyTorch MPS • SDXL • ControlNet • Three.js",
-      repoUrl: "https://github.com/kingsprayer/local-ai-photo-studio-mps",
+      screenshot: "assets/screenshots/local-ai-photo-studio-mps.webp",
+      screenshotUrlBar: "localhost:8000 · Apple Silicon MPS",
+      screenshotCaption:
+        "Self-hosted Apple Silicon MPS Photo Studio showing Packshot/Scene/Model generation modes, Ollama vision attribute extraction, marketplace export presets, and live studio monitor.",
       summary:
         "Self-hosted Apple Silicon 4K e-commerce diffusion & CV workstation supporting packshot, scene, and 3D pose-guided generation with SAM, Real-ESRGAN, and local Ollama QA at zero API cost.",
       highlights: [
@@ -224,7 +244,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Media & Vision",
       rolePill: "CV & Media",
       stackPill: "Python • Flask • OpenCV • Faster-Whisper • FFmpeg",
-      repoUrl: "https://github.com/kingsprayer/clipsort-ai-video-studio",
+      screenshot: "assets/screenshots/clipsort-ai-video-studio.webp",
+      screenshotUrlBar: "localhost:5005 · ClipSort AI",
+      screenshotCaption:
+        "ClipSort multimodal workstation categorizing raw shoot footage into 6 edit bins (Hooks, A-Rolls, B-Rolls, CTA, Endscreens, Outtakes) with FCPXML and lossless ZIP export.",
       summary:
         "Local multimodal Flask workstation that classifies raw shoot footage into 6 structured edit bins (Hooks, A-Roll, B-Roll, CTA, Endscreens, Outtakes) with lossless FFmpeg stream-copy export.",
       highlights: [
@@ -245,7 +268,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Media & Vision",
       rolePill: "Media Systems",
       stackPill: "Python • Swift • Demucs • Praat • Edge-TTS • Resolve",
-      repoUrl: "https://github.com/kingsprayer/multilingual-neural-video-dubbing",
+      screenshot: "assets/screenshots/multilingual-neural-video-dubbing.webp",
+      screenshotUrlBar: "swift-indic-renderer · 9 Languages",
+      screenshotCaption:
+        "Actual Swift CoreGraphics broadcast overlay frames rendered across Tamil, Bengali, Telugu, and Gujarati alongside Demucs stem isolation, Praat F0 pitch lock, and Edge-TTS dubbing.",
       summary:
         "Pan-India video localization pipeline combining Demucs stem isolation, Praat pitch/loudness calibration, Edge-TTS regional voices, native Swift CoreGraphics Indic overlays, and DaVinci Resolve scripting.",
       highlights: [
@@ -266,7 +292,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Automation",
       rolePill: "Automation",
       stackPill: "Python • Gemini 2.5 Flash • SQLite WAL • Docker",
-      repoUrl: "https://github.com/kingsprayer/slack-gemini-auto-reply-bot",
+      screenshot: "assets/screenshots/hitl-ai-auto-reply-bot.webp",
+      screenshotUrlBar: "slack://dm/gemini-auto-reply-bot",
+      screenshotCaption:
+        "Interactive Slack Block Kit DM approval card generated from `blocks.py` showing original message context, Gemini 2.5 Flash draft, Approve/Edit/Dismiss actions, and SQLite WAL status.",
       summary:
         "24/7 human-in-the-loop team chat assistant powered by Gemini 2.5 Flash, SQLite WAL state persistence, and interactive DM Approve/Edit/Dismiss cards guaranteeing zero unapproved messages.",
       highlights: [
@@ -287,7 +316,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Automation",
       rolePill: "Backend ETL",
       stackPill: "Node.js v22 • Express • GitHub Actions • Webhooks",
-      repoUrl: "https://github.com/kingsprayer/easycom-daily-kpi-slack",
+      screenshot: "assets/screenshots/daily-erp-kpi-etl.webp",
+      screenshotUrlBar: "localhost:5000 · ERP KPI Console",
+      screenshotCaption:
+        "Executive ERP KPI monitoring dashboard displaying live Gross GMV, Order Volume, AOV, Fulfillment Rate, multi-marketplace channel shares, and the live Slack Block Kit briefing preview.",
       summary:
         "Zero-dependency Node.js v22 scheduled ERP KPI ETL pipeline paired with an Express monitoring dashboard and automated 08:30 AM IST GitHub Actions Block Kit digests.",
       highlights: [
@@ -307,7 +339,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "AI & MCP",
       rolePill: "AI Systems",
       stackPill: "Python • FastAPI • Playwright • Multi-Agent",
-      repoUrl: "https://github.com/kingsprayer/multi-agent-marketing-intel",
+      screenshot: "assets/screenshots/multi-agent-marketing-intel.webp",
+      screenshotUrlBar: "localhost:8000 · Growth OS",
+      screenshotCaption:
+        "FastAPI Multi-Agent Growth OS combining real-time 1-second internet radar, competitor Meta Ads Library spy across 14+ brands, persona synthesis, and AI creative brief generation.",
       summary:
         "FastAPI multi-agent research orchestrator automating competitor ad spying, persona synthesis, and creative brief generation with persistent memory and human-in-the-loop governance.",
       highlights: [
@@ -327,7 +362,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "AI & MCP",
       rolePill: "Agent Builder",
       stackPill: "Python • Claude API • FFmpeg • Graph API",
-      repoUrl: "https://github.com/kingsprayer/instagram-autonomous-content-agent",
+      screenshot: "assets/screenshots/autonomous-social-content-agent.webp",
+      screenshotUrlBar: "localhost:8080 · Approval Studio",
+      screenshotCaption:
+        "3-column autonomous Instagram studio with scheduled queue, mobile feed simulator, 92/100 virality & rubric scorecard, live engagement telemetry, and one-click Graph API publishing.",
       summary:
         "Autonomous daily meme, carousel, and reel studio pairing Claude copywriting, procedural FFmpeg music/video synthesis, a human approval dashboard, and Graph API publishing.",
       highlights: [
@@ -346,7 +384,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Media & Vision",
       rolePill: "Creative Tech",
       stackPill: "Canvas2D • GSAP • Python • FFmpeg",
-      repoUrl: "https://github.com/kingsprayer/procedural-motion-graphics-toolkit",
+      screenshot: "assets/screenshots/procedural-motion-graphics-toolkit.webp",
+      screenshotUrlBar: "motion-lab/interactive_showcase.html",
+      screenshotCaption:
+        "Interactive browser Motion Graphics Showcase featuring live GSAP easing & physics curves, kinetic typography, generative Canvas2D particle systems, and SVG path morphing.",
       summary:
         "Interactive HTML5 Canvas2D/GSAP motion graphics lab paired with a zero-dependency Python 60fps procedural video & FFmpeg rendering pipeline.",
       highlights: [
@@ -365,7 +406,10 @@ window.PORTFOLIO_DATA = {
       categoryLabel: "Automation",
       rolePill: "Frontend & A11y",
       stackPill: "Vanilla JS • Canvas API • WCAG AA/AAA",
-      repoUrl: "https://github.com/kingsprayer/spectracraft-color-studio",
+      screenshot: "assets/screenshots/spectracraft-color-studio.webp",
+      screenshotUrlBar: "spectracraft-studio/index.html",
+      screenshotCaption:
+        "Zero-dependency SpectraCraft Color Studio showing the Active Palette bar, Screen Eyedropper inspector, Color Harmony Generator, and Tints & Shades tonal scale.",
       summary:
         "Zero-dependency browser color science studio offering precision pixel eyedropper sampling, dominant image palette extraction, and live WCAG AA/AAA contrast verification.",
       highlights: [
@@ -465,7 +509,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   /**
-   * Clean 4-column Technical Architecture Matrix (authentic replacement for fake testimonials).
+   * Clean 4-column Technical Architecture Matrix.
    */
   stackGroups: [
     {
