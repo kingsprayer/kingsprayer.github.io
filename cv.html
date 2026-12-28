@@ -8,33 +8,39 @@
     name="description"
     content="Curriculum Vitae of Anuj Sharma — Full-Stack & AI Automation Engineer with hands-on breadth across Next.js, TypeScript, PostgreSQL, Python, FastAPI, applied AI/CV, media pipelines, and workflow automation."
   />
+  <meta name="theme-color" content="#0D0D0E" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1614'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f6f2eb'%3EAS%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='800' fill='%230e0e10'%3EAS%3C/text%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/cv.css" />
+  <link rel="stylesheet" href="assets/cv.css?v=20261228-5" />
 </head>
 <body>
-  <!-- Non-printing Screen Toolbar -->
-  <nav class="cv-toolbar" aria-label="CV document actions">
-    <div class="cv-toolbar-left">
-      <a class="tb-btn" href="index.html">← Portfolio</a>
-      <a class="tb-btn" href="resume.html">1-Page Resume</a>
-      <span class="cv-toolbar-title">CURRICULUM VITAE · ANUJ SHARMA · 2026</span>
-    </div>
-    <div class="cv-toolbar-right">
-      <button type="button" class="tb-btn" id="copyEmailBtn">Copy Email</button>
-      <a class="tb-btn" href="Anuj_Sharma_CV_2026.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
-      <button type="button" class="tb-btn tb-btn--primary" onclick="window.print()">Print / Save PDF</button>
-    </div>
-  </nav>
+  <!-- Floating Portfolio-Matched Utility Navbar (hidden in print) -->
+  <div class="cv-toolbar-wrap">
+    <nav class="cv-toolbar" aria-label="CV document actions">
+      <div class="cv-toolbar-left">
+        <a class="tb-brand" href="index.html" aria-label="Back to Portfolio">
+          <span class="tb-brand-mark" aria-hidden="true">AS</span>
+          <span>Portfolio</span>
+        </a>
+        <a class="tb-btn" href="resume.html">Web Resume</a>
+        <span class="cv-toolbar-title">CV · 2026</span>
+      </div>
+      <div class="cv-toolbar-right">
+        <button type="button" class="tb-btn" id="copyEmailBtn">Copy Email</button>
+        <a class="tb-btn" href="Anuj_Sharma_CV_2026.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+        <button type="button" class="tb-btn tb-btn--primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </nav>
+  </div>
 
   <div class="cv-sheet-wrap">
     <article class="cv-document" itemscope itemtype="https://schema.org/Person">
@@ -46,7 +52,7 @@
           <div>
             <p class="cv-doc-label">Curriculum Vitae</p>
             <h1 class="cv-name" itemprop="name">Anuj Sharma</h1>
-            <p class="cv-role" itemprop="jobTitle">Full-Stack &amp; AI Automation Engineer</p>
+            <p class="cv-role" itemprop="jobTitle">Full-Stack, Backend &amp; AI Automation Engineer</p>
           </div>
           <a
             class="cv-live-pill"
