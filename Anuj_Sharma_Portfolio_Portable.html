@@ -1546,6 +1546,8 @@ button {
    FOOTER & GIANT CLIPPED WATERMARK
    ========================================================================== */
 .site-footer {
+  position: relative;
+  z-index: 2;
   background: var(--bg-footer);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 56px;
@@ -1591,27 +1593,62 @@ button {
 }
 
 .footer-socials {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
 }
 
 .footer-socials a {
+  position: relative;
   color: #d4d4dc;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.footer-socials a svg {
+  pointer-events: none;
 }
 
 .footer-socials a:hover {
+  color: #0e0e10;
+  border-color: #ffffff;
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-socials a::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #0e0e10;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.footer-socials a:hover::after,
+.footer-socials a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .footer-meta {
@@ -1647,6 +1684,26 @@ button {
   padding-top: 8px;
   margin-bottom: -0.18em;
   user-select: none;
+  pointer-events: none;
+}
+
+.site-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 300;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(20, 18, 20, 0.96);
+  border: 1px solid rgba(217, 86, 56, 0.45);
+  color: #ffffff;
+  font-size: 0.84rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.site-toast[hidden] {
+  display: none;
 }
 
 .footer-watermark {
@@ -2297,7 +2354,8 @@ button {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            title="GitHub"
+            title="GitHub — github.com/kingsprayer"
+            data-tooltip="GitHub"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
@@ -2309,7 +2367,8 @@ button {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            title="LinkedIn"
+            title="LinkedIn — Anuj Sharma"
+            data-tooltip="LinkedIn"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
@@ -2318,9 +2377,14 @@ button {
             </svg>
           </a>
           <a
-            href="mailto:anuj23012004@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anuj23012004@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="footer-email-link"
+            data-copy-email="anuj23012004@gmail.com"
             aria-label="Email Anuj Sharma"
-            title="Email"
+            title="Email — anuj23012004@gmail.com"
+            data-tooltip="Email"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"/>
@@ -2332,7 +2396,8 @@ button {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Resume PDF"
-            title="Resume PDF"
+            title="Download Resume PDF"
+            data-tooltip="Resume"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
@@ -2372,6 +2437,8 @@ button {
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
 
   <script>
 /**
@@ -3650,10 +3717,34 @@ window.PORTFOLIO_DATA = {
       const body = encodeURIComponent(
         `Hi Anuj,\n\nI saw your portfolio (kingsprayer.github.io) and would love to connect.\n\nReply-to: ${visitorEmail}\n`
       );
-      window.location.href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DATA.profile.email)}&su=${subject}&body=${body}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
       if (feedback) {
-        feedback.textContent = `Opening your mail app to message ${DATA.profile.email} — or click Copy below.`;
+        feedback.textContent = `Opened Gmail compose to ${DATA.profile.email} — or click Copy below.`;
       }
+    });
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = $("#site-toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2800);
+    }
+
+    // Footer Email link: copies email + opens Gmail compose cleanly
+    const footerEmailLink = $("#footer-email-link");
+    footerEmailLink?.addEventListener("click", () => {
+      const email = footerEmailLink.dataset.copyEmail || DATA.profile.email;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      showToast(`Email copied (${email}) — opening Gmail compose`);
     });
 
     // Copy email chip
@@ -3669,8 +3760,9 @@ window.PORTFOLIO_DATA = {
             hint.textContent = "Copy";
           }, 2000);
         }
+        showToast(`Copied ${email} to clipboard`);
       } catch {
-        window.location.href = `mailto:${email}`;
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`, "_blank", "noopener,noreferrer");
       }
     });
 

@@ -728,10 +728,34 @@
       const body = encodeURIComponent(
         `Hi Anuj,\n\nI saw your portfolio (kingsprayer.github.io) and would love to connect.\n\nReply-to: ${visitorEmail}\n`
       );
-      window.location.href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DATA.profile.email)}&su=${subject}&body=${body}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
       if (feedback) {
-        feedback.textContent = `Opening your mail app to message ${DATA.profile.email} — or click Copy below.`;
+        feedback.textContent = `Opened Gmail compose to ${DATA.profile.email} — or click Copy below.`;
       }
+    });
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = $("#site-toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2800);
+    }
+
+    // Footer Email link: copies email + opens Gmail compose cleanly
+    const footerEmailLink = $("#footer-email-link");
+    footerEmailLink?.addEventListener("click", () => {
+      const email = footerEmailLink.dataset.copyEmail || DATA.profile.email;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      showToast(`Email copied (${email}) — opening Gmail compose`);
     });
 
     // Copy email chip
@@ -747,8 +771,9 @@
             hint.textContent = "Copy";
           }, 2000);
         }
+        showToast(`Copied ${email} to clipboard`);
       } catch {
-        window.location.href = `mailto:${email}`;
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`, "_blank", "noopener,noreferrer");
       }
     });
 
