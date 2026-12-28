@@ -69,7 +69,7 @@
         <div class="mockup-window" aria-hidden="true">
           <div class="mockup-chrome">
             <div class="mockup-dots"><span></span><span></span><span></span></div>
-            <span class="mockup-url">saadaa-b2b-catalog.vercel.app/admin</span>
+            <span class="mockup-url">b2b-wholesale-portal.app/admin</span>
             <span class="mockup-badge">LIVE · VERCEL</span>
           </div>
           <div class="mockup-body">
@@ -100,7 +100,7 @@
                 <span class="mock-chip">Finance &amp; GST PDF</span>
                 <span class="mock-chip">Dispatch Handoff</span>
                 <span class="mock-chip">4-Call CRM</span>
-                <span class="mock-chip is-live">saadaa.in Liquid Mount</span>
+                <span class="mock-chip is-live">Storefront Liquid Mount</span>
                 <span class="mock-chip">Supabase OTP</span>
               </div>
             </div>
@@ -159,7 +159,7 @@
         <div class="mockup-window" aria-hidden="true">
           <div class="mockup-chrome">
             <div class="mockup-dots"><span></span><span></span><span></span></div>
-            <span class="mockup-url">vault.saadaa.internal/admin?panel=shopify</span>
+            <span class="mockup-url">content-vault.app/admin?panel=publish</span>
             <span class="mockup-badge is-crimson">5-GATE GRAPHQL</span>
           </div>
           <div class="mockup-body">

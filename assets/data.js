@@ -51,39 +51,39 @@ window.PORTFOLIO_DATA = {
    */
   featuredProjects: [
     {
-      id: "saadaa-b2b-portal",
-      title: "SAADAA B2B Wholesale Portal",
+      id: "b2b-wholesale-portal",
+      title: "B2B Wholesale Portal & Fulfillment Hub",
       rolePill: "Full-Stack Lead",
       stackPill: "React 19 • Vercel API • Neon Postgres • Shopify",
       status: "Live Production",
       liveUrl: "https://saadaa-b2b-catalog.vercel.app/",
-      liveLabel: "saadaa-b2b-catalog.vercel.app",
-      storefrontUrl: "https://saadaa.in/pages/b2b-wholesale",
+      liveLabel: "Live B2B Portal",
+      storefrontUrl: null,
       repoUrl: "https://github.com/kingsprayer/b2b-catalog-fulfillment-hub",
       mockupType: "b2b-portal",
       summary:
-        "Direct B2B wholesale registration, 91-collection ordering portal & multi-department fulfillment hub deployed on Vercel Serverless, Neon PostgreSQL, and natively embedded onto Shopify.",
+        "Direct B2B wholesale registration, 91-collection ordering portal & multi-department fulfillment hub deployed on Vercel Serverless, Neon PostgreSQL, and natively embedded onto a headless storefront.",
       highlights: [
-        "Built the unified React 19 + TypeScript + Vite + Tailwind v4 wholesale portal and Express 5 / Vercel Serverless API (`api/index.mjs`) backed by Neon PostgreSQL, supporting GSTIN-verified onboarding, Supabase Email OTP sign-in, and native Shopify Liquid mounting (`saadaa.in/pages/b2b-wholesale` via `shopify-loader.js`).",
-        "Engineered live Shopify 2026-01 Admin/Storefront SKU inventory sync (30s automated resync), Shopify Draft Order checkout for 50–100+ pcs orders with 25%–45% tiered wholesale margins, and an over-stock guard.",
+        "Built the unified React 19 + TypeScript + Vite + Tailwind v4 wholesale portal and Express 5 / Vercel Serverless API (`api/index.mjs`) backed by Neon PostgreSQL, supporting GSTIN-verified onboarding, Supabase Email OTP sign-in, and native Liquid storefront mounting via `shopify-loader.js`.",
+        "Engineered live Shopify 2026-01 Admin/Storefront SKU inventory sync (30s automated resync), Draft Order checkout for 50–100+ pcs orders with 25%–45% tiered wholesale margins, and an over-stock guard.",
         "Architected a scoped multi-department Admin Fulfillment Hub with role-based access control (Admin, Finance/Accounts, Dispatch, Order Tracker), official GST Tax Invoice & Sales Quotation/Proforma PDF/Excel generators, dated 4-call CRM follow-ups, and live Google Sheets sync."
       ],
       specs: [
-        { k: "Live Hosting", v: "Vercel Serverless API (api/index.mjs) + Native Shopify Liquid Embed" },
+        { k: "Live Hosting", v: "Vercel Serverless API (api/index.mjs) + Native Storefront Liquid Embed" },
         { k: "Catalog & Sync", v: "91 collections · 691 colours · 30s Shopify 2026-01 live SKU sync" },
         { k: "Database & Auth", v: "Neon PostgreSQL · Supabase Email OTP · Multi-department RBAC" },
-        { k: "Fulfillment & Ops", v: "Shopify Draft Orders · GST Tax Invoice PDF/XLSX · Google Sheets sync" }
+        { k: "Fulfillment & Ops", v: "Draft Orders · GST Tax Invoice PDF/XLSX · Google Sheets sync" }
       ],
       pipeline: [
-        { title: "Shopify & Portal UI", sub: "React 19 · Liquid Mount · 25–45% Slabs" },
+        { title: "Storefront & Portal UI", sub: "React 19 · Liquid Mount · 25–45% Slabs" },
         { title: "Vercel Serverless API", sub: "Express 5 · Email OTP · Scoped RBAC" },
         { title: "Neon PostgreSQL", sub: "Orders · Registrations · Call CRM Audit" },
-        { title: "Fulfillment & Docs", sub: "Shopify Draft Orders · GST PDF · Sheets" }
+        { title: "Fulfillment & Docs", sub: "Draft Orders · GST PDF · Sheets Sync" }
       ]
     },
     {
-      id: "azzurro-hotel-ops",
-      title: "Azzurro Hotel Ops Engine",
+      id: "autonomous-hotel-ops",
+      title: "Autonomous Hotel Operations Engine",
       rolePill: "Systems Engineer",
       stackPill: "Python 3.11 • FastAPI • Asyncio • Hybrid NLU",
       status: "Open Source · 19 Async Tests",
@@ -111,16 +111,16 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "saadaa-content-vault",
-      title: "SAADAA Content Vault & Publisher",
+      id: "unified-content-vault",
+      title: "Unified Content Vault & GraphQL Publisher",
       rolePill: "Platform Architect",
-      stackPill: "React • TypeScript • IndexedDB • Shopify GraphQL",
+      stackPill: "React • TypeScript • IndexedDB • GraphQL",
       status: "Open Source · 5-Gate Verified",
       liveUrl: null,
       repoUrl: "https://github.com/kingsprayer/saadaa-content-vault",
       mockupType: "content-vault",
       summary:
-        "Unified Digital Asset Vault indexing 1,000+ WebP assets in a SHA-256 provenance ledger with a 5-gate serverless Shopify Admin GraphQL publisher enforcing deterministic read-back proof.",
+        "Unified Digital Asset Vault indexing 1,000+ WebP assets in a SHA-256 provenance ledger with a 5-gate serverless Admin GraphQL publisher enforcing deterministic read-back proof.",
       highlights: [
         "Built a 3-column DAM workspace (React, TypeScript, Vite, Tailwind CSS) indexing 1,000+ WebP product visuals inside an IndexedDB SHA-256 provenance ledger with side-by-side 15-slot PDP media diffing.",
         "Engineered a shared Vite/Vercel serverless Shopify Admin GraphQL proxy locked to Admin Vault governance with 5 verification gates (HTTP 401/403 caller gate, 422 approval/URL checks, 409 SKU alias handshake).",
@@ -260,43 +260,43 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "slack-gemini-auto-reply-bot",
-      title: "Slack Gemini Auto-Reply Bot",
+      id: "hitl-ai-auto-reply-bot",
+      title: "Human-in-the-Loop AI Auto-Reply Bot",
       category: "automation",
       categoryLabel: "Automation",
       rolePill: "Automation",
       stackPill: "Python • Gemini 2.5 Flash • SQLite WAL • Docker",
       repoUrl: "https://github.com/kingsprayer/slack-gemini-auto-reply-bot",
       summary:
-        "24/7 human-in-the-loop Slack assistant powered by Gemini 2.5 Flash, SQLite WAL state persistence, and interactive DM Approve/Edit/Dismiss cards guaranteeing zero unapproved messages.",
+        "24/7 human-in-the-loop team chat assistant powered by Gemini 2.5 Flash, SQLite WAL state persistence, and interactive DM Approve/Edit/Dismiss cards guaranteeing zero unapproved messages.",
       highlights: [
-        "Streams Slack Socket Mode channel events into contextual Gemini 2.5 Flash drafts stored in crash-safe SQLite WAL tables and routed to interactive human DM approval cards.",
-        "Packaged with health-check endpoints, persistent macOS LaunchAgent supervision, and Docker/Render deployment configurations."
+        "Streams Socket Mode channel events into contextual Gemini 2.5 Flash drafts stored in crash-safe SQLite WAL tables and routed to interactive human DM approval cards.",
+        "Packaged with health-check endpoints, persistent macOS LaunchAgent supervision, and Docker/cloud deployment configurations."
       ],
       specs: [
         { k: "LLM Engine", v: "Gemini 2.5 Flash thread-aware draft synthesis" },
-        { k: "Human Gate", v: "Interactive Slack DM cards (Approve / Edit / Dismiss)" },
+        { k: "Human Gate", v: "Interactive DM approval cards (Approve / Edit / Dismiss)" },
         { k: "Storage", v: "SQLite WAL ledger for concurrent crash-safe draft tracking" },
-        { k: "Runtime", v: "Docker · Render blueprint · macOS LaunchAgent daemon" }
+        { k: "Runtime", v: "Docker · Cloud blueprint · macOS LaunchAgent daemon" }
       ]
     },
     {
-      id: "easycom-daily-kpi-slack",
-      title: "EasyEcom Daily KPI ETL & Slack Alerts",
+      id: "daily-erp-kpi-etl",
+      title: "Daily ERP KPI ETL & Alert Pipeline",
       category: "automation",
       categoryLabel: "Automation",
       rolePill: "Backend ETL",
-      stackPill: "Node.js v22 • Express • GitHub Actions • Slack",
+      stackPill: "Node.js v22 • Express • GitHub Actions • Webhooks",
       repoUrl: "https://github.com/kingsprayer/easycom-daily-kpi-slack",
       summary:
-        "Zero-dependency Node.js v22 scheduled ERP KPI ETL pipeline paired with an Express monitoring dashboard and automated 08:30 AM IST GitHub Actions Slack Block Kit digests.",
+        "Zero-dependency Node.js v22 scheduled ERP KPI ETL pipeline paired with an Express monitoring dashboard and automated 08:30 AM IST GitHub Actions Block Kit digests.",
       highlights: [
-        "Eliminated brittle manual reporting with a zero-dependency Node.js v22 REST ETL pipeline computing daily commerce KPIs and publishing formatted Slack Block Kit briefings.",
+        "Eliminated brittle manual reporting with a zero-dependency Node.js v22 REST ETL pipeline computing daily commerce KPIs and publishing formatted Block Kit briefings.",
         "Paired with a lightweight Express status dashboard and scheduled GitHub Actions cron orchestration."
       ],
       specs: [
         { k: "ETL Core", v: "Zero-dependency Node.js v22 scheduled REST ingestion" },
-        { k: "Alerting", v: "GitHub Actions 08:30 AM IST Slack Block Kit automation" },
+        { k: "Alerting", v: "GitHub Actions 08:30 AM IST scheduled Block Kit digests" },
         { k: "Observability", v: "Express monitoring dashboard for run health & KPI snapshots" }
       ]
     },
@@ -321,22 +321,22 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "instagram-autonomous-content-agent",
-      title: "Autonomous Instagram Content Agent",
+      id: "autonomous-social-content-agent",
+      title: "Autonomous Social Content Agent",
       category: "ai",
       categoryLabel: "AI & MCP",
       rolePill: "Agent Builder",
-      stackPill: "Python • Claude API • FFmpeg • Meta Graph API",
+      stackPill: "Python • Claude API • FFmpeg • Graph API",
       repoUrl: "https://github.com/kingsprayer/instagram-autonomous-content-agent",
       summary:
-        "Autonomous daily meme, carousel, and reel studio pairing Claude copywriting, procedural FFmpeg music/video synthesis, a human approval dashboard, and Meta Graph API publishing.",
+        "Autonomous daily meme, carousel, and reel studio pairing Claude copywriting, procedural FFmpeg music/video synthesis, a human approval dashboard, and Graph API publishing.",
       highlights: [
         "Generates daily visual carousels and reels using Claude copywriting and procedural FFmpeg audio/video rendering.",
-        "Routes every asset through a local approval dashboard prior to automated Meta Graph API publication."
+        "Routes every asset through a local approval dashboard prior to automated Graph API publication."
       ],
       specs: [
         { k: "Generation", v: "Claude API copywriting + FFmpeg procedural music & reel synth" },
-        { k: "Publishing", v: "Approval review dashboard + Meta Graph API delivery" }
+        { k: "Publishing", v: "Approval review dashboard + Social Graph API delivery" }
       ]
     },
     {
