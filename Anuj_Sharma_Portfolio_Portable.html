@@ -1601,7 +1601,7 @@ button {
    ========================================================================== */
 .experience-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   gap: 52px;
   align-items: start;
 }
@@ -1609,50 +1609,17 @@ button {
 .experience-atom-card {
   position: sticky;
   top: 104px;
-  border-radius: 22px;
-  overflow: hidden;
-  aspect-ratio: 1 / 1.06;
+  border-radius: 0;
+  overflow: visible;
+  aspect-ratio: 1 / 1.04;
   min-height: 460px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    radial-gradient(ellipse 72% 68% at 50% 48%, rgba(178, 52, 32, 0.34) 0%, rgba(76, 18, 14, 0.44) 44%, rgba(15, 12, 13, 0.97) 86%),
-    #0f0c0d;
+  border: none;
+  background: transparent;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
-}
-
-.experience-atom-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 250px at var(--spot-x, 50%) var(--spot-y, 45%), rgba(255, 162, 132, 0.14), transparent 72%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.experience-atom-card:hover::after {
-  opacity: 1;
-}
-
-.experience-atom-card:hover {
-  border-color: rgba(217, 86, 56, 0.45);
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.54);
-}
-
-.exp-card-mesh {
-  position: absolute;
-  inset: -24px;
-  background-image: var(--mesh-svg);
-  background-size: 64px 64px;
-  opacity: 0.28;
-  pointer-events: none;
-  animation: meshSlide 24s linear infinite;
 }
 
 .exp-atom-canvas {
@@ -1665,101 +1632,6 @@ button {
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.exp-atom-hud {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  right: 16px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.exp-atom-badge,
-.exp-atom-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 224, 212, 0.88);
-  background: rgba(14, 11, 12, 0.72);
-  border: 1px solid rgba(255, 140, 108, 0.2);
-  backdrop-filter: blur(8px);
-}
-
-.exp-atom-count {
-  color: rgba(255, 188, 166, 0.82);
-}
-
-.exp-atom-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--crimson-400);
-  box-shadow: 0 0 10px rgba(217, 86, 56, 0.9);
-  animation: dotPulse 2.4s ease-in-out infinite;
-}
-
-.exp-atom-footer {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.exp-atom-status {
-  margin: 0;
-  max-width: 100%;
-  padding: 6px 13px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 214, 200, 0.86);
-  background: rgba(13, 10, 11, 0.8);
-  border: 1px solid rgba(255, 138, 102, 0.22);
-  backdrop-filter: blur(8px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.exp-atom-status.is-active {
-  border-color: rgba(255, 146, 112, 0.56);
-  color: #ffffff;
-}
-
-.exp-atom-status strong {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: #ffffff;
-}
-
-.exp-atom-status .atom-status-tag {
-  color: #ff9c7a;
-  margin-right: 6px;
-}
-
-.exp-atom-status .atom-status-cta {
-  color: #86efac;
-  margin-left: 7px;
 }
 
 .experience-timeline {
@@ -2625,8 +2497,6 @@ button {
   .hero-portrait-stage::before,
   .tech-marquee-track,
   .project-stage::before,
-  .exp-card-mesh,
-  .exp-atom-dot,
   .cta-banner::before,
   .pill-dot,
   .code-cursor,
@@ -2979,24 +2849,13 @@ button {
         </div>
 
         <div class="experience-layout">
-          <div class="experience-atom-card reveal" id="experience-atom-card" data-spotlight>
-            <div class="exp-card-mesh" aria-hidden="true"></div>
-            <div class="exp-atom-hud" aria-hidden="true">
-              <span class="exp-atom-badge">
-                <span class="exp-atom-dot"></span>
-                <span>ANUJ &middot; PROJECT ATOM</span>
-              </span>
-              <span class="exp-atom-count" id="exp-atom-count">14 BRANCHES</span>
-            </div>
+          <div class="experience-atom-card reveal" id="experience-atom-card">
             <canvas
               id="experience-atom-canvas"
               class="exp-atom-canvas"
               role="img"
               aria-label="Interactive 3D atomic structure centered on Anuj with orbiting branches connecting all 14 portfolio projects"
             ></canvas>
-            <div class="exp-atom-footer">
-              <p class="exp-atom-status" id="exp-atom-status">DRAG TO ORBIT &middot; CLICK ANY PROJECT</p>
-            </div>
             <ul class="sr-only" id="exp-atom-sr-list"></ul>
           </div>
 
@@ -5119,8 +4978,6 @@ window.PORTFOLIO_DATA = {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const statusEl = $("#exp-atom-status");
-    const countEl = $("#exp-atom-count");
     const srListEl = $("#exp-atom-sr-list");
 
     const SHORT_LABELS = {
@@ -5259,7 +5116,6 @@ window.PORTFOLIO_DATA = {
       });
     });
 
-    if (countEl) countEl.textContent = `${nodes.length} BRANCHES`;
     if (srListEl) {
       srListEl.innerHTML = nodes
         .map(
@@ -5331,22 +5187,6 @@ window.PORTFOLIO_DATA = {
     let corePulseAge = 99;
     let inView = true;
 
-    const defaultStatusHtml = "DRAG TO ORBIT &middot; CLICK ANY PROJECT";
-
-    const updateStatus = () => {
-      if (!statusEl) return;
-      if (hoverNode) {
-        statusEl.classList.add("is-active");
-        statusEl.innerHTML = `<span class="atom-status-tag">${escapeHtml(hoverNode.shellLabel)}</span> &middot; <strong>${escapeHtml(hoverNode.fullTitle)}</strong> <span class="atom-status-cta">&middot; Inspect ↗</span>`;
-      } else if (hoverNucleus) {
-        statusEl.classList.add("is-active");
-        statusEl.innerHTML = `<strong>ANUJ SHARMA</strong> &middot; CLICK CORE TO PULSE ${nodes.length} BRANCHES`;
-      } else {
-        statusEl.classList.remove("is-active");
-        statusEl.innerHTML = defaultStatusHtml;
-      }
-    };
-
     const getCanvasPoint = (e) => {
       const rect = canvas.getBoundingClientRect();
       return {
@@ -5357,8 +5197,8 @@ window.PORTFOLIO_DATA = {
 
     const hitTest = (mx, my) => {
       const cx = width * 0.5;
-      const cy = height * 0.505;
-      const nucleusR = Math.max(28, Math.min(37, Math.min(width, height) * 0.07));
+      const cy = height * 0.5;
+      const nucleusR = Math.max(19, Math.min(24, Math.min(width, height) * 0.045));
 
       // Check project nodes front-to-back first (pill box or electron node)
       const byFront = nodes.slice().sort((a, b) => b.sz - a.sz);
@@ -5414,14 +5254,9 @@ window.PORTFOLIO_DATA = {
       }
 
       const hit = hitTest(pt.x, pt.y);
-      const prevNode = hoverNode;
-      const prevNuc = hoverNucleus;
       hoverNode = hit.type === "node" ? hit.node : null;
       hoverNucleus = hit.type === "nucleus";
       canvas.style.cursor = hoverNode || hoverNucleus ? "pointer" : "grab";
-      if (hoverNode !== prevNode || hoverNucleus !== prevNuc) {
-        updateStatus();
-      }
     });
 
     const endDrag = (e) => {
@@ -5446,7 +5281,6 @@ window.PORTFOLIO_DATA = {
       hoverNode = postHit.type === "node" ? postHit.node : null;
       hoverNucleus = postHit.type === "nucleus";
       canvas.style.cursor = hoverNode || hoverNucleus ? "pointer" : "grab";
-      updateStatus();
     };
 
     canvas.addEventListener("pointerup", endDrag);
@@ -5463,7 +5297,6 @@ window.PORTFOLIO_DATA = {
         hoverNode = null;
         hoverNucleus = false;
         canvas.style.cursor = "grab";
-        updateStatus();
       }
     });
 
@@ -5525,10 +5358,10 @@ window.PORTFOLIO_DATA = {
       ctx.clearRect(0, 0, width, height);
 
       const cx = width * 0.5;
-      const cy = height * 0.505;
+      const cy = height * 0.5;
       const minDim = Math.min(width, height);
-      const baseR = Math.min(width * 0.365, height * 0.355);
-      const nucleusR = Math.max(28, Math.min(37, minDim * 0.07));
+      const baseR = Math.min(width * 0.39, height * 0.39);
+      const nucleusR = Math.max(19, Math.min(24, minDim * 0.045));
       const compact = width < 430;
 
       // Gentle cursor parallax offset on camera angle
@@ -5714,11 +5547,11 @@ window.PORTFOLIO_DATA = {
         .forEach(drawBranchAndNode);
 
       // 5. CENTRAL 3D ATOM NUCLEUS ("ANUJ")
-      const breathe = REDUCED_MOTION ? 0 : Math.sin(t * 2.1) * 2.5;
-      const auraR = nucleusR * 2.95 + breathe + (hoverNucleus ? 12 : 0);
-      const auraGrad = ctx.createRadialGradient(cx, cy, nucleusR * 0.4, cx, cy, auraR);
-      auraGrad.addColorStop(0, "rgba(235, 96, 62, 0.55)");
-      auraGrad.addColorStop(0.42, "rgba(168, 44, 28, 0.28)");
+      const breathe = REDUCED_MOTION ? 0 : Math.sin(t * 2.1) * 1.8;
+      const auraR = nucleusR * 2.9 + breathe + (hoverNucleus ? 10 : 0);
+      const auraGrad = ctx.createRadialGradient(cx, cy, nucleusR * 0.35, cx, cy, auraR);
+      auraGrad.addColorStop(0, "rgba(235, 96, 62, 0.48)");
+      auraGrad.addColorStop(0.42, "rgba(168, 44, 28, 0.2)");
       auraGrad.addColorStop(1, "rgba(168, 44, 28, 0)");
       ctx.beginPath();
       ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
@@ -5731,9 +5564,9 @@ window.PORTFOLIO_DATA = {
         ctx.translate(cx, cy);
         ctx.rotate((k === 0 ? 0.52 : -0.68) + (REDUCED_MOTION ? 0 : t * (k === 0 ? 0.55 : -0.45)));
         ctx.beginPath();
-        ctx.ellipse(0, 0, nucleusR * (1.3 + k * 0.14), nucleusR * 0.46, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = hoverNucleus ? "rgba(255, 206, 186, 0.55)" : "rgba(255, 146, 114, 0.32)";
-        ctx.lineWidth = 1.0;
+        ctx.ellipse(0, 0, nucleusR * (1.36 + k * 0.16), nucleusR * 0.48, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = hoverNucleus ? "rgba(255, 206, 186, 0.55)" : "rgba(255, 146, 114, 0.3)";
+        ctx.lineWidth = 0.9;
         ctx.stroke();
         ctx.restore();
       }
@@ -5744,7 +5577,7 @@ window.PORTFOLIO_DATA = {
         ctx.beginPath();
         ctx.arc(cx, cy, nucleusR + p * (baseR * 1.18), 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(255, 198, 174, ${((1 - p) * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 1.8 * (1 - p * 0.5);
+        ctx.lineWidth = 1.6 * (1 - p * 0.5);
         ctx.stroke();
       }
 
@@ -5763,8 +5596,8 @@ window.PORTFOLIO_DATA = {
       sphereGrad.addColorStop(1, "#1e0807");
 
       ctx.save();
-      ctx.shadowColor = "rgba(217, 86, 56, 0.55)";
-      ctx.shadowBlur = hoverNucleus ? 28 : 18;
+      ctx.shadowColor = "rgba(217, 86, 56, 0.5)";
+      ctx.shadowBlur = hoverNucleus ? 24 : 15;
       ctx.beginPath();
       ctx.arc(cx, cy, nucleusR, 0, Math.PI * 2);
       ctx.fillStyle = sphereGrad;
@@ -5774,18 +5607,18 @@ window.PORTFOLIO_DATA = {
       // Rim highlight around nucleus sphere
       ctx.beginPath();
       ctx.arc(cx, cy, nucleusR, 0, Math.PI * 2);
-      ctx.strokeStyle = hoverNucleus ? "rgba(255, 224, 212, 0.85)" : "rgba(255, 186, 162, 0.52)";
-      ctx.lineWidth = hoverNucleus ? 1.6 : 1.15;
+      ctx.strokeStyle = hoverNucleus ? "rgba(255, 224, 212, 0.85)" : "rgba(255, 186, 162, 0.5)";
+      ctx.lineWidth = hoverNucleus ? 1.45 : 1.05;
       ctx.stroke();
 
       // Centered "ANUJ" label inside the atomic core
       ctx.save();
-      ctx.font = `800 ${compact ? 12.5 : 14.5}px "Plus Jakarta Sans", "Inter", sans-serif`;
+      ctx.font = `800 ${compact ? 9.5 : 10.6}px "Plus Jakarta Sans", "Inter", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
-      ctx.shadowBlur = 6;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+      ctx.shadowBlur = 5;
       ctx.fillText("ANUJ", cx, cy + 0.5);
       ctx.restore();
 
@@ -5798,10 +5631,10 @@ window.PORTFOLIO_DATA = {
         .forEach(drawBranchAndNode);
 
       // 7. COMPUTE NON-OVERLAPPING SMALL-FONT PROJECT LABELS
-      const padLeft = 10;
-      const padRight = 10;
-      const padTop = 48;
-      const padBottom = 46;
+      const padLeft = 8;
+      const padRight = 8;
+      const padTop = 14;
+      const padBottom = 14;
       const fontSizeBase = compact ? 8.6 : 9.6;
 
       const labelTargets = nodes.map((n) => {
@@ -5935,9 +5768,9 @@ window.PORTFOLIO_DATA = {
           ctx.save();
           ctx.globalAlpha = alpha;
 
-          // Dark obsidian micro-capsule behind small-font project name
+          // Dark seamless micro-capsule behind small-font project name
           drawRoundRect(n.lx, n.ly, n.lw, n.lh, 6);
-          ctx.fillStyle = isHov ? "rgba(38, 16, 14, 0.94)" : "rgba(13, 11, 12, 0.84)";
+          ctx.fillStyle = isHov ? "rgba(38, 16, 14, 0.94)" : "rgba(14, 14, 16, 0.88)";
           ctx.fill();
           ctx.strokeStyle = isHov
             ? "rgba(255, 162, 132, 0.88)"

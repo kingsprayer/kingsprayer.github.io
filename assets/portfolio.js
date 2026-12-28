@@ -1363,8 +1363,6 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const statusEl = $("#exp-atom-status");
-    const countEl = $("#exp-atom-count");
     const srListEl = $("#exp-atom-sr-list");
 
     const SHORT_LABELS = {
@@ -1503,7 +1501,6 @@
       });
     });
 
-    if (countEl) countEl.textContent = `${nodes.length} BRANCHES`;
     if (srListEl) {
       srListEl.innerHTML = nodes
         .map(
@@ -1575,22 +1572,6 @@
     let corePulseAge = 99;
     let inView = true;
 
-    const defaultStatusHtml = "DRAG TO ORBIT &middot; CLICK ANY PROJECT";
-
-    const updateStatus = () => {
-      if (!statusEl) return;
-      if (hoverNode) {
-        statusEl.classList.add("is-active");
-        statusEl.innerHTML = `<span class="atom-status-tag">${escapeHtml(hoverNode.shellLabel)}</span> &middot; <strong>${escapeHtml(hoverNode.fullTitle)}</strong> <span class="atom-status-cta">&middot; Inspect ↗</span>`;
-      } else if (hoverNucleus) {
-        statusEl.classList.add("is-active");
-        statusEl.innerHTML = `<strong>ANUJ SHARMA</strong> &middot; CLICK CORE TO PULSE ${nodes.length} BRANCHES`;
-      } else {
-        statusEl.classList.remove("is-active");
-        statusEl.innerHTML = defaultStatusHtml;
-      }
-    };
-
     const getCanvasPoint = (e) => {
       const rect = canvas.getBoundingClientRect();
       return {
@@ -1601,8 +1582,8 @@
 
     const hitTest = (mx, my) => {
       const cx = width * 0.5;
-      const cy = height * 0.505;
-      const nucleusR = Math.max(28, Math.min(37, Math.min(width, height) * 0.07));
+      const cy = height * 0.5;
+      const nucleusR = Math.max(19, Math.min(24, Math.min(width, height) * 0.045));
 
       // Check project nodes front-to-back first (pill box or electron node)
       const byFront = nodes.slice().sort((a, b) => b.sz - a.sz);
@@ -1658,14 +1639,9 @@
       }
 
       const hit = hitTest(pt.x, pt.y);
-      const prevNode = hoverNode;
-      const prevNuc = hoverNucleus;
       hoverNode = hit.type === "node" ? hit.node : null;
       hoverNucleus = hit.type === "nucleus";
       canvas.style.cursor = hoverNode || hoverNucleus ? "pointer" : "grab";
-      if (hoverNode !== prevNode || hoverNucleus !== prevNuc) {
-        updateStatus();
-      }
     });
 
     const endDrag = (e) => {
@@ -1690,7 +1666,6 @@
       hoverNode = postHit.type === "node" ? postHit.node : null;
       hoverNucleus = postHit.type === "nucleus";
       canvas.style.cursor = hoverNode || hoverNucleus ? "pointer" : "grab";
-      updateStatus();
     };
 
     canvas.addEventListener("pointerup", endDrag);
@@ -1707,7 +1682,6 @@
         hoverNode = null;
         hoverNucleus = false;
         canvas.style.cursor = "grab";
-        updateStatus();
       }
     });
 
@@ -1769,10 +1743,10 @@
       ctx.clearRect(0, 0, width, height);
 
       const cx = width * 0.5;
-      const cy = height * 0.505;
+      const cy = height * 0.5;
       const minDim = Math.min(width, height);
-      const baseR = Math.min(width * 0.365, height * 0.355);
-      const nucleusR = Math.max(28, Math.min(37, minDim * 0.07));
+      const baseR = Math.min(width * 0.39, height * 0.39);
+      const nucleusR = Math.max(19, Math.min(24, minDim * 0.045));
       const compact = width < 430;
 
       // Gentle cursor parallax offset on camera angle
@@ -1958,11 +1932,11 @@
         .forEach(drawBranchAndNode);
 
       // 5. CENTRAL 3D ATOM NUCLEUS ("ANUJ")
-      const breathe = REDUCED_MOTION ? 0 : Math.sin(t * 2.1) * 2.5;
-      const auraR = nucleusR * 2.95 + breathe + (hoverNucleus ? 12 : 0);
-      const auraGrad = ctx.createRadialGradient(cx, cy, nucleusR * 0.4, cx, cy, auraR);
-      auraGrad.addColorStop(0, "rgba(235, 96, 62, 0.55)");
-      auraGrad.addColorStop(0.42, "rgba(168, 44, 28, 0.28)");
+      const breathe = REDUCED_MOTION ? 0 : Math.sin(t * 2.1) * 1.8;
+      const auraR = nucleusR * 2.9 + breathe + (hoverNucleus ? 10 : 0);
+      const auraGrad = ctx.createRadialGradient(cx, cy, nucleusR * 0.35, cx, cy, auraR);
+      auraGrad.addColorStop(0, "rgba(235, 96, 62, 0.48)");
+      auraGrad.addColorStop(0.42, "rgba(168, 44, 28, 0.2)");
       auraGrad.addColorStop(1, "rgba(168, 44, 28, 0)");
       ctx.beginPath();
       ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
@@ -1975,9 +1949,9 @@
         ctx.translate(cx, cy);
         ctx.rotate((k === 0 ? 0.52 : -0.68) + (REDUCED_MOTION ? 0 : t * (k === 0 ? 0.55 : -0.45)));
         ctx.beginPath();
-        ctx.ellipse(0, 0, nucleusR * (1.3 + k * 0.14), nucleusR * 0.46, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = hoverNucleus ? "rgba(255, 206, 186, 0.55)" : "rgba(255, 146, 114, 0.32)";
-        ctx.lineWidth = 1.0;
+        ctx.ellipse(0, 0, nucleusR * (1.36 + k * 0.16), nucleusR * 0.48, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = hoverNucleus ? "rgba(255, 206, 186, 0.55)" : "rgba(255, 146, 114, 0.3)";
+        ctx.lineWidth = 0.9;
         ctx.stroke();
         ctx.restore();
       }
@@ -1988,7 +1962,7 @@
         ctx.beginPath();
         ctx.arc(cx, cy, nucleusR + p * (baseR * 1.18), 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(255, 198, 174, ${((1 - p) * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 1.8 * (1 - p * 0.5);
+        ctx.lineWidth = 1.6 * (1 - p * 0.5);
         ctx.stroke();
       }
 
@@ -2007,8 +1981,8 @@
       sphereGrad.addColorStop(1, "#1e0807");
 
       ctx.save();
-      ctx.shadowColor = "rgba(217, 86, 56, 0.55)";
-      ctx.shadowBlur = hoverNucleus ? 28 : 18;
+      ctx.shadowColor = "rgba(217, 86, 56, 0.5)";
+      ctx.shadowBlur = hoverNucleus ? 24 : 15;
       ctx.beginPath();
       ctx.arc(cx, cy, nucleusR, 0, Math.PI * 2);
       ctx.fillStyle = sphereGrad;
@@ -2018,18 +1992,18 @@
       // Rim highlight around nucleus sphere
       ctx.beginPath();
       ctx.arc(cx, cy, nucleusR, 0, Math.PI * 2);
-      ctx.strokeStyle = hoverNucleus ? "rgba(255, 224, 212, 0.85)" : "rgba(255, 186, 162, 0.52)";
-      ctx.lineWidth = hoverNucleus ? 1.6 : 1.15;
+      ctx.strokeStyle = hoverNucleus ? "rgba(255, 224, 212, 0.85)" : "rgba(255, 186, 162, 0.5)";
+      ctx.lineWidth = hoverNucleus ? 1.45 : 1.05;
       ctx.stroke();
 
       // Centered "ANUJ" label inside the atomic core
       ctx.save();
-      ctx.font = `800 ${compact ? 12.5 : 14.5}px "Plus Jakarta Sans", "Inter", sans-serif`;
+      ctx.font = `800 ${compact ? 9.5 : 10.6}px "Plus Jakarta Sans", "Inter", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
-      ctx.shadowBlur = 6;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+      ctx.shadowBlur = 5;
       ctx.fillText("ANUJ", cx, cy + 0.5);
       ctx.restore();
 
@@ -2042,10 +2016,10 @@
         .forEach(drawBranchAndNode);
 
       // 7. COMPUTE NON-OVERLAPPING SMALL-FONT PROJECT LABELS
-      const padLeft = 10;
-      const padRight = 10;
-      const padTop = 48;
-      const padBottom = 46;
+      const padLeft = 8;
+      const padRight = 8;
+      const padTop = 14;
+      const padBottom = 14;
       const fontSizeBase = compact ? 8.6 : 9.6;
 
       const labelTargets = nodes.map((n) => {
@@ -2179,9 +2153,9 @@
           ctx.save();
           ctx.globalAlpha = alpha;
 
-          // Dark obsidian micro-capsule behind small-font project name
+          // Dark seamless micro-capsule behind small-font project name
           drawRoundRect(n.lx, n.ly, n.lw, n.lh, 6);
-          ctx.fillStyle = isHov ? "rgba(38, 16, 14, 0.94)" : "rgba(13, 11, 12, 0.84)";
+          ctx.fillStyle = isHov ? "rgba(38, 16, 14, 0.94)" : "rgba(14, 14, 16, 0.88)";
           ctx.fill();
           ctx.strokeStyle = isHov
             ? "rgba(255, 162, 132, 0.88)"

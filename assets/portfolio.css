@@ -1571,7 +1571,7 @@ button {
    ========================================================================== */
 .experience-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   gap: 52px;
   align-items: start;
 }
@@ -1579,50 +1579,17 @@ button {
 .experience-atom-card {
   position: sticky;
   top: 104px;
-  border-radius: 22px;
-  overflow: hidden;
-  aspect-ratio: 1 / 1.06;
+  border-radius: 0;
+  overflow: visible;
+  aspect-ratio: 1 / 1.04;
   min-height: 460px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    radial-gradient(ellipse 72% 68% at 50% 48%, rgba(178, 52, 32, 0.34) 0%, rgba(76, 18, 14, 0.44) 44%, rgba(15, 12, 13, 0.97) 86%),
-    #0f0c0d;
+  border: none;
+  background: transparent;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
-}
-
-.experience-atom-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 250px at var(--spot-x, 50%) var(--spot-y, 45%), rgba(255, 162, 132, 0.14), transparent 72%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.experience-atom-card:hover::after {
-  opacity: 1;
-}
-
-.experience-atom-card:hover {
-  border-color: rgba(217, 86, 56, 0.45);
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.54);
-}
-
-.exp-card-mesh {
-  position: absolute;
-  inset: -24px;
-  background-image: var(--mesh-svg);
-  background-size: 64px 64px;
-  opacity: 0.28;
-  pointer-events: none;
-  animation: meshSlide 24s linear infinite;
 }
 
 .exp-atom-canvas {
@@ -1635,101 +1602,6 @@ button {
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.exp-atom-hud {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  right: 16px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.exp-atom-badge,
-.exp-atom-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 224, 212, 0.88);
-  background: rgba(14, 11, 12, 0.72);
-  border: 1px solid rgba(255, 140, 108, 0.2);
-  backdrop-filter: blur(8px);
-}
-
-.exp-atom-count {
-  color: rgba(255, 188, 166, 0.82);
-}
-
-.exp-atom-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--crimson-400);
-  box-shadow: 0 0 10px rgba(217, 86, 56, 0.9);
-  animation: dotPulse 2.4s ease-in-out infinite;
-}
-
-.exp-atom-footer {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.exp-atom-status {
-  margin: 0;
-  max-width: 100%;
-  padding: 6px 13px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 214, 200, 0.86);
-  background: rgba(13, 10, 11, 0.8);
-  border: 1px solid rgba(255, 138, 102, 0.22);
-  backdrop-filter: blur(8px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.exp-atom-status.is-active {
-  border-color: rgba(255, 146, 112, 0.56);
-  color: #ffffff;
-}
-
-.exp-atom-status strong {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: #ffffff;
-}
-
-.exp-atom-status .atom-status-tag {
-  color: #ff9c7a;
-  margin-right: 6px;
-}
-
-.exp-atom-status .atom-status-cta {
-  color: #86efac;
-  margin-left: 7px;
 }
 
 .experience-timeline {
@@ -2595,8 +2467,6 @@ button {
   .hero-portrait-stage::before,
   .tech-marquee-track,
   .project-stage::before,
-  .exp-card-mesh,
-  .exp-atom-dot,
   .cta-banner::before,
   .pill-dot,
   .code-cursor,
