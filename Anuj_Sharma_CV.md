@@ -2,7 +2,7 @@
 **Full-Stack & AI Automation Engineer**
 
 Jaipur, Rajasthan · +91 8302787915 · [anuj23012004@gmail.com](mailto:anuj23012004@gmail.com)
-GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · Live B2B Portal: [saadaa-b2b-catalog.vercel.app](https://saadaa-b2b-catalog.vercel.app/)
+GitHub: [github.com/kingsprayer](https://github.com/kingsprayer) · LinkedIn: [linkedin.com/in/anuj-sharma-722270290](https://www.linkedin.com/in/anuj-sharma-722270290) · [Live B2B Portal](https://saadaa-b2b-catalog.vercel.app/)
 
 ---
 
@@ -40,24 +40,24 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 
 ## Selected Engineering Projects
 
-### 1. SAADAA B2B Wholesale Portal & Multi-Department Fulfillment Hub
-*Live: [saadaa-b2b-catalog.vercel.app](https://saadaa-b2b-catalog.vercel.app/) · Native Shopify Embed: `saadaa.in/pages/b2b-wholesale`*
+### 1. B2B Wholesale Portal & Multi-Department Fulfillment Hub
+*Live: [B2B Wholesale Portal](https://saadaa-b2b-catalog.vercel.app/)*
 `React 19 · TypeScript · Vite · Express 5 / Vercel Serverless · Neon PostgreSQL · Shopify 2026-01 · Supabase OTP`
 
-- Built the unified B2B wholesale registration & 91-collection direct ordering portal (691 colours, 25%–45% wholesale margin slabs, Supabase Email OTP) mounted natively onto Shopify via Liquid + `shopify-loader.js` with 30-second live Shopify SKU inventory sync and Shopify Draft Order checkout.
+- Built the unified B2B wholesale registration & 91-collection direct ordering portal (691 colours, 25%–45% wholesale margin slabs, Supabase Email OTP) mounted natively onto a headless storefront via Liquid + `shopify-loader.js` with 30-second live Shopify SKU inventory sync and Draft Order checkout.
 - Engineered a scoped multi-department Admin Fulfillment Hub (Admin, Finance/Accounts, Dispatch, Order Tracker RBAC), official GST Tax Invoice & Sales Quotation PDF/Excel generators, dated 4-call follow-up CRM, and live Google Sheets sync.
 
-### 1B. Azzurro Hotel Ops — Autonomous Control Engine
+### 1B. Autonomous Hotel Operations Engine
 *GitHub: [github.com/kingsprayer/azzurro-hotel-ops](https://github.com/kingsprayer/azzurro-hotel-ops)*
 `Python 3.11 · FastAPI · Asyncio · httpx · Hybrid LLM/Rules NLU · Pytest`
 
 - Event-sourced autonomous hotel operations engine featuring a ≤ 3.5 req/s token-bucket HTTP client, scarcity-aware 2-opt room optimizer, dual-worker SLA schedulers, safety/refund guardrails, and a live 20-room FastAPI control plane (19 passing async tests).
 
-### 1C. SAADAA Content Vault & Colour Calibrator MCP Server
+### 1C. Unified Content Vault & Colour Calibrator MCP Server
 *GitHub: [github.com/kingsprayer/saadaa-content-vault](https://github.com/kingsprayer/saadaa-content-vault)*
-`React · TypeScript · IndexedDB SHA-256 · Shopify Admin GraphQL · Node.js MCP SDK · Sharp · CIEDE2000`
+`React · TypeScript · IndexedDB SHA-256 · Admin GraphQL · Node.js MCP SDK · Sharp · CIEDE2000`
 
-- Built a unified DAM indexing 1,000+ WebP assets in an IndexedDB SHA-256 ledger with a 5-gate serverless Shopify Admin GraphQL publisher (HTTP 401/403/422/409, read-back proof), plus a 10-tool stdio Colour Calibrator MCP server (`ΔE₀₀ ≤ 0.35`) and real-time agent telemetry sidecar (14 tests).
+- Built a unified DAM indexing 1,000+ WebP assets in an IndexedDB SHA-256 ledger with a 5-gate serverless Admin GraphQL publisher (HTTP 401/403/422/409, read-back proof), plus a 10-tool stdio Colour Calibrator MCP server (`ΔE₀₀ ≤ 0.35`) and real-time agent telemetry sidecar (14 tests).
 
 ### 2. Internal Content Workflow & Asset Management App
 *Full-Stack Web App*
@@ -89,7 +89,7 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 *Node.js · Python · LLMs*
 `Node.js · Express · Gemini API · Claude API · Playwright · Airtable · SQLite · Docker · GitHub Actions`
 
-- Built a daily EasyEcom marketplace KPI pipeline in Node.js (Express dashboard + scheduled GitHub Actions Slack alerts), a Gemini-powered Slack draft-reply assistant with SQLite storage and manual DM approval cards, and Python/Playwright scripts for dead-stock inventory analysis, Airtable ad syncing, and comment sentiment summaries.
+- Built a daily ERP marketplace KPI pipeline in Node.js (Express dashboard + scheduled GitHub Actions alerts), a Gemini-powered human-in-the-loop draft-reply assistant with SQLite storage and manual DM approval cards, and Python/Playwright scripts for dead-stock inventory analysis, ad syncing, and comment sentiment summaries.
 
 ---
 
@@ -99,7 +99,7 @@ Computer Science graduate (B.Tech, 2026) and Full-Stack & Automation Engineer wi
 | :--- | :--- | :--- |
 | **SpectraCraft Color Studio** | Frontend & A11y | Browser utility with color eyedropper, dominant palette extraction, and WCAG AA/AAA contrast checking |
 | **PULSE AI DJ Studio** | Web Audio & DSP | Interactive browser DJ mixer paired with a Python DSP script experimenting with tempo-matched auto-mixing |
-| **Saadaa Hookd** | Data App | Lightweight Streamlit + SQLite database for organizing and searching marketing copy hooks |
+| **Copy Hook Index Utility** | Data App | Lightweight Streamlit + SQLite database for organizing and searching marketing copy hooks |
 | **Print & Color Calibration** | Color & Print Ops | Delta-E color-matching workflow for catalog shoots plus automated high-res raster & vector PDF/SVG standees |
 | **3D WebGL & arm64 C Lab** | Graphics & Systems | Three.js interactive glassmorphic portfolio demo and a small native C CPU/RAM/disk benchmark on Apple Silicon |
 

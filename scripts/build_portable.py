@@ -7,6 +7,7 @@ so it works offline on any device with zero broken assets.
 
 from pathlib import Path
 import base64
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -22,10 +23,11 @@ cv_md_b64 = base64.b64encode((ROOT / "Anuj_Sharma_CV.md").read_bytes()).decode("
 hero_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-hero-cutout.png").read_bytes()).decode("ascii")
 exp_img_b64 = base64.b64encode((ROOT / "assets" / "anuj-experience-cutout.png").read_bytes()).decode("ascii")
 
-# Inline CSS
-out = index_html.replace(
-    '<link rel="stylesheet" href="assets/portfolio.css" />',
-    f"<style>\n{portfolio_css}\n</style>",
+# Inline CSS (supports optional ?v=... cache-busting query string)
+out = re.sub(
+    r'<link rel="stylesheet" href="assets/portfolio\.css(?:\?[^"]*)?"\s*/?>',
+    lambda _: f"<style>\n{portfolio_css}\n</style>",
+    index_html,
 )
 
 # Inline portrait cutout PNGs as data URIs
@@ -77,9 +79,10 @@ portable_shim = f"""
 </script>
 """
 
-out = out.replace(
-    '  <script src="assets/data.js"></script>\n  <script src="assets/portfolio.js"></script>',
-    f"  <script>\n{data_js}\n  </script>\n  <script>\n{portfolio_js}\n  </script>\n{portable_shim}",
+out = re.sub(
+    r'  <script src="assets/data\.js(?:\?[^"]*)?"></script>\s*<script src="assets/portfolio\.js(?:\?[^"]*)?"></script>',
+    lambda _: f"  <script>\n{data_js}\n  </script>\n  <script>\n{portfolio_js}\n  </script>\n{portable_shim}",
+    out,
 )
 
 target = ROOT / "Anuj_Sharma_Portfolio_Portable.html"
